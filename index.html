@@ -243,6 +243,7 @@ button.dc.d-tap{cursor:pointer}
 .sw-tabs{display:grid;gap:2px;background:#111214;border-radius:999px;padding:3px;margin:0 0 12px}
 .sw-tab{appearance:none;border:0;background:transparent;color:#A1A1AA;border-radius:999px;min-height:46px;padding:0 2px;font:inherit;font-size:12px;letter-spacing:-0.01em;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-width:0}
 .sw-tab.on{background:#B7A6F6;color:#111214}
+.sw-head{display:block;font-size:13px;font-weight:600;color:#A1A1AA;margin:6px 4px -2px}
 .sw-tab-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .sw-tab-n{font-size:11px;font-weight:600;opacity:.75}
 .sw-kit{display:inline-block;font-size:12px;font-weight:700;color:#111214;background:#B7A6F6;border-radius:999px;padding:3px 10px}
@@ -299,14 +300,35 @@ button.dc.d-tap{cursor:pointer}
 .ws .on-rest .sg-done{background:rgba(166,216,250,.45)}.ws .on-rest .sg-now{background:#A6D8FA}.ws .on-rest .sg-next{background:rgba(255,255,255,.14)}
 .ws-ib{background:#1C1D21;color:#F5F5F2}.ws.resting .ws-ib{background:rgba(166,216,250,.12);color:#F5F5F2}
 .ws-mut{color:#A1A1AA}.ws.resting .ws-mut{color:#9FB7C9}
+.ws-skip{display:flex;align-items:center;justify-content:center}
+.ws-stat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:block}
+@media (max-width: 399px){.ws-left{display:none}} /* narrow phones: just 'Exercise 1 of 2' on one line */
 .ws-end{appearance:none;border:0;cursor:pointer;font:inherit;height:36px;padding:0 16px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px #3A3B42;color:#D4D4D8;font-size:13px;font-weight:600;flex:none}
 .ws.resting .ws-end{box-shadow:inset 0 0 0 1.5px rgba(166,216,250,.3);color:#E6F3FD}
 .numtile{background:#1C1D21;border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .numbtn{appearance:none;border:0;cursor:pointer;flex:1;height:48px;border-radius:999px;background:#2A2B31;color:#F5F5F2;display:flex;align-items:center;justify-content:center;transition:transform .12s ease,background .12s ease}
 .numbtn:active{transform:scale(.94);background:#34353B}
+.nt-head{min-height:32px;align-items:center}
+.rep-n{line-height:normal;padding:0 0 2px;border-bottom:2px solid transparent;box-sizing:content-box} /* same box as the weight input, so both numbers sit on one line */
+.plc-btn{background:#B7A6F6;color:#111214}.plc-btn:active{background:#A796E6}
+/* Plate calculator: real-looking plates to tap, sized by weight */
+.plc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin-top:16px;align-items:center;justify-items:center}
+.plc-plate{appearance:none;cursor:pointer;font:inherit;position:relative;border-radius:50%;border:0;padding:0;color:#F5F5F2;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#111214 0 13%,#3A3B42 14% 17%,#26272C 18% 70%,#34353B 71% 76%,#26272C 77% 100%);box-shadow:inset 0 0 0 2px #4A4B53,0 4px 10px rgba(0,0,0,.35);transition:transform .12s ease}
+.plc-plate:active{transform:scale(.92)}
+.plc-plate .plc-v{position:absolute;top:13%;left:0;right:0;text-align:center;font-weight:700;letter-spacing:-0.02em;line-height:1}
+.plc-plate .plc-n{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#DDF58B;color:#111214;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.plc-chip{appearance:none;border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600;background:#26272C;color:#F5F5F2;border-radius:999px;padding:6px 10px 6px 12px;display:inline-flex;align-items:center;gap:6px;min-height:34px}
+.plc-x2{appearance:none;cursor:pointer;font:inherit;width:100%;margin-top:16px;border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:12px;text-align:left;background:#111214;color:#F5F5F2;border:1.5px solid #34353B}
+.plc-x2.on{border-color:#DDF58B;box-shadow:inset 0 0 0 1px #DDF58B}
+.plc-x2 .plc-sw{width:46px;height:28px;border-radius:999px;background:#34353B;position:relative;flex:none;transition:background .15s ease}
+.plc-x2 .plc-sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#F5F5F2;transition:transform .15s ease}
+.plc-x2.on .plc-sw{background:#DDF58B}.plc-x2.on .plc-sw::after{transform:translateX(18px);background:#111214}
 .b-sky{background:#A6D8FA;color:#0C1822}
 .restpill{appearance:none;border:0;cursor:pointer;font:inherit;height:44px;padding:0 20px;border-radius:999px;background:rgba(166,216,250,.14);color:#E6F3FD;font-weight:600;font-size:14px;transition:transform .12s ease}
 .restpill:active{transform:scale(.95)}
+.set-pill{appearance:none;border:0;cursor:pointer;font:inherit;height:44px;padding:0 18px;border-radius:999px;background:rgba(245,245,242,.1);color:#F5F5F2;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:transform .12s ease,background .12s ease}
+.set-pill-off{opacity:.35;pointer-events:none;filter:saturate(.5)}
+.set-pill:active{transform:scale(.95);background:rgba(245,245,242,.16)}
 .ws-adapt{appearance:none;border:0;cursor:pointer;font:inherit;margin-top:10px;min-height:50px;width:100%;border-radius:999px;background:transparent;color:#B7A6F6;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 0 0 1.5px #3A3B42}
 .ws-dock{position:sticky;bottom:0;margin:0 -18px -28px;padding:18px 18px 22px;z-index:5}
 .ws.resting .ws-adapt{color:#A6D8FA;box-shadow:inset 0 0 0 1.5px rgba(166,216,250,.25)}
@@ -508,8 +530,8 @@ button.dc.d-tap{cursor:pointer}
 .ic-btn{appearance:none;cursor:pointer;font:inherit;border:0;flex:none;width:40px;height:40px;border-radius:50%;background:rgba(245,245,242,.1);color:#F5F5F2;display:flex;align-items:center;justify-content:center;transition:transform .12s ease,background .15s ease}
 .ic-btn:active{transform:scale(.92)}
 .ic-btn[aria-expanded="true"]{background:#DDF58B;color:#111214}
-.ws-gated .numtile,.ws-gated .ws-dock .btn,.ws-gated .ws-adapt{opacity:.35;pointer-events:none;filter:saturate(.5);transition:opacity .25s ease}
-.numtile,.ws-dock .btn,.ws-adapt{transition:opacity .25s ease}
+.ws-gated .numtile,.ws-gated .ws-dock .btn,.ws-gated .ws-adapt,.ws-gated .set-prog,.ws-gated .set-gate{opacity:.35;pointer-events:none;filter:saturate(.5);transition:opacity .25s ease}
+.numtile,.ws-dock .btn,.ws-adapt,.set-prog{transition:opacity .25s ease}
 /* Long names and words always wrap rather than run off the screen. */
 .sp{overflow-wrap:break-word}
 .sp h1,.sp h2{overflow-wrap:anywhere;hyphens:auto}
@@ -784,6 +806,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
     <section class="edge" aria-label="Today's workout" style="position: relative; overflow: hidden; isolation: isolate; background: #1C1D21; border-radius: 34px; padding: 24px 18px 18px; display: flex; flex-direction: column">
       <div class="wc-amb" aria-hidden="true"><span class="wc-b l"></span><span class="wc-b g"></span></div>
+      <sc-if value="{{pv.whereMatters}}" hint-placeholder-val="{{ true }}"><div class="sw-tabs" role="tablist" aria-label="Where you’re training" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin: -6px 0 18px"><sc-for list="{{pv.whereOpts}}" as="w" hint-placeholder-count="3"><button class="sw-tab {{w.cls}}" role="tab" aria-selected="{{w.sel}}" onClick="{{w.pick}}" style="font-size: 15px"><span class="sw-tab-l">{{w.label}}</span></button></sc-for></div></sc-if>
       <span style="font-size: 14px; font-weight: 600; color: #B7A6F6; padding: 0 4px">Today's workout</span>
       <h2 class="d" style="font-size: 36px; margin-top: 8px; padding: 0 4px">{{plan.title}}</h2>
       <span class="mut" style="font-size: 15px; margin-top: 8px; padding: 0 4px">{{todayMeta}}</span>
@@ -791,7 +814,6 @@ body.kb [data-chat-wrap]{bottom:0!important}
       <button class="pv-toggle" onClick="{{pv.toggle}}" aria-expanded="{{pv.open}}"><span>{{pv.label}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pv.ic}}"></path></svg></button>
       <sc-if value="{{pv.open}}" hint-placeholder-val="{{ false }}">
       <div class="pv-list rise">
-        <div class="sw-tabs" role="tablist" aria-label="Where you’re training" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 4px"><sc-for list="{{pv.whereOpts}}" as="w" hint-placeholder-count="3"><button class="sw-tab {{w.cls}}" role="tab" aria-selected="{{w.sel}}" onClick="{{w.pick}}" style="font-size: 14px"><span class="sw-tab-l">{{w.label}}</span></button></sc-for></div>
         <sc-if value="{{pv.otherEd}}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 0 4px; font-size: 13px">{{pv.otherTxt}}</p></sc-if>
         <sc-for list="{{pv.rows}}" as="r" hint-placeholder-count="4">
         <div class="pv-row">
@@ -975,7 +997,6 @@ body.kb [data-chat-wrap]{bottom:0!important}
       <sc-for list="{{env.where}}" as="o" hint-placeholder-count="4">
         <button class="edge" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="appearance: none; cursor: pointer; font: inherit; border: 0; border-radius: 26px; padding: 18px 16px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; position: relative; {{o.st}}">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.ic}}"></path></svg>
-          <sc-if value="{{o.usual}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 16px; right: 14px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #26272C; color: #D4D4D8">Usual</span></sc-if>
           <span style="font-weight: 600; font-size: 18px">{{o.label}}</span>
         </button>
       </sc-for>
@@ -1009,7 +1030,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <section class="rise" aria-label="Spark AI Coach" style="margin-top: 26px; background: #1C1D21; border-radius: 26px; padding: 18px; box-shadow: inset 0 0 0 1.5px #B7A6F6; display: flex; flex-direction: column; gap: 12px">
       <div class="row" style="gap: 12px">
         <span class="av"><img src="img/logo.png" alt="" style="width: 26px; height: auto"></span>
-        <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600; color: #B7A6F6">Spark AI Coach</span><span class="mut" style="display: block; font-size: 13px">{{ep.coachSub}}</span></span>
+        <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600; color: #B7A6F6">{{coachName}}</span><span class="mut" style="display: block; font-size: 13px">{{ep.coachSub}}</span></span>
       </div>
       <p style="margin: 0; font-size: 18px; line-height: 1.45"><sc-for list="{{ep.coachW}}" as="gw" hint-placeholder-count="8"><span class="{{gw.c}}" style="{{gw.st}}">{{gw.t}}</span></sc-for></p>
       <sc-if value="{{ep.hasTips}}" hint-placeholder-val="{{ true }}">
@@ -1147,10 +1168,11 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div class="row" style="gap: 12px">
       <button class="ib ws-ib" aria-label="Pause" onClick="{{pause}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"></rect><rect x="14" y="5" width="4" height="14" rx="1.5"></rect></svg></button>
       <span style="flex: 1; min-width: 0">
-        <span class="row" style="justify-content: space-between; gap: 8px"><span class="ws-mut" style="font-size: 13px; font-weight: 600">Exercise {{act.pos}} of {{act.count}} <span style="opacity: .75; font-weight: 500">· {{act.left}}</span></span><sc-if value="{{quiet}}" hint-placeholder-val="{{ false }}"><button class="ws-mut" onClick="{{quietOff}}" style="appearance: none; border: 0; background: none; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; padding: 0">Quiet mode · Turn off</button></sc-if></span>
+        <span class="row" style="justify-content: space-between; gap: 8px"><span class="ws-mut ws-stat" style="font-size: 13px; font-weight: 600">Exercise {{act.pos}} of {{act.count}}<span class="ws-left" style="opacity: .75; font-weight: 500"> · {{act.left}}</span></span><sc-if value="{{quiet}}" hint-placeholder-val="{{ false }}"><button class="ws-mut" onClick="{{quietOff}}" style="appearance: none; border: 0; background: none; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; padding: 0">Quiet mode · Turn off</button></sc-if></span>
         <span class="row {{barsCls}}" style="gap: 5px; margin-top: 8px"><sc-for list="{{act.bars}}" as="b" hint-placeholder-count="4"><span class="seg {{b.cls}}" style="height: 6px"></span></sc-for></span>
       </span>
-      <button class="ws-end" onClick="{{finish}}">End</button>
+      <sc-if value="{{act.topSkip}}" hint-placeholder-val="{{ true }}"><button class="ws-end ws-skip" onClick="{{act.skipAsk}}" aria-label="Skip this exercise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5l10 6.5-10 6.5z"></path><path d="M19 5v14"></path></svg></button></sc-if>
+      <button class="ws-end" onClick="{{act.endAsk}}">End</button>
     </div>
 
     <sc-if value="{{act.toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast rise" style="margin-top: 14px; background: #DDF58B; color: #111214"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{toast}}</div></sc-if>
@@ -1164,12 +1186,17 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <!-- ===== SET STAGE ===== -->
     <sc-if value="{{notResting}}" hint-placeholder-val="{{ true }}">
     <section class="rise edge" style="position: relative; overflow: hidden; isolation: isolate; margin-top: 16px; border-radius: 32px; padding: 22px 20px 20px; background: radial-gradient(120% 90% at 85% 0%, rgba(183,166,246,.42), rgba(183,166,246,0) 55%), radial-gradient(90% 80% at 0% 100%, rgba(221,245,139,.20), rgba(221,245,139,0) 60%), #1C1D21">
-      <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 10px">
+      <div class="row" style="justify-content: space-between; align-items: center; gap: 10px; margin-top: -3px">
         <span class="tag" style="background: rgba(17,18,20,.55); color: #DDF58B">{{act.kitLabel}}</span>
         <span class="row" style="gap: 8px; flex: none"><button class="ic-btn" onClick="{{act.rename}}" aria-label="Rename this exercise: logged the wrong one?"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button><button class="ic-btn" onClick="{{openSwitch}}" aria-label="Switch to a similar exercise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg></button><button class="ic-btn" onClick="{{toggleCues}}" aria-expanded="{{showCues}}" aria-label="{{cuesLabel}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15M12 18.5v.5"></path></svg></button></span>
       </div>
       <h1 class="d" style="font-size: 34px; margin-top: 16px">{{act.ex.name}}</h1>
       <sc-if value="{{act.warmOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #C9C9CF">{{act.warmLine}}</p></sc-if>
+      <sc-if value="{{act.showRing}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(245,245,242,.12)">
+        <span class="d" style="display: block; font-size: 24px">{{act.setLine}}</span>
+        <span style="display: block; font-size: 14px; line-height: 1.4; color: #C9C9CF; margin-top: 2px">{{act.lastLine}}</span>
+        <div class="row" role="img" aria-label="{{act.setLine}}" style="gap: 6px; margin-top: 12px"><sc-for list="{{act.setSegs}}" as="g" hint-placeholder-count="3"><span style="flex: 1; height: 6px; border-radius: 999px; transition: background .35s ease; {{g.st}}"></span></sc-for></div>
+      </div></sc-if>
       
       <sc-if value="{{act.tools.dropActive}}" hint-placeholder-val="{{ false }}"><div class="sw-ask rise" style="border-color: rgba(221,245,139,.5)"><span style="display: block; font-size: 15px; line-height: 1.45">{{act.tools.dropLine}}</span><div class="row" style="gap: 8px; margin-top: 10px; flex-wrap: wrap"><button class="btn b-ghost sm" onClick="{{act.tools.dropCancel}}">Cancel drop set</button></div></div></sc-if>
       <sc-if value="{{swAsk.on}}" hint-placeholder-val="{{ false }}"><div class="sw-ask rise"><span style="font-size: 15px; line-height: 1.45">{{swAsk.text}}</span><div class="row" style="gap: 8px; margin-top: 10px"><button class="btn sm" style="background: #DDF58B; color: #111214" onClick="{{swAsk.yes}}">Yes, from now on</button><button class="btn b-ghost sm" onClick="{{swAsk.no}}">Just today</button></div></div></sc-if>
@@ -1182,7 +1209,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
       <section class="rise" aria-label="Spark AI Coach" style="margin-top: 14px; background: rgba(17,18,20,.6); border-radius: 26px; padding: 16px; box-shadow: inset 0 0 0 1.5px #B7A6F6; display: flex; flex-direction: column; gap: 12px">
         <div class="row" style="gap: 10px">
           <span class="av" style="width: 34px; height: 34px"><img src="img/logo.png" alt="" style="width: 20px; height: auto"></span>
-          <span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 600; color: #B7A6F6">Spark AI Coach</span><span class="mut" style="display: block; font-size: 12px">{{act.prog.when}}</span></span>
+          <span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 600; color: #B7A6F6">{{coachName}}</span><span class="mut" style="display: block; font-size: 12px">{{act.prog.when}}</span></span>
         </div>
         <p style="margin: 0; font-size: 16px; line-height: 1.45"><sc-for list="{{act.prog.textW}}" as="gw" hint-placeholder-count="8"><span class="{{gw.c}}" style="{{gw.st}}">{{gw.t}}</span></sc-for></p>
         <sc-if value="{{act.prog.hasBtns}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
@@ -1194,36 +1221,20 @@ body.kb [data-chat-wrap]{bottom:0!important}
     </section>
 
 
-    <div style="flex: 1; min-height: 12px; display: flex; align-items: center; justify-content: center">
-      <sc-if value="{{act.showRing}}" hint-placeholder-val="{{ false }}">
-      <div class="rise" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0">
-        <div style="position: relative; width: 196px; height: 196px">
-          <svg width="196" height="196" viewBox="0 0 200 200" role="img" aria-label="{{act.setLine}}" style="position: absolute; inset: 0">
-            <circle cx="100" cy="100" r="96" fill="none" stroke="#DDF58B" stroke-opacity=".06" stroke-width="2"></circle>
-            <circle cx="100" cy="100" r="80" fill="none" stroke="#1C1D21" stroke-width="14"></circle>
-            <circle cx="100" cy="100" r="80" fill="none" stroke="#DDF58B" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{act.ringDash}}" transform="rotate(-90 100 100)"></circle>
-          </svg>
-          <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
-            <span class="ws-mut" style="font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Set</span>
-            <span class="n9" style="font-size: 64px; line-height: 1">{{act.setNow}}</span>
-            <span class="ws-mut" style="font-size: 14px; font-weight: 600">of {{act.setOf}}</span>
-          </span>
-        </div>
-        <span class="ws-mut" style="font-size: 14px; font-weight: 500">{{act.lastLine}}</span>
-      </div>
-      </sc-if>
+    <div style="flex: 1; min-height: 12px; display: flex; flex-direction: column; justify-content: flex-start">
     </div>
+    <sc-if value="{{act.hasPills}}" hint-placeholder-val="{{ true }}"><div class="set-gate" style="display: grid; grid-template-columns: {{act.gridCols}}; gap: 10px; margin-bottom: 10px"><sc-if value="{{act.pillPlates}}" hint-placeholder-val="{{ true }}"><button class="set-pill {{act.plateCls}}" style="width: 100%; justify-content: center" aria-disabled="{{act.plateDis}}" onClick="{{plc.open}}">Plate calculator</button></sc-if><sc-if value="{{act.plateGap}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true"></span></sc-if><sc-if value="{{act.tools.dropBtn}}" hint-placeholder-val="{{ true }}"><button class="set-pill" style="width: 100%; justify-content: center" aria-label="{{act.tools.dropAria}}" onClick="{{act.tools.dropGo}}">{{act.tools.dropBtnLabel}}</button></sc-if></div></sc-if>
     <div style="display: grid; grid-template-columns: {{act.gridCols}}; gap: 10px">
       <sc-if value="{{act.hasKg}}" hint-placeholder-val="{{ true }}">
       <div class="numtile">
-        <span class="row" style="justify-content: space-between; gap: 6px; align-self: stretch"><span class="ws-mut" style="font-size: 13px; font-weight: 600">{{act.kgLabel}}</span><span class="unit-sw" role="group" aria-label="Units"><sc-for list="{{act.unitSw}}" as="u" hint-placeholder-count="2"><button class="{{u.cls}}" aria-pressed="{{u.on}}" onClick="{{u.pick}}">{{u.label}}</button></sc-for></span></span>
+        <span class="row nt-head" style="justify-content: space-between; gap: 6px; align-self: stretch"><span class="ws-mut" style="font-size: 13px; font-weight: 600">{{act.kgLabel}}</span><span class="unit-sw" role="group" aria-label="Units"><sc-for list="{{act.unitSw}}" as="u" hint-placeholder-count="2"><button class="{{u.cls}}" aria-pressed="{{u.on}}" onClick="{{u.pick}}">{{u.label}}</button></sc-for></span></span>
         <span style="white-space: nowrap; display: flex; align-items: flex-end; height: 54px"><input id="sp-kg" class="kg-in n9" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Weight, tap to type" value="{{act.kgIn}}" style="font-size: {{act.kgSize}}; width: {{act.kgW}}" onFocus="{{kgFocus}}" onChange="{{kgType}}" onBlur="{{kgCommit}}" onKeyDown="{{kgKey}}"><span class="ws-mut" style="font-size: 14px; font-weight: 600; margin-left: 4px">{{act.unitShort}}</span></span>
         <span class="row" style="gap: 8px"><button class="numbtn" aria-label="Less weight" onClick="{{kgDown}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button class="numbtn" aria-label="More weight" onClick="{{kgUp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></span>
       </div>
       </sc-if>
       <div class="numtile">
-        <span class="ws-mut" style="font-size: 13px; font-weight: 600">{{act.repTitle}}</span>
-        <span style="white-space: nowrap; display: flex; align-items: flex-end; height: 54px"><span class="n9" style="font-size: 52px">{{act.reps}}</span><span class="ws-mut" style="font-size: 14px; font-weight: 600; margin-left: 4px">{{act.repUnit}}</span></span>
+        <span class="row nt-head" style="align-self: stretch"><span class="ws-mut" style="font-size: 13px; font-weight: 600">{{act.repTitle}}</span></span>
+        <span style="white-space: nowrap; display: flex; align-items: flex-end; height: 54px"><span class="n9 rep-n" style="font-size: 52px">{{act.reps}}</span><span class="ws-mut" style="font-size: 14px; font-weight: 600; margin-left: 4px">{{act.repUnit}}</span></span>
         <span class="row" style="gap: 8px"><button class="numbtn" aria-label="Fewer" onClick="{{repDown}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button class="numbtn" aria-label="More" onClick="{{repUp}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></span>
       </div>
     </div>
@@ -1362,7 +1373,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
       <span style="width: 56px; height: 56px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; {{act.primaryIcSt}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{act.primaryIc}}"></path></svg></span>
       <span class="d" style="font-size: 21px; text-align: left">{{act.primaryLabel}}</span>
     </button>
-    <sc-if value="{{act.tools.dropBtn}}" hint-placeholder-val="{{ true }}"><button class="btn" style="flex: none; width: 118px; min-height: 76px; padding: 0 8px; background: {{wsBg}}; color: #DDF58B; box-shadow: inset 0 0 0 2px rgba(221,245,139,.55); border-radius: 999px" aria-label="{{act.tools.dropAria}}" onClick="{{act.tools.dropGo}}"><span style="font-size: 16px; font-weight: 700">{{act.tools.dropBtnLabel}}</span></button></sc-if>
+
     </div>
     </sc-if>
     <button class="ws-adapt" onClick="{{nav.adapt}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11M4 7l3-3M4 7l3 3M20 17H9M20 17l-3-3M20 17l-3 3"></path></svg>Something's not right? Adapt</button>
@@ -1522,7 +1533,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
   <section class="rise" aria-label="Spark AI Coach" style="margin-top: 18px; background: #1C1D21; border-radius: 26px; padding: 18px; box-shadow: inset 0 0 0 1.5px #B7A6F6; display: flex; flex-direction: column; gap: 12px">
     <div class="row" style="gap: 12px">
       <span class="av"><img src="img/logo.png" alt="" style="width: 26px; height: auto"></span>
-      <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600; color: #B7A6F6">Spark AI Coach</span><span class="mut" style="display: block; font-size: 13px">You did it</span></span>
+      <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600; color: #B7A6F6">{{coachName}}</span><span class="mut" style="display: block; font-size: 13px">You did it</span></span>
     </div>
     <p style="margin: 0; font-size: 18px; line-height: 1.45"><sc-for list="{{wu.coachW}}" as="gw" hint-placeholder-count="8"><span class="{{gw.c}}" style="{{gw.st}}">{{gw.t}}</span></sc-for></p>
   </section>
@@ -1552,11 +1563,6 @@ body.kb [data-chat-wrap]{bottom:0!important}
   </div>
   <h1 class="d" style="font-size: 34px; margin-top: 20px">{{done.title}}</h1>
   <p class="mut" style="margin: 8px 0 0; font-size: 16px; line-height: 1.5">{{done.msg}}</p>
-  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px">
-    <div style="background: #DDF58B; color: #111214; border-radius: 20px; padding: 14px"><span class="n9" style="font-size: 26px; display: block">{{done.sets}}</span><span style="font-size: 12px; font-weight: 500">Sets logged</span></div>
-    <div style="background: #B7A6F6; color: #111214; border-radius: 20px; padding: 14px"><span class="n9" style="font-size: 26px; display: block">{{done.adapted}}</span><span style="font-size: 12px; font-weight: 500">Times adapted</span></div>
-    <div style="background: #F5F5F2; color: #111214; border-radius: 20px; padding: 14px"><span class="n9" style="font-size: 26px; display: block">{{done.pbCount}}</span><span style="font-size: 12px; font-weight: 500">Personal bests</span></div>
-  </div>
   <sc-for list="{{done.pbs}}" as="p" hint-placeholder-count="1">
     <div style="margin-top: 10px; background: #1C1D21; border-radius: 22px; padding: 14px 16px; display: flex; gap: 14px; align-items: center">
       <span style="width: 44px; height: 44px; border-radius: 50%; background: #DDF58B; color: #111214; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"></path></svg></span>
@@ -1810,7 +1816,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 170</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 190</p>
 </div>
 </sc-if>
 
@@ -1859,7 +1865,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 <sc-if value="{{act.tools.sheetOn}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 72; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{act.tools.sheetClose}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.6); cursor: pointer"></button>
-  <div class="rise" role="dialog" aria-label="Drop set" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px">
+  <div class="rise" role="dialog" aria-label="Drop set" style="position: relative; height: 88%; max-height: 88%; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px">
     <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><h2 class="d" style="font-size: 26px">Drop set</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{act.tools.sheetClose}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
     <p style="margin: 8px 0 0; font-size: 17px; font-weight: 600; line-height: 1.4">{{act.tools.sheetQ}}</p>
     <div class="row" style="gap: 12px; margin-top: 18px; align-items: center">
@@ -1868,7 +1874,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
       <button class="btn b-ghost" style="width: 72px; height: 64px; font-size: 28px; flex: none" aria-label="One more rep" onClick="{{act.tools.sheetInc}}">+</button>
     </div>
     <p class="mut" style="margin: 14px 0 0; font-size: 15px; text-align: center">{{act.tools.sheetLeft}}</p>
-    <button class="btn b-lime full" style="margin-top: 16px; min-height: 64px" onClick="{{act.tools.sheetConfirm}}">{{act.tools.sheetGo}}</button>
+    <button class="btn b-lime full" style="margin-top: 16px; min-height: 64px; flex: none" onClick="{{act.tools.sheetConfirm}}">{{act.tools.sheetGo}}</button>
   </div>
 </div>
 </sc-if>
@@ -1882,6 +1888,36 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: #D4D4D8">{{cf.body}}</p>
     <button class="btn full" style="margin-top: 20px; min-height: 60px; background: {{cf.yesBg}}; color: #111214" onClick="{{cf.yes}}">{{cf.yesLabel}}</button>
     <button class="link" style="display: block; margin: 12px auto 0; min-height: 40px; font-size: 15px; color: #B7A6F6" onClick="{{cf.no}}">No, keep it as it is</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ================= PLATE CALCULATOR ================= -->
+<sc-if value="{{plc.on}}" hint-placeholder-val="{{ false }}">
+<div class="sw-wrap">
+  <button class="sw-dim" aria-label="Close" onClick="{{plc.close}}"></button>
+  <div class="sw-card rise" role="dialog" aria-modal="true" aria-label="Plate calculator">
+    <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><h2 class="d" style="font-size: 26px; min-width: 0">Add up your plates</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{plc.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <p class="mut" style="margin: 8px 0 14px; font-size: 15px; line-height: 1.45">Tap each plate you’re loading.</p>
+    <div class="sw-tabs" role="tablist" aria-label="Units" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0"><sc-for list="{{plc.tabs}}" as="t" hint-placeholder-count="2"><button class="sw-tab {{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="font-size: 15px"><span class="sw-tab-l">{{t.label}}</span></button></sc-for></div>
+    <div class="plc-grid">
+      <sc-for list="{{plc.plates}}" as="pl" hint-placeholder-count="8">
+        <button class="plc-plate" aria-label="{{pl.aria}}" onClick="{{pl.add}}" style="width: {{pl.size}}; height: {{pl.size}}"><span class="plc-v" style="font-size: {{pl.fs}}">{{pl.label}}</span><sc-if value="{{pl.has}}" hint-placeholder-val="{{ false }}"><span class="plc-n" aria-hidden="true">{{pl.n}}</span></sc-if></button>
+      </sc-for>
+    </div>
+    <button class="plc-x2 {{plc.x2Cls}}" role="switch" aria-checked="{{plc.x2}}" onClick="{{plc.toggleX2}}"><span class="d" style="font-size: 22px; width: 40px; flex: none">×2</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 16px">Plates on both sides?</span><span class="mut" style="display: block; font-size: 13px; margin-top: 2px">Doubles your plates. For bars, machines and racks.</span></span><span class="plc-sw" aria-hidden="true"></span></button>
+    <div class="row" style="gap: 8px; margin-top: 14px; flex-wrap: wrap; align-items: center">
+      <span class="mut" style="font-size: 14px; font-weight: 600; margin-right: 2px">Add the bar?</span>
+      <sc-for list="{{plc.bars}}" as="br" hint-placeholder-count="3"><button class="chip {{br.cls}}" aria-pressed="{{br.on}}" onClick="{{br.pick}}" style="min-height: 38px; padding: 0 14px">{{br.label}}</button></sc-for>
+    </div>
+    <div style="margin-top: 18px; background: #111214; border-radius: 24px; padding: 16px 18px">
+      <span class="mut" style="font-size: 13px; font-weight: 600">Total</span>
+      <span style="display: flex; align-items: baseline; gap: 6px; margin-top: 2px"><span class="n9" style="font-size: 52px; line-height: 1">{{plc.totalTxt}}</span><span class="mut" style="font-size: 16px; font-weight: 600">{{plc.uLabel}}</span></span>
+      <sc-if value="{{plc.has}}" hint-placeholder-val="{{ true }}"><span class="mut" style="display: block; font-size: 14px; margin-top: 6px; line-height: 1.4">{{plc.sumTxt}}</span>
+      <div class="row" style="gap: 6px; flex-wrap: wrap; margin-top: 12px"><sc-for list="{{plc.stack}}" as="c" hint-placeholder-count="3"><button class="plc-chip" aria-label="{{c.aria}}" onClick="{{c.rm}}">{{c.label}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-for><button class="link" style="min-height: 34px; padding: 0 6px; font-size: 14px" onClick="{{plc.clear}}">Clear</button></div></sc-if>
+      <sc-if value="{{plc.none}}" hint-placeholder-val="{{ false }}"><span class="mut" style="display: block; font-size: 14px; margin-top: 6px">Nothing loaded yet.</span></sc-if>
+    </div>
+    <button class="btn b-lime full" style="margin-top: 16px; {{plc.useSt}}" aria-disabled="{{plc.none}}" onClick="{{plc.use}}">{{plc.useLabel}}</button>
   </div>
 </div>
 </sc-if>
@@ -1927,7 +1963,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <section class="rise" aria-label="Spark AI Coach" style="margin-top: 26px; background: #1C1D21; border-radius: 26px; padding: 18px; box-shadow: inset 0 0 0 1.5px #B7A6F6; display: flex; flex-direction: column; gap: 12px">
       <div class="row" style="gap: 12px">
         <span class="av"><img src="img/logo.png" alt="" style="width: 26px; height: auto"></span>
-        <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600; color: #B7A6F6">Spark AI Coach</span><span class="mut" style="display: block; font-size: 13px">Why it’s worth 30 seconds</span></span>
+        <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600; color: #B7A6F6">{{coachName}}</span><span class="mut" style="display: block; font-size: 13px">Why it’s worth 30 seconds</span></span>
       </div>
       <p style="margin: 0; font-size: 18px; line-height: 1.45"><sc-for list="{{ciPop.coachW}}" as="gw" hint-placeholder-count="8"><span class="{{gw.c}}" style="{{gw.st}}">{{gw.t}}</span></sc-for></p>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px; border-top: 1px solid #2A2B30">
@@ -2114,18 +2150,18 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <p class="mut" style="margin: 8px 0 14px; font-size: 15px; line-height: 1.45">{{sw.sub}}</p>
     <sc-if value="{{sw.notAdd}}" hint-placeholder-val="{{ true }}"><div class="sw-tabs" role="tablist" aria-label="What to switch to" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px"><sc-for list="{{sw.modes}}" as="t" hint-placeholder-count="2"><button class="sw-tab {{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="font-size: 14px"><span class="sw-tab-l">{{t.label}}</span></button></sc-for></div></sc-if>
     <sc-if value="{{sw.same}}" hint-placeholder-val="{{ true }}">
-    <sc-if value="{{sw.hasTabs}}" hint-placeholder-val="{{ true }}"><div class="sw-tabs" role="tablist" aria-label="Kit" style="grid-template-columns: {{sw.tabCols}}"><sc-for list="{{sw.tabs}}" as="t" hint-placeholder-count="4"><button class="sw-tab {{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}"><span class="sw-tab-l">{{t.label}}</span><span class="sw-tab-n">{{t.count}}</span></button></sc-for></div></sc-if>
+    <sc-if value="{{sw.hasTabs}}" hint-placeholder-val="{{ true }}"><div class="sw-tabs" role="tablist" aria-label="Kit" style="grid-template-columns: {{sw.tabCols}}; {{sw.tabWrap}}"><sc-for list="{{sw.tabs}}" as="t" hint-placeholder-count="4"><button class="sw-tab {{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}"><span class="sw-tab-l">{{t.label}}</span><span class="sw-tab-n">{{t.count}}</span></button></sc-for></div></sc-if>
     <sc-if value="{{sw.tabEmpty}}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 6px 4px 0; font-size: 14px; line-height: 1.5">{{sw.tabEmptyText}}</p></sc-if>
     <div style="display: flex; flex-direction: column; gap: 8px" role="tabpanel">
-      <sc-for list="{{sw.opts}}" as="o" hint-placeholder-count="4"><button class="sw-opt" onClick="{{o.pick}}"><span style="flex: 1; min-width: 0; text-align: left"><span style="display: block; font-weight: 600; font-size: 16px">{{o.name}}</span><span class="mut" style="display: block; font-size: 13px; margin-top: 2px">{{o.area}}<sc-if value="{{o.hasLast}}" hint-placeholder-val="{{ false }}"> · {{o.last}}</sc-if></span></span></button></sc-for>
+      <sc-for list="{{sw.opts}}" as="o" hint-placeholder-count="4"><sc-if value="{{o.hasHead}}" hint-placeholder-val="{{ false }}"><span class="sw-head">{{o.head}}</span></sc-if><button class="sw-opt" onClick="{{o.pick}}"><span style="flex: 1; min-width: 0; text-align: left"><span style="display: block; font-weight: 600; font-size: 16px">{{o.name}}</span><span class="mut" style="display: block; font-size: 13px; margin-top: 2px">{{o.area}}<sc-if value="{{o.hasLast}}" hint-placeholder-val="{{ false }}"> · {{o.last}}</sc-if></span></span></button></sc-for>
     </div>
     </sc-if>
     <sc-if value="{{sw.other}}" hint-placeholder-val="{{ false }}">
     <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px"><sc-for list="{{sw.muscles}}" as="m" hint-placeholder-count="5"><button class="chip {{m.cls}}" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
     <sc-if value="{{sw.noMuscle}}" hint-placeholder-val="{{ true }}"><p class="mut" style="margin: 0 4px; font-size: 14px">Pick a muscle group to see what fits.</p></sc-if>
     <sc-if value="{{sw.mEmpty}}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 0 4px; font-size: 14px; line-height: 1.5">Nothing for that one with the kit you’ve got. Try another muscle group.</p></sc-if>
-    <sc-if value="{{sw.mHasTabs}}" hint-placeholder-val="{{ true }}"><div class="sw-tabs" role="tablist" aria-label="Kit" style="grid-template-columns: {{sw.mTabCols}}"><sc-for list="{{sw.mTabs}}" as="t" hint-placeholder-count="4"><button class="sw-tab {{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}"><span class="sw-tab-l">{{t.label}}</span><span class="sw-tab-n">{{t.count}}</span></button></sc-for></div></sc-if>
-    <div style="display: flex; flex-direction: column; gap: 8px" role="tabpanel"><sc-for list="{{sw.mOpts}}" as="o" hint-placeholder-count="4"><button class="sw-opt" onClick="{{o.pick}}"><span style="flex: 1; min-width: 0; text-align: left"><span style="display: block; font-weight: 600; font-size: 16px">{{o.name}}</span><span class="mut" style="display: block; font-size: 13px; margin-top: 2px">{{o.area}}</span></span><sc-if value="{{sw.mNoTabs}}" hint-placeholder-val="{{ false }}"><span class="mut" style="font-size: 13px; flex: none">{{o.kit}}</span></sc-if></button></sc-for></div>
+    <sc-if value="{{sw.mHasTabs}}" hint-placeholder-val="{{ true }}"><div class="sw-tabs" role="tablist" aria-label="Kit" style="grid-template-columns: {{sw.mTabCols}}; {{sw.mTabWrap}}"><sc-for list="{{sw.mTabs}}" as="t" hint-placeholder-count="4"><button class="sw-tab {{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}"><span class="sw-tab-l">{{t.label}}</span><span class="sw-tab-n">{{t.count}}</span></button></sc-for></div></sc-if>
+    <div style="display: flex; flex-direction: column; gap: 8px" role="tabpanel"><sc-for list="{{sw.mOpts}}" as="o" hint-placeholder-count="4"><sc-if value="{{o.hasHead}}" hint-placeholder-val="{{ false }}"><span class="sw-head">{{o.head}}</span></sc-if><button class="sw-opt" onClick="{{o.pick}}"><span style="flex: 1; min-width: 0; text-align: left"><span style="display: block; font-weight: 600; font-size: 16px">{{o.name}}</span><span class="mut" style="display: block; font-size: 13px; margin-top: 2px">{{o.area}}</span></span><sc-if value="{{sw.mNoTabs}}" hint-placeholder-val="{{ false }}"><span class="mut" style="font-size: 13px; flex: none">{{o.kit}}</span></sc-if></button></sc-for></div>
     </sc-if>
     <button class="cx-add" onClick="{{sw.addOwn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="flex: 1; text-align: left"><span style="display: block; font-weight: 600">Add your own exercise</span><span class="mut" style="font-size: 13px">Sled push, boxing bag, anything that’s not listed</span></span></button>
     <sc-if value="{{sw.pv}}" hint-placeholder-val="{{ false }}">
@@ -2534,9 +2570,9 @@ const EQUIP = {chest:'machine',dbbench:'free',cablepress:'cable',inclinedb:'free
   pulldown:'machine',pulldown1:'cable',pullover:'free',doorrow:'body',cablerow:'cable',machinerow:'machine',dbrow:'free',bbrow:'free',backext:'body',
   shoulder:'free',machinesp:'machine',arnold:'free',standpress:'free',pikepu:'body',latraise:'free',cablelat:'cable',machinelat:'machine',
   bicep:'free',cablecurl:'cable',machinecurl:'machine',hammer:'free',triceps:'cable',dipmachine:'machine',ohext:'free',cableoh:'cable',benchdip:'body',
-  legpress:'machine',goblet:'free',hacksquat:'machine',legext:'machine',squat:'body',rdl:'free',hamcurl:'machine',pullthrough:'cable',glutebridge:'body',
+  legpress:'plate',goblet:'free',hacksquat:'plate',legext:'machine',squat:'body',rdl:'free',hamcurl:'machine',pullthrough:'cable',glutebridge:'body',
   plank:'body',deadbug:'body',cablecrunch:'cable',abmachine:'machine',bike:'machine',rower:'machine',treadmill:'machine',xtrainer:'machine',stepjack:'body',
-  inclinemachine:'machine',smithbench:'machine',plateChest:'machine',lowfly:'cable',cablepress1:'cable',bbbench:'free',dbfly:'free',inclinebb:'free',declinepu:'body',kneepu:'body',chestdips:'body',assistpull:'machine',closepulldown:'machine',platepulldown:'machine',straightarm:'cable',kneelpulldown:'cable',bbpullover:'free',pullup:'body',chinup:'body',negpullup:'body',tbarrow:'machine',chestrow:'machine',reardeltm:'machine',cablerow1:'cable',facepull:'cable',widecablerow:'cable',inclinedbrow:'free',reversefly:'free',invertedrow:'body',superman:'body',smithsp:'machine',cablesp:'cable',bbohp:'free',landmine:'free',elevpike:'body',cableupright:'cable',cablereardelt:'cable',frontraise:'free',uprightrow:'free',ytw:'body',curlmachine:'machine',ropehammer:'cable',cablecurl1:'cable',ezcurl:'free',inclinecurl:'free',concentration:'free',chinhold:'body',tricepsmachine:'machine',assistdip:'machine',ropepush:'cable',singlepush:'cable',skull:'free',kickback:'free',closegrip:'free',diamondpu:'body',tridips:'body',smithsquat:'machine',beltsquat:'machine',cablesquat:'cable',bbsquat:'free',splitsquat:'free',dblunge:'free',stepup:'free',walklunge:'body',wallsit:'body',bwsplit:'body',seatedcurl:'machine',hipthrustm:'machine',abductor:'machine',backext45:'machine',cablekickback:'cable',cablerdl:'cable',bbdeadlift:'free',bbhipthrust:'free',kbswing:'free',sldl:'free',singlebridge:'body',bwkickback:'body',seatedcalf:'machine',standcalf:'machine',lpcalf:'machine',dbcalf:'free',bwcalf:'body',captain:'machine',rotary:'machine',woodchop:'cable',pallof:'cable',farmer:'free',russian:'free',weightcrunch:'free',sideplank:'body',hollow:'body',legraise:'body',mountain:'body',birddog:'body',stairs:'machine',airbike:'machine',skipping:'free',shadowbox:'body',march:'body'};
+  inclinemachine:'machine',smithbench:'plate',plateChest:'plate',lowfly:'cable',cablepress1:'cable',bbbench:'free',dbfly:'free',inclinebb:'free',declinepu:'body',kneepu:'body',chestdips:'body',assistpull:'machine',closepulldown:'machine',platepulldown:'plate',straightarm:'cable',kneelpulldown:'cable',bbpullover:'free',pullup:'body',chinup:'body',negpullup:'body',tbarrow:'plate',chestrow:'machine',reardeltm:'machine',cablerow1:'cable',facepull:'cable',widecablerow:'cable',inclinedbrow:'free',reversefly:'free',invertedrow:'body',superman:'body',smithsp:'plate',cablesp:'cable',bbohp:'free',landmine:'free',elevpike:'body',cableupright:'cable',cablereardelt:'cable',frontraise:'free',uprightrow:'free',ytw:'body',curlmachine:'machine',ropehammer:'cable',cablecurl1:'cable',ezcurl:'free',inclinecurl:'free',concentration:'free',chinhold:'body',tricepsmachine:'machine',assistdip:'machine',ropepush:'cable',singlepush:'cable',skull:'free',kickback:'free',closegrip:'free',diamondpu:'body',tridips:'body',smithsquat:'plate',beltsquat:'plate',cablesquat:'cable',bbsquat:'free',splitsquat:'free',dblunge:'free',stepup:'free',walklunge:'body',wallsit:'body',bwsplit:'body',seatedcurl:'machine',hipthrustm:'plate',abductor:'machine',backext45:'machine',cablekickback:'cable',cablerdl:'cable',bbdeadlift:'free',bbhipthrust:'free',kbswing:'free',sldl:'free',singlebridge:'body',bwkickback:'body',seatedcalf:'plate',standcalf:'machine',lpcalf:'plate',dbcalf:'free',bwcalf:'body',captain:'machine',rotary:'machine',woodchop:'cable',pallof:'cable',farmer:'free',russian:'free',weightcrunch:'free',sideplank:'body',hollow:'body',legraise:'body',mountain:'body',birddog:'body',stairs:'machine',airbike:'machine',skipping:'free',shadowbox:'body',march:'body'};
 // Resistance bands: their own kit, used at home (never picked at the gym).
 Object.assign(EX, {
   bandpress:{name:'Band chest press',area:'Chest · shoulders · triceps',reps:12,bw:true,cues:['Anchor the band behind you at chest height','Press forward until your arms are straight','Let it come back slowly']},
@@ -2552,8 +2588,140 @@ Object.assign(EX, {
 });
 Object.assign(EQUIP, {bandpress:'band', bandpulldown:'band', bandrow:'band', bandshoulder:'band', bandlat:'band', bandpullapart:'band', bandcurl:'band', bandpushdown:'band', bandsquat:'band', bandrdl:'band'});
 [['chest','bandpress'],['vpull','bandpulldown'],['row','bandrow'],['shoulder','bandshoulder'],['lateral','bandlat'],['lateral','bandpullapart'],['biceps','bandcurl'],['triceps','bandpushdown'],['squat','bandsquat'],['hinge','bandrdl']].forEach(function(x){ PAT[x[0]].push(x[1]); });
+// The full exercise library (v187): 112 more exercises across every kit, plus warm-up and recovery moves.
+Object.assign(EX, {
+  backextm:{name:'Back extension machine',area:'Lower back · glutes',reps:12,kg:30,best:35,step:2.5,unit:'kg',cues:['Hips against the pad, feet flat on the footplate','Lean back slowly until your body is straight','Come forward with control']},
+  pullovermachine:{name:'Pullover machine',area:'Lats · chest',reps:12,kg:30,best:35,step:2.5,unit:'kg',cues:['Elbows on the pads, hands resting on the bar','Sweep your elbows down towards your sides','Let them rise back slowly']},
+  glutekickm:{name:'Glute kickback machine',area:'Glutes',reps:12,kg:20,best:25,step:2.5,unit:'kg',cues:['Chest on the pad, one foot on the plate','Push back and up through your heel','Return slowly, then swap legs']},
+  adductor:{name:'Hip adductor machine',area:'Inner thighs',reps:15,kg:30,best:35,step:2.5,unit:'kg',cues:['Pads on the inside of your knees','Squeeze your knees together','Let them open slowly']},
+  plateIncline:{name:'Plate-loaded incline press',area:'Upper chest · shoulders · triceps',reps:10,kg:30,best:35,step:2.5,unit:'kg',cues:['Seat set so the handles line up with your upper chest','Press up and forward smoothly','Two seconds on the way back']},
+  smithIncline:{name:'Smith machine incline press',area:'Upper chest · shoulders · triceps',reps:10,kg:25,best:30,step:2.5,unit:'kg',cues:['Bench at about 30°, bar over your upper chest','Unhook, lower under control','Press up without locking out hard']},
+  plateHighRow:{name:'Plate-loaded high row',area:'Upper back · lats',reps:10,kg:30,best:35,step:2.5,unit:'kg',cues:['Chest against the pad, reach up for the handles','Pull down and back, elbows wide','Return slowly']},
+  plateRow:{name:'Plate-loaded row machine',area:'Back · biceps',reps:10,kg:30,best:35,step:2.5,unit:'kg',cues:['Chest on the pad, arms straight','Pull your elbows back past your body','Lower slowly']},
+  plateSP:{name:'Plate-loaded shoulder press',area:'Shoulders · triceps',reps:10,kg:20,best:25,step:2.5,unit:'kg',cues:['Handles just above shoulder height','Press up smoothly','Lower with control']},
+  pendulum:{name:'Pendulum squat',area:'Quads · glutes',reps:10,kg:40,best:50,step:5,unit:'kg',cues:['Back against the pad, shoulders under the pads','Sink down as deep as feels good','Drive up through the middle of your feet']},
+  smithCalf:{name:'Smith machine calf raise',area:'Calves',reps:15,kg:40,best:50,step:5,unit:'kg',cues:['Balls of your feet on a step, bar on your upper back','Rise up onto your toes','Lower your heels slowly']},
+  smithHipThrust:{name:'Smith machine hip thrust',area:'Glutes · hamstrings',reps:10,kg:40,best:50,step:5,unit:'kg',cues:['Upper back on a bench, padded bar across your hips','Drive your hips up and squeeze','Lower with control']},
+  smithRDL:{name:'Smith machine Romanian deadlift',area:'Hamstrings · glutes',reps:10,kg:30,best:40,step:5,unit:'kg',cues:['Soft knees, bar close to your legs','Push your hips back until you feel a stretch','Stand tall and squeeze your glutes']},
+  smithSplit:{name:'Smith machine split squat',area:'Legs · glutes',reps:10,kg:20,best:25,step:2.5,unit:'kg',cues:['One foot forward, one back, bar on your upper back','Lower your back knee towards the floor','Push up through your front foot, then swap']},
+  inclinewalk:{name:'Incline treadmill walk',area:'Heart · legs · glutes',reps:10,bw:true,repUnit:'minutes',cues:['Set an incline that makes you work but still lets you talk','Let go of the rails if you can','Lower the incline whenever you need']},
+  recumbent:{name:'Recumbent bike',area:'Heart · legs',reps:10,bw:true,repUnit:'minutes',cues:['Seat so your knee is slightly bent at the bottom','A pace you could chat at','Push a bit harder for the last minute']},
+  skierg:{name:'Ski erg',area:'Heart · back · arms',reps:5,bw:true,repUnit:'minutes',cues:['Reach up, then pull the handles down to your thighs','Hinge at your hips as you pull','Steady rhythm, rest when you need']},
+  sled:{name:'Sled push',area:'Heart · legs · glutes',reps:4,kg:40,best:50,step:10,unit:'kg',repUnit:'lengths',cues:['Hands on the poles, body leaning forward','Short, powerful steps','Walk back and rest between lengths']},
+  treadrun:{name:'Treadmill run',area:'Heart · legs',reps:10,bw:true,repUnit:'minutes',cues:['Start with a few minutes of walking','A pace you could still say a few words at','Slow to a walk whenever you need']},
+  hilofly:{name:'High-to-low cable fly',area:'Lower chest',reps:12,kg:7.5,best:10,step:2.5,unit:'kg',cues:['Pulleys set high, step forward','Sweep your hands down and together','Return slowly with soft elbows']},
+  cableshrug:{name:'Cable shrug',area:'Upper traps',reps:12,kg:20,best:25,step:2.5,unit:'kg',cues:['Low pulley, handle in each hand','Lift your shoulders straight up to your ears','Hold for a second, lower slowly']},
+  cablefront:{name:'Cable front raise',area:'Front shoulders',reps:12,kg:5,best:7.5,step:2.5,unit:'kg',cues:['Low pulley behind you, handle in one hand','Raise your arm in front to shoulder height','Lower slowly']},
+  cableyraise:{name:'Cable Y-raise',area:'Shoulders · upper back',reps:12,kg:2.5,best:5,step:2.5,unit:'kg',cues:['Low pulleys crossed, a handle in each hand','Raise your arms up and out into a Y','Lower slowly, keep it light']},
+  cablerevcurl:{name:'Cable reverse curl',area:'Forearms · biceps',reps:12,kg:10,best:12.5,step:2.5,unit:'kg',cues:['Bar on a low pulley, palms facing down','Curl up, elbows tucked in','Lower slowly']},
+  cablekick:{name:'Cable triceps kickback',area:'Triceps',reps:12,kg:5,best:7.5,step:2.5,unit:'kg',cues:['Low pulley, lean forward with your elbow tucked in','Straighten your arm behind you','Return slowly, then swap arms']},
+  cableabd:{name:'Cable hip abduction',area:'Outer glutes',reps:12,kg:5,best:7.5,step:2.5,unit:'kg',cues:['Ankle strap on your outside leg, side-on to the stack','Sweep your leg out to the side','Return slowly, then swap legs']},
+  cableadd:{name:'Cable hip adduction',area:'Inner thighs',reps:12,kg:5,best:7.5,step:2.5,unit:'kg',cues:['Ankle strap on your inside leg, side-on to the stack','Sweep your leg across in front of the other','Return slowly, then swap legs']},
+  declinebb:{name:'Decline bench press',area:'Lower chest · triceps',reps:8,kg:40,best:50,step:2.5,unit:'kg',cues:['Feet locked in, bar over your lower chest','Lower with control','Press up smoothly']},
+  inclinedbfly:{name:'Incline dumbbell fly',area:'Upper chest',reps:12,kg:8,best:10,step:2,unit:'kg each',cues:['Bench at about 30°, palms facing each other','Open your arms wide with soft elbows','Hug back up to the top']},
+  bbshrug:{name:'Barbell shrug',area:'Upper traps',reps:12,kg:40,best:50,step:2.5,unit:'kg',cues:['Bar in front of your thighs, arms straight','Lift your shoulders straight up','Hold for a second, lower slowly']},
+  dbshrug:{name:'Dumbbell shrug',area:'Upper traps',reps:12,kg:16,best:20,step:2,unit:'kg each',cues:['Dumbbells by your sides','Lift your shoulders straight up to your ears','Hold for a second, lower slowly']},
+  landminerow:{name:'Landmine row',area:'Back · biceps',reps:10,kg:20,best:25,step:2.5,unit:'kg',cues:['Straddle the bar, hinge forward with a flat back','Pull the bar up towards your chest','Lower with control']},
+  renegade:{name:'Renegade row',area:'Back · core',reps:8,kg:10,best:12,step:2,unit:'kg each',cues:['Plank on two dumbbells, feet wide','Row one dumbbell to your hip without twisting','Put it down, then the other side']},
+  kbpress:{name:'Kettlebell clean and press',area:'Shoulders · legs · whole body',reps:8,kg:12,best:16,step:4,unit:'kg',cues:['Clean the bell to your shoulder','Press it overhead, then lower to your shoulder','Swap sides each set']},
+  bbcurl:{name:'Barbell curl',area:'Biceps',reps:10,kg:20,best:25,step:2.5,unit:'kg',cues:['Hands shoulder-width, elbows by your sides','Curl the bar up without swinging','Lower slowly']},
+  preacher:{name:'Preacher curl',area:'Biceps',reps:10,kg:15,best:20,step:2.5,unit:'kg',cues:['Upper arms flat on the pad','Curl the bar up','Lower all the way, slowly']},
+  wristcurl:{name:'Wrist curl',area:'Forearms',reps:15,kg:6,best:8,step:2,unit:'kg each',cues:['Forearms on your thighs, palms up','Curl your wrists up','Lower slowly']},
+  zottman:{name:'Zottman curl',area:'Biceps · forearms',reps:10,kg:8,best:10,step:2,unit:'kg each',cues:['Curl up with palms facing up','Turn your palms down at the top','Lower slowly, then turn back']},
+  frontsquat:{name:'Barbell front squat',area:'Quads · glutes · core',reps:8,kg:30,best:40,step:2.5,unit:'kg',cues:['Bar resting on the front of your shoulders, elbows high','Sit down between your heels','Drive up, chest tall']},
+  bbrdl:{name:'Barbell Romanian deadlift',area:'Hamstrings · glutes · back',reps:8,kg:40,best:50,step:2.5,unit:'kg',cues:['Soft knees, bar close to your legs','Push your hips back, flat back','Stand tall and squeeze your glutes']},
+  dbhipthrust:{name:'Dumbbell hip thrust',area:'Glutes',reps:12,kg:16,best:20,step:2,unit:'kg',cues:['Upper back on a bench, dumbbell on your hips','Drive your hips up and squeeze','Lower with control']},
+  dblatlunge:{name:'Dumbbell lateral lunge',area:'Legs · inner thighs · glutes',reps:10,kg:8,best:10,step:2,unit:'kg each',cues:['Step wide to one side','Sit back into that hip, other leg straight','Push back to the middle, then swap']},
+  dbrevlunge:{name:'Dumbbell reverse lunge',area:'Legs · glutes',reps:10,kg:10,best:12,step:2,unit:'kg each',cues:['Step back and lower your back knee','Keep your front knee over your foot','Push through your front heel to stand']},
+  sumosquat:{name:'Dumbbell sumo squat',area:'Glutes · inner thighs · quads',reps:12,kg:16,best:20,step:2,unit:'kg',cues:['Feet wide, toes turned out, weight between your legs','Sit straight down','Squeeze your glutes to stand']},
+  thruster:{name:'Dumbbell thruster',area:'Legs · shoulders · heart',reps:10,kg:8,best:10,step:2,unit:'kg each',cues:['Dumbbells at your shoulders','Squat, then drive up and press overhead in one move','Lower to your shoulders and repeat']},
+  goodmorning:{name:'Good morning',area:'Hamstrings · lower back',reps:10,kg:20,best:25,step:2.5,unit:'kg',cues:['Bar on your upper back, soft knees','Push your hips back, flat back','Rise by squeezing your glutes']},
+  kbdeadlift:{name:'Kettlebell deadlift',area:'Hamstrings · glutes · back',reps:12,kg:16,best:20,step:4,unit:'kg',cues:['Bell between your feet','Hinge down with a flat back and grab it','Stand tall, then lower with control']},
+  sumodl:{name:'Sumo deadlift',area:'Glutes · inner thighs · hamstrings',reps:6,kg:50,best:60,step:2.5,unit:'kg',cues:['Wide stance, hands inside your knees','Chest up, push the floor apart','Lower with control']},
+  trapbar:{name:'Trap bar deadlift',area:'Legs · glutes · back',reps:6,kg:60,best:70,step:2.5,unit:'kg',cues:['Stand in the middle of the bar','Grip the handles, chest up, flat back','Push the floor away to stand']},
+  sidebend:{name:'Dumbbell side bend',area:'Obliques',reps:12,kg:10,best:12,step:2,unit:'kg',cues:['Dumbbell in one hand, stand tall','Lean to that side, then come back up','Swap sides each set']},
+  getup:{name:'Kettlebell Turkish get-up',area:'Core · shoulders · whole body',reps:3,kg:8,best:12,step:4,unit:'kg',cues:['Start light, eyes on the bell the whole time','Stand up step by step, arm straight overhead','Reverse the steps back down, then swap sides']},
+  suitcase:{name:'Suitcase carry',area:'Core · obliques · grip',reps:40,kg:16,best:20,step:2,unit:'kg',cues:['Heavy weight in one hand only','Walk tall without leaning, for the distance in metres','Swap hands and walk back']},
+  wrussian:{name:'Weighted Russian twist',area:'Core · obliques',reps:16,kg:5,best:6,step:1,unit:'kg',cues:['Sit with knees bent, lean back a little','Twist side to side with the weight','Slow and controlled']},
+  suspchest:{name:'Suspension trainer chest press',area:'Chest · shoulders · core',reps:10,bw:true,cues:['Face away from the anchor, arms out in front','Lower your chest between your hands','Push back up, body straight']},
+  widepu:{name:'Wide press-ups',area:'Chest · shoulders',reps:10,bw:true,cues:['Hands wider than your shoulders','Lower with control','Knees down is completely fine']},
+  susprow:{name:'Suspension trainer row',area:'Back · biceps',reps:10,bw:true,cues:['Face the anchor and lean back, arms straight','Pull your chest up to your hands','Lower slowly. Walk your feet back to make it easier']},
+  boxjump:{name:'Box jumps',area:'Legs · glutes · power',reps:8,bw:true,cues:['Start with a low box','Swing your arms and jump, landing softly','Step down, don’t jump down']},
+  clamshell:{name:'Clamshells',area:'Outer glutes',reps:15,bw:true,cues:['Lie on your side, knees bent','Open your top knee, feet together','Lower slowly, then swap sides']},
+  firehydrant:{name:'Fire hydrants',area:'Outer glutes',reps:12,bw:true,cues:['On hands and knees','Lift one knee out to the side','Lower slowly, then swap sides']},
+  jumpsquat:{name:'Jump squats',area:'Legs · glutes · heart',reps:10,bw:true,cues:['Squat down a little','Jump up, landing softly','Go straight into the next one, or reset between']},
+  latlunge:{name:'Lateral lunges',area:'Legs · inner thighs · glutes',reps:10,bw:true,cues:['Step wide to one side','Sit back into that hip, other leg straight','Push back to the middle, then swap']},
+  nordic:{name:'Nordic hamstring curl',area:'Hamstrings',reps:5,bw:true,cues:['Kneel with your heels anchored under something sturdy','Lower forward as slowly as you can','Catch yourself with your hands and push back up']},
+  revlunge:{name:'Reverse lunges',area:'Legs · glutes',reps:10,bw:true,cues:['Step back and lower your back knee','Keep your front knee over your foot','Push through your front heel to stand']},
+  singlecalf:{name:'Single-leg calf raise',area:'Calves',reps:12,bw:true,cues:['Stand on one foot on a step, hold on for balance','Rise onto your toes','Lower slowly, then swap']},
+  bwstepup:{name:'Step-ups',area:'Legs · glutes',reps:10,bw:true,cues:['Whole foot on the step','Push through that heel to stand up tall','Step down slowly, then swap legs']},
+  abwheel:{name:'Ab wheel rollout',area:'Core · shoulders',reps:8,bw:true,cues:['Start on your knees','Roll out only as far as you can keep your back flat','Pull back in with your stomach']},
+  bearcrawl:{name:'Bear crawl',area:'Core · shoulders · heart',reps:30,bw:true,repUnit:'seconds',cues:['Hands and feet down, knees just off the floor','Crawl forward with small steps','Keep your back flat']},
+  bicycle:{name:'Bicycle crunches',area:'Core · obliques',reps:20,bw:true,cues:['Lie on your back, hands lightly by your head','Bring one elbow towards the opposite knee','Swap sides in a slow, steady rhythm']},
+  crunch:{name:'Crunches',area:'Core',reps:15,bw:true,cues:['Lie on your back, knees bent','Curl your shoulders off the floor','Lower slowly']},
+  flutter:{name:'Flutter kicks',area:'Lower core',reps:30,bw:true,repUnit:'seconds',cues:['Lie on your back, lower back pressed down','Small, quick kicks with straight legs','Lift your legs higher to make it easier']},
+  hangknee:{name:'Hanging knee raise',area:'Core · grip',reps:10,bw:true,cues:['Hang from the bar, shoulders engaged','Lift your knees towards your chest','Lower slowly, no swinging']},
+  hangleg:{name:'Hanging leg raise',area:'Lower core · grip',reps:8,bw:true,cues:['Hang from the bar, shoulders engaged','Lift your straight legs as high as you can','Lower slowly, no swinging']},
+  shouldertap:{name:'Plank shoulder taps',area:'Core · shoulders',reps:20,bw:true,cues:['High plank, feet wide','Tap one shoulder with the opposite hand','Keep your hips still']},
+  revcrunch:{name:'Reverse crunch',area:'Lower core',reps:12,bw:true,cues:['Lie on your back, knees bent up','Curl your hips off the floor towards your chest','Lower slowly']},
+  situp:{name:'Sit-ups',area:'Core · hip flexors',reps:12,bw:true,cues:['Knees bent, feet flat','Sit all the way up','Lower slowly']},
+  vup:{name:'V-ups',area:'Core',reps:10,bw:true,cues:['Lie flat, arms overhead','Lift your arms and legs to meet in the middle','Lower slowly. Bend your knees to make it easier']},
+  burpee:{name:'Burpees',area:'Heart · whole body',reps:8,bw:true,cues:['Squat, hands down, step or jump back to a plank','Step or jump your feet back in','Stand up. Leave out the jump if you like']},
+  highknees:{name:'High knees',area:'Heart · legs',reps:30,bw:true,repUnit:'seconds',cues:['Run on the spot','Bring your knees up to hip height','March instead if you need to']},
+  jumpjack:{name:'Jumping jacks',area:'Heart · whole body',reps:30,bw:true,repUnit:'seconds',cues:['Jump your feet out as your arms go up','Jump back in as they come down','Step out instead of jumping if you like']},
+  skater:{name:'Skater jumps',area:'Heart · legs · glutes',reps:30,bw:true,repUnit:'seconds',cues:['Leap sideways onto one foot','Swing the other leg behind you','Leap back the other way']},
+  bandfly:{name:'Band fly',area:'Chest',reps:12,bw:true,cues:['Anchor the band behind you at chest height','Sweep your hands together in front','Return slowly with soft elbows']},
+  bandpressup:{name:'Band press-up',area:'Chest · arms · core',reps:10,bw:true,cues:['Band across your upper back, ends under your hands','Lower with control','Push up against the band']},
+  bandassist:{name:'Band assisted pull-up',area:'Back · biceps',reps:6,bw:true,cues:['Loop the band over the bar and put a knee or foot in it','Pull up until your chin is over the bar','Lower slowly']},
+  bandfacepull:{name:'Band face pull',area:'Upper back · rear shoulders',reps:15,bw:true,cues:['Anchor the band at face height','Pull the band towards your face, elbows high','Return slowly']},
+  bandstraight:{name:'Band straight-arm pulldown',area:'Lats',reps:12,bw:true,cues:['Anchor the band high','Arms straight, pull your hands down to your thighs','Return slowly']},
+  bandfront:{name:'Band front raise',area:'Front shoulders',reps:12,bw:true,cues:['Stand on the band','Raise your arms in front to shoulder height','Lower slowly']},
+  bandupright:{name:'Band upright row',area:'Shoulders · upper back',reps:12,bw:true,cues:['Stand on the band, hands close together','Pull up to your chest, elbows leading','Lower slowly']},
+  bandhammer:{name:'Band hammer curl',area:'Biceps · forearms',reps:15,bw:true,cues:['Stand on the band, palms facing each other','Curl up, elbows by your sides','Lower slowly']},
+  bandoh:{name:'Band overhead triceps extension',area:'Triceps',reps:15,bw:true,cues:['Stand on the band, hands behind your head','Straighten your arms overhead','Lower slowly']},
+  bandbridge:{name:'Band glute bridge',area:'Glutes · hamstrings',reps:15,bw:true,cues:['Mini band just above your knees','Push your knees out and lift your hips','Squeeze at the top, lower slowly']},
+  bandkick:{name:'Band glute kickback',area:'Glutes',reps:15,bw:true,cues:['On hands and knees, band around one foot','Push that foot back and up','Return slowly, then swap legs']},
+  bandgm:{name:'Band good morning',area:'Hamstrings · lower back',reps:15,bw:true,cues:['Stand on the band, loop it behind your neck','Push your hips back with a flat back','Rise by squeezing your glutes']},
+  bandwalk:{name:'Band lateral walk',area:'Outer glutes',reps:12,bw:true,cues:['Mini band around your legs, knees soft','Step sideways, keeping tension','Same number of steps back the other way']},
+  bandpallof:{name:'Band Pallof press',area:'Core',reps:10,bw:true,cues:['Band anchored at chest height, stand side-on','Press your hands straight out without twisting','Bring them back, then swap sides']},
+  bandchop:{name:'Band woodchop',area:'Core · obliques',reps:12,bw:true,cues:['Band anchored high, stand side-on','Pull it down and across your body','Return slowly, then swap sides']},
+  armcircles:{name:'Arm circles',area:'Shoulders',reps:20,bw:true,repUnit:'seconds each way',cues:['Arms out to your sides','Small circles, getting bigger','Then go the other way']},
+  banddislocate:{name:'Band shoulder dislocates',area:'Shoulders · chest',reps:10,bw:true,cues:['Hold the band wide in front of you','Lift it over your head and behind you','Bring it back over, slowly']},
+  calfstretch:{name:'Calf stretch',area:'Calves',reps:30,bw:true,repUnit:'seconds each side',cues:['Hands on a wall, one foot back','Press your back heel down','Hold, then swap']},
+  childpose:{name:'Child’s pose',area:'Back · hips',reps:30,bw:true,repUnit:'seconds',cues:['Kneel and sit back onto your heels','Reach your arms forward on the floor','Breathe slowly']},
+  deepsquat:{name:'Deep squat hold',area:'Hips · ankles',reps:30,bw:true,repUnit:'seconds',cues:['Sink into a low squat, heels down if you can','Hold onto something for balance if you need','Breathe and relax into it']},
+  downdog:{name:'Downward dog',area:'Hamstrings · calves · shoulders',reps:30,bw:true,repUnit:'seconds',cues:['Hands and feet down, hips up high','Push the floor away, heels towards the floor','Bend your knees as much as you like']},
+  foamlegs:{name:'Foam rolling: legs',area:'Quads · hamstrings · calves',reps:2,bw:true,repUnit:'minutes',cues:['Roll slowly up and down each muscle','Pause on any tight spots and breathe','Firm, not painful']},
+  foamback:{name:'Foam rolling: upper back',area:'Upper back',reps:1,bw:true,repUnit:'minutes',cues:['Roller across your upper back, hands behind your head','Lift your hips and roll slowly','Stay off your lower back']},
+  hamstretch:{name:'Hamstring stretch',area:'Hamstrings',reps:30,bw:true,repUnit:'seconds each side',cues:['Heel on a low step, leg straight','Lean forward from your hips','Hold, then swap']},
+  hipcircles:{name:'Hip circles',area:'Hips',reps:10,bw:true,repUnit:'each way',cues:['Hands on your hips, feet apart','Draw big, slow circles with your hips','Then go the other way']},
+  inchworm:{name:'Inchworm',area:'Hamstrings · shoulders · core',reps:6,bw:true,cues:['Bend down and put your hands on the floor','Walk your hands out to a plank','Walk your feet up to your hands and stand']},
+  legswings:{name:'Leg swings',area:'Hips · legs',reps:10,bw:true,repUnit:'each leg',cues:['Hold onto something for balance','Swing one leg forward and back, relaxed','Then side to side, then swap legs']},
+  pigeon:{name:'Pigeon stretch',area:'Glutes · hips',reps:30,bw:true,repUnit:'seconds each side',cues:['Front shin across in front of you, back leg long','Sink your hips down gently','Hold, then swap']},
+  wallslides:{name:'Scapular wall slides',area:'Upper back · shoulders',reps:10,bw:true,cues:['Back and arms against a wall, elbows bent','Slide your arms up, keeping contact','Slide back down slowly']},
+  quadstretch:{name:'Standing quad stretch',area:'Quads',reps:30,bw:true,repUnit:'seconds each side',cues:['Hold a wall for balance','Pull one heel towards your bottom','Knees together, hold, then swap']},
+  openbook:{name:'Thoracic open book',area:'Upper back',reps:8,bw:true,repUnit:'each side',cues:['Lie on your side, knees bent, arms out in front','Open your top arm across to the other side','Follow your hand with your eyes, then return']},
+  wgs:{name:'World’s greatest stretch',area:'Hips · back · legs',reps:5,bw:true,repUnit:'each side',cues:['Step into a long lunge, hands down inside your front foot','Twist and reach your inside arm up','Return and step through to the other side']}
+});
+Object.assign(EQUIP, {backextm:'machine', pullovermachine:'machine', glutekickm:'machine', adductor:'machine', plateIncline:'plate', smithIncline:'plate', plateHighRow:'plate', plateRow:'plate', plateSP:'plate', pendulum:'plate', smithCalf:'plate', smithHipThrust:'plate', smithRDL:'plate', smithSplit:'plate', inclinewalk:'cardio', recumbent:'cardio', skierg:'cardio', sled:'cardio', treadrun:'cardio', hilofly:'cable', cableshrug:'cable', cablefront:'cable', cableyraise:'cable', cablerevcurl:'cable', cablekick:'cable', cableabd:'cable', cableadd:'cable', declinebb:'free', inclinedbfly:'free', bbshrug:'free', dbshrug:'free', landminerow:'free', renegade:'free', kbpress:'free', bbcurl:'free', preacher:'free', wristcurl:'free', zottman:'free', frontsquat:'free', bbrdl:'free', dbhipthrust:'free', dblatlunge:'free', dbrevlunge:'free', sumosquat:'free', thruster:'free', goodmorning:'free', kbdeadlift:'free', sumodl:'free', trapbar:'free', sidebend:'free', getup:'free', suitcase:'free', wrussian:'free', suspchest:'body', widepu:'body', susprow:'body', boxjump:'body', clamshell:'body', firehydrant:'body', jumpsquat:'body', latlunge:'body', nordic:'body', revlunge:'body', singlecalf:'body', bwstepup:'body', abwheel:'body', bearcrawl:'body', bicycle:'body', crunch:'body', flutter:'body', hangknee:'body', hangleg:'body', shouldertap:'body', revcrunch:'body', situp:'body', vup:'body', burpee:'body', highknees:'body', jumpjack:'body', skater:'body', bandfly:'band', bandpressup:'band', bandassist:'band', bandfacepull:'band', bandstraight:'band', bandfront:'band', bandupright:'band', bandhammer:'band', bandoh:'band', bandbridge:'band', bandkick:'band', bandgm:'band', bandwalk:'band', bandpallof:'band', bandchop:'band'});
+[['row', 'backextm'], ['vpull', 'pullovermachine'], ['hinge', 'glutekickm'], ['hinge', 'adductor'], ['chest', 'plateIncline'], ['chest', 'smithIncline'], ['vpull', 'plateHighRow'], ['row', 'plateRow'], ['shoulder', 'plateSP'], ['squat', 'pendulum'], ['calves', 'smithCalf'], ['hinge', 'smithHipThrust'], ['hinge', 'smithRDL'], ['squat', 'smithSplit'], ['cardio', 'inclinewalk'], ['cardio', 'recumbent'], ['cardio', 'skierg'], ['cardio', 'sled'], ['cardio', 'treadrun'], ['chest', 'hilofly'], ['row', 'cableshrug'], ['lateral', 'cablefront'], ['lateral', 'cableyraise'], ['biceps', 'cablerevcurl'], ['triceps', 'cablekick'], ['hinge', 'cableabd'], ['hinge', 'cableadd'], ['chest', 'declinebb'], ['chest', 'inclinedbfly'], ['row', 'bbshrug'], ['row', 'dbshrug'], ['row', 'landminerow'], ['row', 'renegade'], ['shoulder', 'kbpress'], ['biceps', 'bbcurl'], ['biceps', 'preacher'], ['biceps', 'wristcurl'], ['biceps', 'zottman'], ['squat', 'frontsquat'], ['hinge', 'bbrdl'], ['hinge', 'dbhipthrust'], ['squat', 'dblatlunge'], ['squat', 'dbrevlunge'], ['squat', 'sumosquat'], ['squat', 'thruster'], ['hinge', 'goodmorning'], ['hinge', 'kbdeadlift'], ['hinge', 'sumodl'], ['hinge', 'trapbar'], ['core', 'sidebend'], ['core', 'getup'], ['core', 'suitcase'], ['core', 'wrussian'], ['chest', 'suspchest'], ['chest', 'widepu'], ['row', 'susprow'], ['squat', 'boxjump'], ['hinge', 'clamshell'], ['hinge', 'firehydrant'], ['squat', 'jumpsquat'], ['squat', 'latlunge'], ['hinge', 'nordic'], ['squat', 'revlunge'], ['calves', 'singlecalf'], ['squat', 'bwstepup'], ['core', 'abwheel'], ['core', 'bearcrawl'], ['core', 'bicycle'], ['core', 'crunch'], ['core', 'flutter'], ['core', 'hangknee'], ['core', 'hangleg'], ['core', 'shouldertap'], ['core', 'revcrunch'], ['core', 'situp'], ['core', 'vup'], ['cardio', 'burpee'], ['cardio', 'highknees'], ['cardio', 'jumpjack'], ['cardio', 'skater'], ['chest', 'bandfly'], ['chest', 'bandpressup'], ['vpull', 'bandassist'], ['row', 'bandfacepull'], ['vpull', 'bandstraight'], ['lateral', 'bandfront'], ['lateral', 'bandupright'], ['biceps', 'bandhammer'], ['triceps', 'bandoh'], ['hinge', 'bandbridge'], ['hinge', 'bandkick'], ['hinge', 'bandgm'], ['hinge', 'bandwalk'], ['core', 'bandpallof'], ['core', 'bandchop']].forEach(function(x){ PAT[x[0]].push(x[1]); });
+// Recategorised: cardio machines get their own kit; moves that lift your own bodyweight are Bodyweight; similar moves sit in the same muscle group.
+['bike','rower','treadmill','xtrainer','stairs','airbike'].forEach(function(id){ EQUIP[id] = 'cardio'; });
+['captain','backext45','russian','skipping'].forEach(function(id){ EQUIP[id] = 'body'; });
+delete EX.russian.kg; delete EX.russian.best; delete EX.russian.step; delete EX.russian.unit; EX.russian.bw = true; EX.russian.cues = ['Sit with knees bent, lean back a little','Twist side to side, hands together','Slow and controlled. Feet down is fine'];
+[['reardeltm','lateral'],['reversefly','lateral'],['bandpullapart','row'],['ytw','row'],['backext45','row']].forEach(function(x){ Object.keys(PAT).forEach(function(k){ PAT[k] = PAT[k].filter(function(id){ return id !== x[0]; }); }); PAT[x[1]].push(x[0]); EX[x[0]].pat = x[1]; });
 // Home equipment the user can tick. Spark remembers it.
-const HOME_KIT = [['db','Dumbbells'],['kb','Kettlebell'],['band','Resistance bands'],['bench','Bench or sturdy step'],['bar','Pull-up bar'],['bb','Barbell and plates'],['mat','Exercise mat']];
+// Exercises you load with plates: barbells and plate-loaded machines. Only these get the plate calculator.
+const PLATE_EX = {bbbench:1, inclinebb:1, bbpullover:1, bbrow:1, bbohp:1, landmine:1, ezcurl:1, closegrip:1, bbsquat:1, bbdeadlift:1, bbhipthrust:1,
+  legpress:1, lpcalf:1, hacksquat:1, beltsquat:1, smithbench:1, smithsp:1, smithsquat:1, tbarrow:1, plateChest:1, platepulldown:1, hipthrustm:1, seatedcalf:1,
+  declinebb:1, bbshrug:1, landminerow:1, bbcurl:1, preacher:1, frontsquat:1, bbrdl:1, goodmorning:1, sumodl:1, trapbar:1};
+// Tabs: plate-loaded machines sit in the Machines tab (under their own heading), so the tabs always fit on one line.
+function tabKitOf(id){ const k = EQUIP[id]; return k === 'plate' || k === 'cardio' ? 'machine' : k; }
+function stackFirst(ids){ const g = function(k){ return ids.filter(function(id){ return (EQUIP[id] === 'plate' || EQUIP[id] === 'cardio' ? EQUIP[id] : 'stack') === k; }); }; return g('stack').concat(g('plate'), g('cardio')); }
+function withHeads(ids, tabKey){ const kindOf = function(id){ return EQUIP[id] === 'plate' || EQUIP[id] === 'cardio' ? EQUIP[id] : 'stack'; }; const kinds = {}; ids.forEach(function(id){ kinds[kindOf(id)] = 1; }); const both = tabKey === 'machine' && Object.keys(kinds).length > 1; let prev = null; return ids.map(function(id){ const k = kindOf(id); const head = both && k !== prev ? ({stack:'Weight stack', plate:'Plate-loaded', cardio:'Cardio'})[k] : ''; prev = k; return head; }); }
+function usesPlates(id){ const x = EX[id]; if (!x || x.bw) return false; if (PLATE_EX[id] || EQUIP[id] === 'plate') return true; if (x.custom) return ['free','other'].indexOf(EQUIP[id] || x.kit || 'other') >= 0; return false; }
+const HOME_KIT = [['db','Dumbbells'],['kb','Kettlebell'],['band','Resistance bands'],['miniband','Mini loop band'],['bench','Bench or sturdy step'],['box','Sturdy box for jumping'],['bar','Pull-up bar'],['bb','Barbell and plates'],['trx','Suspension trainer'],['abwheel','Ab wheel'],['rope','Skipping rope'],['roller','Foam roller'],['mat','Exercise mat'],
+  ['treadmill','Treadmill'],['exbike','Exercise bike'],['recumbent','Recumbent bike'],['rowmachine','Rowing machine'],['xtrainer','Cross trainer'],['airbike','Air bike']];
 // What each exercise needs at home. 'a|b' means either. 'gym' = never at home. Bodyweight moves need nothing unless listed.
 const HOME_NEEDS = {
   dbbench:['db','bench'], inclinedb:['db','bench'], floorpress:['db'], bbbench:['bb','bench'], dbfly:['db','bench'], inclinebb:['bb','bench'], chestdips:'gym',
@@ -2568,17 +2736,20 @@ const HOME_NEEDS = {
   farmer:['db'], russian:[], weightcrunch:['db|kb'], skipping:'gym', dbcalf:['db'],
   bandpress:['band'], bandpulldown:['band'], bandrow:['band'], bandshoulder:['band'], bandlat:['band'], bandpullapart:['band'], bandcurl:['band'], bandpushdown:['band'], bandsquat:['band'], bandrdl:['band']
 };
-const BIG_SPACE = {walklunge:1, kbswing:1, farmer:1};
+Object.assign(HOME_NEEDS, {backextm:'gym', pullovermachine:'gym', glutekickm:'gym', adductor:'gym', plateIncline:'gym', smithIncline:'gym', plateHighRow:'gym', plateRow:'gym', plateSP:'gym', pendulum:'gym', smithCalf:'gym', smithHipThrust:'gym', smithRDL:'gym', smithSplit:'gym', inclinewalk:['treadmill'], recumbent:['recumbent'], skierg:'gym', sled:'gym', treadrun:['treadmill'], hilofly:'gym', cableshrug:'gym', cablefront:'gym', cableyraise:'gym', cablerevcurl:'gym', cablekick:'gym', cableabd:'gym', cableadd:'gym', declinebb:'gym', inclinedbfly:['db','bench'], bbshrug:['bb'], dbshrug:['db'], landminerow:'gym', renegade:['db'], kbpress:['kb'], bbcurl:['bb'], preacher:'gym', wristcurl:['db'], zottman:['db'], frontsquat:['bb'], bbrdl:['bb'], dbhipthrust:['db','bench'], dblatlunge:['db'], dbrevlunge:['db'], sumosquat:['db|kb'], thruster:['db'], goodmorning:['bb'], kbdeadlift:['kb'], sumodl:['bb'], trapbar:'gym', sidebend:['db'], getup:['kb'], suitcase:['db|kb'], wrussian:['db|kb'], suspchest:['trx'], widepu:[], susprow:['trx'], boxjump:['box'], clamshell:[], firehydrant:[], jumpsquat:[], latlunge:[], nordic:[], revlunge:[], singlecalf:[], bwstepup:['bench'], abwheel:['abwheel'], bearcrawl:[], bicycle:[], crunch:[], flutter:[], hangknee:['bar'], hangleg:['bar'], shouldertap:[], revcrunch:[], situp:[], vup:[], burpee:[], highknees:[], jumpjack:[], skater:[], bandfly:['band'], bandpressup:['band'], bandassist:['band','bar'], bandfacepull:['band'], bandstraight:['band'], bandfront:['band'], bandupright:['band'], bandhammer:['band'], bandoh:['band'], bandbridge:['miniband'], bandkick:['band'], bandgm:['band'], bandwalk:['miniband'], bandpallof:['band'], bandchop:['band'], bike:['exbike'], rower:['rowmachine'], treadmill:['treadmill'], xtrainer:['xtrainer'], airbike:['airbike'], stairs:'gym', captain:'gym', backext45:'gym', russian:[], skipping:['rope'], armcircles:[], banddislocate:['band'], calfstretch:[], childpose:[], deepsquat:[], downdog:[], foamlegs:['roller'], foamback:['roller'], hamstretch:[], hipcircles:[], inchworm:[], legswings:[], pigeon:[], wallslides:[], quadstretch:[], openbook:[], wgs:[]});
+const BIG_SPACE = {walklunge:1, kbswing:1, farmer:1, boxjump:1, sled:1, burpee:1, skater:1, bearcrawl:1, getup:1, suitcase:1, dblatlunge:1, latlunge:1};
+// Outside: bodyweight moves needing at most a bar, bench or mat (a park has those). Never gym-only moves.
+function outdoorOK(id){ if (EQUIP[id] !== 'body') return false; const n = HOME_NEEDS[id]; if (n === 'gym') return false; return (n || []).every(function(k){ return ['bar','bench','mat'].indexOf(k) >= 0; }); }
 function homeNeeds(id){ const n = HOME_NEEDS[id]; return n != null ? n : (EQUIP[id] === 'body' ? [] : ['db']); }
 // Can this exercise be done at home with this kit? small = only a little room.
 function homeOK(id, kit, small){
-  const k = EQUIP[id]; if (!EX[id] || k === 'machine' || k === 'cable') return false;
+  const k = EQUIP[id]; if (!EX[id] || k === 'machine' || k === 'plate' || k === 'cable') return false;
   const nd = homeNeeds(id); if (nd === 'gym') return false; if (small && BIG_SPACE[id]) return false;
   const have = kit || [];
   return nd.every(function(n){ return n.split('|').some(function(x){ return have.indexOf(x) >= 0; }); });
 }
 function kitText(kit){ const names = HOME_KIT.filter(function(k){ return (kit || []).indexOf(k[0]) >= 0 && k[0] !== 'mat'; }).map(function(k){ return k[1].toLowerCase(); }); return names.length ? names.join(', ') : 'bodyweight only'; }
-const KIT_LABEL = {machine:'Machine', cable:'Cables', free:'Free weights', body:'Bodyweight', band:'Bands', other:'Other kit'};
+const KIT_LABEL = {machine:'Machine', plate:'Plate-loaded', cardio:'Cardio machine', cable:'Cables', free:'Free weights', body:'Bodyweight', band:'Bands', other:'Other kit'};
 // ---- "A bit more about you" (optional, set up or Settings). Only what the person chooses to share. ----
 const ABOUT_ND = [['adhd','ADHD'],['autistic','Autistic'],['audhd','AuDHD'],['ndother','Other neurodivergence']];
 const ABOUT_BODY = [['joints','Joint or back problems'],['mobility','Limited mobility'],['wheelchair','Wheelchair user'],['fatigue','Chronic pain or fatigue'],['bodyother','Another condition']];
@@ -2600,7 +2771,7 @@ function bodyOK(id, lim){
 Object.keys(PAT).forEach(function(p){ PAT[p].forEach(function(id){ if (EX[id] && !EX[id].pat) EX[id].pat = p; }); });
 Object.keys(EQUIP).forEach(function(id){ if (EX[id]) EX[id].kit = EQUIP[id]; });
 ['assistpull','assistdip'].forEach(function(id){ if (EX[id]) EX[id].assist = true; });
-const GEAR_ORDER = {machine:['machine','cable','free','body'], cable:['cable','machine','free','body'], free:['free','cable','machine','body'], mix:null};
+const GEAR_ORDER = {machine:['machine','plate','cardio','cable','free','body'], cable:['cable','machine','plate','cardio','free','body'], free:['free','plate','cable','machine','cardio','body'], mix:null};
 // Picks the exercise for one movement slot, using the kit they chose, their saved preferences and where they are.
 // Your own exercises live alongside the built-in ones. They're only planned when you choose them.
 const CX_PAT = {chest:'chest', back:'row', shoulders:'shoulder', arms:'biceps', legs:'squat', core:'core', cardio:'cardio'};
@@ -2618,7 +2789,7 @@ function pickFor(pat, o, used){
   const homeish = where === 'home';
   const lim = o.lim || [];
   list = list.filter(function(id){ return bodyOK(id, lim); });
-  let pool = homeish ? list.filter(function(id){ return homeOK(id, o.kit, o.small); }) : where === 'outside' ? list.filter(function(id){ return EQUIP[id] === 'body'; }) : list.filter(function(id){ return EQUIP[id] !== 'body' && EQUIP[id] !== 'band'; });
+  let pool = homeish ? list.filter(function(id){ return homeOK(id, o.kit, o.small); }) : where === 'outside' ? list.filter(outdoorOK) : list.filter(function(id){ return EQUIP[id] !== 'body' && EQUIP[id] !== 'band'; });
   if (!pool.length && (homeish || lim.length)) {
     // Nothing for this movement with their kit (e.g. no pull-up bar): use the nearest movement that works the same area.
     const wc = lim.indexOf('wheelchair') >= 0;
@@ -3031,8 +3202,17 @@ function focusSlots(foci, n, o){
   return {ids:ids, pats:pats};
 }
 function focusIds(foci, n, o){ return focusSlots(foci, n, o).ids; }
+// Gentle stretch: four moves a day from the warm-up and recovery library, a different mix each day.
+// Foam-roller and band moves only when the kit is there (gyms have both; outside has neither).
+const STRETCH_POOL = ['catcow','quadstretch','chestopen','hipflex','openbook','hamstretch','armcircles','pigeon','childpose','calfstretch','wallslides','deepsquat','downdog','legswings','inchworm','hipcircles','wgs','foamlegs','foamback','banddislocate'];
+function stretchIds(o){
+  const where = (o && o.where) || 'gym'; const kit = (o && o.kit) || [];
+  const ok = STRETCH_POOL.filter(function(id){ const n = HOME_NEEDS[id] || []; if (!n.length) return true; if (where === 'gym') return true; if (where === 'outside') return false; return n.every(function(k){ return kit.indexOf(k) >= 0; }); });
+  const d = new Date(); const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  const start = (day * 4) % ok.length; return [0, 1, 2, 3].map(function(k){ return ok[(start + k) % ok.length]; });
+}
 function planObj(key, foci, o){
-  const base = PLANS[key];
+  const base = key === 'stretch' ? Object.assign({}, PLANS.stretch, {ids: stretchIds(o)}) : PLANS[key];
   if (!foci || !foci.length || key === 'min' || key === 'stretch' || key === 'walk') return Object.assign({}, base, {pats: base.ids.map(function(id){ return EX[id].pat || null; })});
   const n = {short:3, full:4, plus:5}[key] || 4;
   const fs = focusSlots(foci, n, o); const ids = fs.ids;
@@ -3069,6 +3249,8 @@ function toU(kg){ return WU === 'lb' ? kg * LB : kg; }
 function fromU(v){ return WU === 'lb' ? v / LB : v; }
 function wt(kg){ return WU === 'lb' ? fmt(Math.round(kg * LB * 4) / 4) : fmt(kg); }
 function uu(unit){ return String(unit || '').replace(/^kg/, WU === 'lb' ? 'lbs' : 'kg'); }
+// Minutes moving, the same everywhere: from your first logged set, plus a couple for the warm-up before it.
+function sessMins(t0, t1){ return Math.max(1, Math.round((t1 - t0) / 60000) + 2); }
 function snapU(kg){ return WU === 'lb' ? Math.round(kg * LB / 2.5) * 2.5 / LB : kg; }
 function stepUpKg(kg, ex){ const st0 = ex.step || 1; if (WU !== 'lb') return kg + st0; const lb = Math.round(kg * LB * 4) / 4; return (lb + (st0 >= 5 ? 10 : st0 >= 2 ? 5 : 2.5)) / LB; }
 function wtBig(kg){ const v = toU(kg); return v >= 1000 ? Math.round(v).toLocaleString('en-GB') : fmt(Math.round(v)); }
@@ -3123,7 +3305,7 @@ const AI_SYSTEM = [
   + '{"do":"rename","name":"..."} · {"do":"units","to":"kg|lb"} · {"do":"session_length","minutes":10|20|35|45} · {"do":"rest_time","seconds":30-300} · {"do":"setting","name":"fidget|coach_line","on":true|false} · '
   + '{"do":"home_kit","add":[...],"remove":[...]} with db, kb, band, bench, bar, bb, mat · {"do":"about","add":[...],"remove":[...],"note":"..."} with adhd, autistic, audhd, ndother, joints, mobility, wheelchair, fatigue, bodyother · '
   + '{"do":"journal","text":"..."} write a journal entry for them in their own words · {"do":"open","screen":"journal|settings|routine|rewards|plan|checkin|memories|progress"} adds a button that opens it · '
-  + '{"do":"add_exercise","name":"...","muscle":"chest|back|shoulders|arms|legs|core|cardio","measure":"weight|reps|time|distance","unit":"seconds|minutes","sets":n,"amount":n,"kit":"machine|cable|free|body|other","today":true|false} save their own exercise that Spark doesn’t list (e.g. sled push, boxing bag), optionally adding it to today · '
+  + '{"do":"add_exercise","name":"...","muscle":"chest|back|shoulders|arms|legs|core|cardio","measure":"weight|reps|time|distance","unit":"seconds|minutes","sets":n,"amount":n,"kit":"machine|plate|cardio|cable|free|body|other","today":true|false} save their own exercise that Spark doesn’t list (e.g. sled push, boxing bag), optionally adding it to today · '
   + 'during a workout only: {"do":"set_weight","weight":n} (in their units) · {"do":"set_reps","reps":n} · {"do":"add_set"} · {"do":"skip_exercise"} · {"do":"switch","to":"<exercise name>"}. '
   + 'Rules: include an action only when the user asked for that change or clearly agreed to it. For changes you are suggesting yourself, use REPLY BUTTONS instead. The app applies actions straight away and shows what changed with an Undo button, so write "text" in the past tense ("Done, today is now…"). If a request is unclear, ask one short question and include no action. If they ask for something the app cannot do (prices, credits, rewards, deleting history, logging workouts they did not do, anything outside Spark), say so kindly and plainly.',
   'OUTPUT: only JSON, no other text: {"text":"your message","replies":[{"kind":"<kind>","label":"<label>"}],"actions":[...]} (leave "actions" out when there is nothing to change) and, only when needed, "concern":"self|others|abuse" or "reason":"<why, when offering an adj_ change>".'
@@ -3607,7 +3789,7 @@ class Component extends DCLogic {
         if (mode === 'check') return {ok:'ok'};
         const existing = Object.keys(st.customEx || {}).find(function(id){ const c = st.customEx[id]; return c && !c.deleted && c.name.toLowerCase() === name.toLowerCase(); });
         let id = existing; if (!id) { id = 'cx_' + Date.now().toString(36); const cx = Object.assign({}, st.customEx || {}); const tu = /sec/i.test(a.unit || '') ? 'sec' : 'min';
-          cx[id] = {name:name, muscle:muscle, measure:meas, timeU: meas === 'time' ? tu : null, kit: ['machine','cable','free','body','other'].indexOf(a.kit) >= 0 ? a.kit : (meas === 'wr' || meas === 'wd' ? 'other' : 'body'), sets: Math.max(1, Math.min(10, parseInt(a.sets, 10) || 3)), reps: Math.max(1, parseInt(a.amount || a.reps, 10) || (meas === 'time' ? (tu === 'sec' ? 30 : 2) : meas === 'wd' ? 20 : 10)), kg:0, at:Date.now()};
+          cx[id] = {name:name, muscle:muscle, measure:meas, timeU: meas === 'time' ? tu : null, kit: ['machine','plate','cardio','cable','free','body','other'].indexOf(a.kit) >= 0 ? a.kit : (meas === 'wr' || meas === 'wd' ? 'other' : 'body'), sets: Math.max(1, Math.min(10, parseInt(a.sets, 10) || 3)), reps: Math.max(1, parseInt(a.amount || a.reps, 10) || (meas === 'time' ? (tu === 'sec' ? 30 : 2) : meas === 'wd' ? 20 : 10)), kg:0, at:Date.now()};
           syncCustom(cx); this.set({customEx:cx}); }
         if (a.today) { const v1 = this.renderVals(); if (v1.pv && v1.pv.has) { this.pvAddPick(id); return {ok:'Added ' + name + ' to your exercises and to the end of today’s workout.'}; } }
         return {ok:'Added ' + name + ' to your exercises. You’ll find it when you switch or add an exercise.'};
@@ -4015,8 +4197,8 @@ class Component extends DCLogic {
     // usual = as scheduled; orig = same workout, skip what's taken; short = 20 minutes; mini = press-ups on the floor
     const st = this.S(); const P = this.envPlan(st);
     let sess, key;
-    if (variant === 'mini') { key = 'min'; sess = this.withHist({plan:'min', ids:['pressup'], sets:[3], done:[0], kg:[0], reps:[0], cur:0, adapted:1, pbs:[]}, st); }
-    else { const A = adjOn(st) ? st.adj : null; key = variant === 'short' ? 'short' : variant === 'full' ? this.basePlanOf(st) : (A && A.plan && ['short','full','plus'].indexOf(A.plan) >= 0 ? A.plan : P.orig); sess = this.withHist(mkSession(key, P.foci, gearOpts(st)), st); sess.adapted = variant === 'usual' || variant === 'full' ? 0 : 1;
+    if (variant === 'mini') { key = 'min'; sess = this.withHist({plan:'min', ids:['pressup'], sets:[3], done:[0], kg:[0], reps:[0], cur:0, adapted:0, pbs:[]}, st); }
+    else { const A = adjOn(st) ? st.adj : null; key = variant === 'short' ? 'short' : variant === 'full' ? this.basePlanOf(st) : (A && A.plan && ['short','full','plus'].indexOf(A.plan) >= 0 ? A.plan : P.orig); sess = this.withHist(mkSession(key, P.foci, gearOpts(st)), st); sess.adapted = 0; if (variant === 'full') sess.pickedFull = true; /* choosing a plan before you start isn't adapting it */
       if (A && A.lighter && variant !== 'full') sess.kg = sess.kg.map(function(k, i){ const ex = EX[sess.ids[i]]; return ex.bw ? k : Math.max(0, WU === 'lb' ? Math.round(k * 0.9 * LB / 2.5) * 2.5 / LB : Math.round(k * 0.9 / (ex.step || 1)) * (ex.step || 1)); }); }
     const toast = ''; /* no banner at the start of a workout */
     this.set({sess:sess, plan:key, screen:'active', back:'today', checked:true, envEnergy:false, envLadder:false, quiet: variant !== 'usual' && variant !== 'full' && P.quiet, envHot: P.hot, resting:false, toast:toast, pbNow:null, showCues:false, adaptStep:'pick', issue:null, paused:false});
@@ -4549,6 +4731,7 @@ class Component extends DCLogic {
     let list = (PAT[pat] || []).filter(function(id){ return id !== cur && others.indexOf(id) < 0 && EX[id]; });
     if (o.where === 'gym') { const kitFirst = list.filter(function(id){ return EQUIP[id] !== 'body'; }); list = kitFirst.concat(list.filter(function(id){ return EQUIP[id] === 'body'; })); }
     else if (o.where === 'home') list = list.filter(function(id){ return homeOK(id, o.kit, o.small); });
+    else if (o.where === 'outside') list = list.filter(outdoorOK);
     if (o.where === 'gym') list = list.filter(function(id){ return EQUIP[id] !== 'band'; });
     list = list.filter(function(id){ return bodyOK(id, o.lim); });
     // one of each kit first, so there's a real choice
@@ -4562,10 +4745,10 @@ class Component extends DCLogic {
     const others = s.ids.filter(function(id, k){ return k !== i; }); const o = gearOpts(st);
     let list = (PAT[pat] || []).filter(function(id){ return id !== cur && others.indexOf(id) < 0 && EX[id]; });
     if (o.where === 'home') list = list.filter(function(id){ return homeOK(id, o.kit, o.small); });
-    else if (o.where === 'outside') list = list.filter(function(id){ return EQUIP[id] === 'body'; });
+    else if (o.where === 'outside') list = list.filter(outdoorOK);
     else list = list.filter(function(id){ return EQUIP[id] !== 'band'; });
     list = list.filter(function(id){ return bodyOK(id, o.lim); });
-    const curKit = EQUIP[cur]; return ['machine','cable','free','band','body','other'].map(function(k){ return {key:k, ids:list.filter(function(id){ return EQUIP[id] === k; })}; }).filter(function(g){ return g.ids.length || g.key === curKit; });
+    const curKit = tabKitOf(cur); return ['machine','cable','free','band','body','other'].map(function(k){ return {key:k, ids:stackFirst(list.filter(function(id){ return tabKitOf(id) === k; }))}; }).filter(function(g){ return g.ids.length || g.key === curKit; });
   }
   // Exercises from another muscle group that suit where they are and what they've got.
   muscleOpts(st, mkey){
@@ -4573,15 +4756,16 @@ class Component extends DCLogic {
     const o = gearOpts(st); const inSess = s.ids;
     let list = []; m[2].forEach(function(pt){ (PAT[pt] || []).forEach(function(id){ if (EX[id] && list.indexOf(id) < 0 && inSess.indexOf(id) < 0) list.push(id); }); });
     if (o.where === 'home') list = list.filter(function(id){ return homeOK(id, o.kit, o.small); });
-    else if (o.where === 'outside') list = list.filter(function(id){ return EQUIP[id] === 'body'; });
+    else if (o.where === 'outside') list = list.filter(outdoorOK);
     else list = list.filter(function(id){ return EQUIP[id] !== 'band'; });
     list = list.filter(function(id){ return bodyOK(id, o.lim); });
-    const order = o.where === 'home' ? ['free','band','body'] : (GEAR_ORDER[o.gear || 'mix'] || ['machine','cable','free','body']);
+    const order = o.where === 'home' ? ['free','band','body'] : (GEAR_ORDER[o.gear || 'mix'] || ['machine','plate','cardio','cable','free','body']);
     return list.sort(function(a, b){ return order.indexOf(EQUIP[a]) - order.indexOf(EQUIP[b]); });
   }
   muscleGroups(st, mkey){
     // Everything that works this muscle with your kit, grouped into kit tabs (machines, cables, free weights…).
-    const out = []; this.muscleOpts(st, mkey).forEach(function(id){ const k = EQUIP[id] || 'free'; let g = out.find(function(x){ return x.key === k; }); if (!g) { g = {key:k, ids:[]}; out.push(g); } g.ids.push(id); });
+    const out = []; this.muscleOpts(st, mkey).forEach(function(id){ const k = tabKitOf(id) || 'free'; let g = out.find(function(x){ return x.key === k; }); if (!g) { g = {key:k, ids:[]}; out.push(g); } g.ids.push(id); });
+    out.forEach(function(g){ g.ids = stackFirst(g.ids); });
     return out;
   }
   doSwitch(to, reason){
@@ -4655,11 +4839,11 @@ class Component extends DCLogic {
     const pbLog = (st.pbLog || []).concat(st.sess && st.sess.pbs ? st.sess.pbs.map(function(p){ return {name:p.name, kgN:p.kgN, unit:p.unit, val:p.kg + ' ' + uu(p.unit), when:'Today', at:Date.now()}; }) : []);
     const dd = Object.assign({}, st.doneDates || {}); if (st.fresh) dd[todayKeyNow()] = true;
     const oldH = st.hist || {}; const t0 = st.sess && st.sess.t0;
-    const sLog = (st.sessLog || []).slice(); if (logged) sLog.push({at:Date.now(), id:'s' + Date.now(), plan:st.sess.plan, focus: focusLabel(this.envFoci(st)) || 'Workout', mins: t0 ? Math.max(1, Math.round((Date.now() - t0) / 60000) + 2) : null, adapted: st.sess.adapted || 0,
+    const sLog = (st.sessLog || []).slice(); if (logged) sLog.push({at:Date.now(), id:'s' + Date.now(), plan:st.sess.plan, focus: focusLabel(this.envFoci(st)) || 'Workout', mins: t0 ? sessMins(t0, Date.now()) : null, adapted: st.sess.adapted || 0,
       items: st.sess.ids.map(function(id, i){ const o = oldH[id]; const lg = (st.sess.logs || {})[id] || []; const topOf = function(L){ return L.reduce(function(a, x){ return (x.kg || 0) > (a.kg || 0) || ((x.kg || 0) === (a.kg || 0) && (x.reps || 0) > (a.reps || 0)) ? x : a; }, L[0]); }; const top = lg.length ? topOf(lg) : {kg:st.sess.kg[i], reps:st.sess.reps[i]}; const oTop = o ? (Array.isArray(o.sets) && o.sets.length ? topOf(o.sets) : o) : null; return st.sess.done[i] > 0 ? {id:id, name:EX[id].name, kg: EX[id].bw ? 0 : top.kg, reps:top.reps, startKg: EX[id].bw ? 0 : (lg.length ? lg[0].kg : top.kg), startReps: lg.length ? lg[0].reps : top.reps, unit:EX[id].unit, bw:!!EX[id].bw, repUnit:EX[id].repUnit || 'reps', sets:st.sess.done[i], planned:st.sess.sets[i], prevKg: oTop ? oTop.kg : null, prevReps: oTop ? oTop.reps : null} : null; }).filter(Boolean),
       pbs: (st.sess.pbs || []).map(function(p){ return p.name + ' ' + (p.kgN != null ? wt(p.kgN) : p.kg) + ' ' + uu(p.unit); }), pbN: (st.sess.pbs || []).length,
       skipped: st.sess.ids.map(function(id, i){ return st.sess.done[i] > 0 ? null : {id:id, name:EX[id].name, planned:st.sess.sets[i]}; }).filter(Boolean), exPlanned: st.sess.ids.length});
-    const selfF = this; setTimeout(function(){ selfF.burst(true); }, 60);
+    const selfF = this; if (st.screen !== 'wrapup') setTimeout(function(){ selfF.burst(true); }, 60);
     const sessToday = (st.sessToday || 0) + (logged ? 1 : 0);
     if (st.sess) st.sess.ended = true;
     this.set({sess: st.sess ? Object.assign({}, st.sess, {ended:true, tEnd:Date.now()}) : st.sess, sessToday:sessToday, sessLog: sLog.slice(-600), doneDates: dd, trainedAt: Date.now(), screen:'complete', paused:false, toast:'', pbNow:null, resting:false, hist:h, bests:bests, pbLog:pbLog, sessCount:(st.sessCount || 0) + (logged ? 1 : 0), trainedToday:true, stepUpNext:null});
@@ -4695,7 +4879,7 @@ class Component extends DCLogic {
     const t = ' ' + String(text || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 -]/g, ' ').replace(/\s+/g, ' ') + ' ';
     if (!/\b(switch|swap|change|instead|replace|rather|different exercise|something else|another exercise|do .+ instead)\b/.test(t)) return null;
     const i = s.cur; const curId = s.ids[i]; const o = gearOpts(st);
-    const okHere = function(id){ if (!EX[id] || id === curId || !bodyOK(id, o.lim)) return false; if (o.where === 'home') return homeOK(id, o.kit, o.small); if (o.where === 'outside') return EQUIP[id] === 'body'; return EQUIP[id] !== 'band'; };
+    const okHere = function(id){ if (!EX[id] || id === curId || !bodyOK(id, o.lim)) return false; if (o.where === 'home') return homeOK(id, o.kit, o.small); if (o.where === 'outside') return outdoorOK(id); return EQUIP[id] !== 'band'; };
     // 1. A named exercise (longest name match wins). Ignore the one they're on now.
     const norm = function(x){ return ' ' + x.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 -]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; };
     let best = null, bestLen = 0;
@@ -4864,7 +5048,7 @@ class Component extends DCLogic {
     const lastOfAll = s.cur >= s.ids.length - 1 && s.done[i] >= s.sets[i];
     const logged = s.done.reduce(function(a, b){ return a + b; }, 0);
     const patch = {sess:s, pbNow:pbNow, toast:toast, restWarm:false, warmAsk:false, dropAsk:false};
-    if (pbNow || beat) { const self0 = this; setTimeout(function(){ self0.burst(false); }, 30); }
+    if (pbNow || beat || lastOfAll) { const self0 = this; setTimeout(function(){ self0.burst(lastOfAll); }, 30); }
     if (lastOfAll) { patch.screen = 'wrapup'; patch.back = 'active'; patch.resting = false; }
     if (!lastOfAll) {
       patch.resting = true; patch.stimTab = 'spin'; patch.lightOn = true; patch.restStart = Date.now(); patch.restLen = 180 + (st.envHot ? 15 : 0); patch.restBuzzed = false;
@@ -4888,7 +5072,7 @@ class Component extends DCLogic {
     const midWorkout = st.screen === 'active' && st.sess && st.sess.done && st.sess.done.some(function(x){ return x > 0; });
     const joinKey = st.joinKey || (function(){ let t = Date.now(); (st.journal || []).forEach(function(j){ const a = j.at || (/^j\d{12,}$/.test(j.id || '') ? +j.id.slice(1) : 0); if (a && a < t) t = a; }); if (st.trainedAt && st.trainedAt < t) t = st.trainedAt; return dkey(new Date(t)); })();
     let routineFix = null; if (st.sessLen >= 45 && st.routine && !st.lenFix45) { routineFix = {}; Object.keys(st.routine).forEach(function(k){ const r = st.routine[k]; routineFix[k] = r && r.t === 'full' ? Object.assign({}, r, {t:'plus'}) : r; }); }
-    const patch = {joinKey:joinKey, dayKey:tk, doneDates:doneDates, plannedDates:plannedDates, week:week, weekOffset:0,
+    const patch = {pvWhere:null, joinKey:joinKey, dayKey:tk, doneDates:doneDates, plannedDates:plannedDates, week:week, weekOffset:0,
       checked:false, checkStep:0, vals:{mood:0,energy:0,stress:0,motiv:0}, plan: plannedDates[tk] || this.basePlanOf(st), dayOff:false, doneToday:false, trainedToday:false, extraToday:false, sessToday:0, addSheet:false, ciAsk:false, ciThenStart:false, ciAssumed:false,
       env:{}, envAt:'where', envLadder:false, envEnergy:false, tomorrowPlanned:false, swAsk:null, swOpen:false, toast:'', note:'', feel:null, daySheet:null,
       chat:[GREET], convTurns:0, askCount:{}, startStep:0, chatSig:'', chatMenu:false, chatThinking:false};
@@ -4917,7 +5101,7 @@ class Component extends DCLogic {
   }
   componentDidMount(){
     const self = this;
-    if (this.S().cx || this.S().pvAdd || this.S().pvOpen || this.S().pvOrder || this.S().cfm) this.set({cx:null, pvAdd:false, pvOpen:false, pvOrder:false, cfm:null});
+    if (this.S().cx || this.S().pvAdd || this.S().pvOpen || this.S().pvOrder || this.S().cfm || this.S().plc || this.S().dropSheet) this.set({cx:null, pvAdd:false, pvOpen:false, pvOrder:false, cfm:null, plc:null, dropSheet:null});
     // Leaving the app (switching apps or locking the phone) also folds the list away.
     this.onHide = function(){ if (document.visibilityState === 'hidden') { const st = self.S(); if (st.pvOpen || st.pvOrder) self.set({pvOpen:false, pvOrder:false}); } };
     try { document.addEventListener('visibilitychange', this.onHide); } catch (e) {}
@@ -5040,12 +5224,12 @@ class Component extends DCLogic {
     s.sets[i] -= 1; s.skipN = (s.skipN || 0) + 1; if (s.drop && s.drop.id === s.ids[i]) s.drop = null;
     const exDone = s.done[i] >= s.sets[i]; const last = i >= s.ids.length - 1;
     this.set({sess:s, resting:false, restWarm:false, screen:'active', warmAsk:false, dropAsk:false, toast: exDone ? (last ? '' : 'Set skipped. On to the next one.') : 'Set skipped. Knowing when you’ve done enough is a skill.'});
-    if (exDone && !last) this.nextEx(); else if (exDone && last && !s.done.some(function(x){ return x > 0; })) this.finish(); else if (exDone && last) this.set({screen:'wrapup', back:'active'}); } /* only offered on the last set, so it always moves you on */
+    if (exDone && !last) this.nextEx(); else if (exDone && last && !s.done.some(function(x){ return x > 0; })) this.finish(); else if (exDone && last) { this.set({screen:'wrapup', back:'active'}); this.burst(true); } } /* only offered on the last set, so it always moves you on */
   skipExercise(){ const st = this.S(); if (!st.sess) return; const s = clone(st.sess); const i = s.cur; const rem = Math.max(0, s.sets[i] - s.done[i]);
     s.skipN = (s.skipN || 0) + rem; s.sets[i] = s.done[i]; s.adapted = (s.adapted || 0) + 1; if (s.drop && s.drop.id === s.ids[i]) s.drop = null;
     const last = i >= s.ids.length - 1; const name = last ? '' : EX[s.ids[i + 1]].name;
     this.set({sess:s, resting:false, restWarm:false, screen:'active', warmAsk:false, dropAsk:false, adaptTotal:(st.adaptTotal || 0) + 1, toast: last ? '' : 'Exercise skipped. Up next: ' + name + '.'});
-    if (!last) this.nextEx(); else if (!s.done.some(function(x){ return x > 0; })) this.finish(); else this.set({screen:'wrapup', back:'active'}); }
+    if (!last) this.nextEx(); else if (!s.done.some(function(x){ return x > 0; })) this.finish(); else { this.set({screen:'wrapup', back:'active'}); this.burst(true); } }
   nextEx(){
     const st = this.S(); const s = clone(st.sess);
     if (s.cur >= s.ids.length - 1) return this.finish();
@@ -5152,6 +5336,7 @@ class Component extends DCLogic {
       const edited = hasEd(E0) && (!E0.where || E0.where === pw);
       const otherEd = hasEd(E0) && E0.where && E0.where !== pw;
       const WN = {gym:'the gym', home:'home', outside:'outside'};
+      /* Only offer Gym / Home / Outside when the place actually changes the workout */ const whereMatters = (function(){ try { const keyOf = function(w){ const c = Object.assign({}, st, {pvWhere:w}); const A = adjOn(st) ? st.adj : null; const k = A && A.plan && ['short','full','plus'].indexOf(A.plan) >= 0 ? A.plan : self.origKey(st); return mkSession(k, self.envFoci(self.previewCtx(c)), gearOpts(self.previewCtx(c))).ids.join(','); }; const a = keyOf('gym'); return keyOf('home') !== a || keyOf('outside') !== a; } catch (x) { return true; } })();
       const whereOpts = [['gym','Gym'],['home','Home'],['outside','Outside']].map(function(w){ const on = pw === w[0]; return {label:w[1], on:on, cls: on ? 'on' : '', sel: on ? 'true' : 'false', pick:function(){ self.set({pvWhere:w[0]}); }}; });
       const swName = swId ? EX[swId].name : '';
       let P0 = null; if (E0) { try { P0 = self.previewSess(Object.assign({}, st, {planEdits:null})); } catch (e) { P0 = null; } }
@@ -5160,7 +5345,7 @@ class Component extends DCLogic {
       return {has:true, open: !!st.pvOpen, rows:rows, setRatio:setRatio, ordering: !!st.pvOrder && rows.length > 1, notOrdering: !st.pvOrder || rows.length < 2, canOrder: rows.length > 1, canRm: rows.length > 1, showReorder: rows.length > 1 && !st.pvOrder, showReset: edited && !(st.pvOrder && rows.length > 1),
         orderToggle:function(){ const c = self.S(); self.set({pvOrder:true, pvOrderSnap: c.planEdits ? JSON.parse(JSON.stringify(c.planEdits)) : null}); },
         orderDone:function(){ self.set({pvOrder:false, pvOrderSnap:null}); },
-        orderCancel:function(){ const c = self.S(); self.set({pvOrder:false, planEdits: c.pvOrderSnap || null, pvOrderSnap:null}); }, orderLabel: st.pvOrder ? 'Done' : 'Reorder', whereOpts:whereOpts, otherEd:otherEd, otherTxt: otherEd ? 'Your changes for ' + WN[E0.where] + ' are kept for ' + WN[E0.where] + '.' : '', label: st.pvOpen ? 'Hide exercises' : 'See exercises (' + rows.length + ')', ic: st.pvOpen ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+        orderCancel:function(){ const c = self.S(); self.set({pvOrder:false, planEdits: c.pvOrderSnap || null, pvOrderSnap:null}); }, orderLabel: st.pvOrder ? 'Done' : 'Reorder', whereOpts:whereOpts, whereMatters:whereMatters, otherEd:otherEd, otherTxt: otherEd ? 'Your changes for ' + WN[E0.where] + ' are kept for ' + WN[E0.where] + '.' : '', label: st.pvOpen ? 'Hide exercises' : 'See exercises (' + rows.length + ')', ic: st.pvOpen ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
         toggle:function(){ const o = !self.S().pvOpen; self.set({pvOpen:o, pvOrder:false}); }, add:function(){ self.set({pvAdd:true, pvSw:null, swMode:'other', swMuscle:null}); }, edited:edited, reset:function(){ self.set({cfm:{kind:'planReset'}}); },
         skip:function(){ if (rows.length <= 1) return self.set({pvSw:null, toast:'That’s the only exercise today, so I’ll keep it.'}); const e = editsBase(); e.removed[swId] = true; self.set({planEdits:e, pvSw:null, pvNever:false, swTab:null, swMode:null, swMuscle:null, swMTab:null, toast:'Skipping the ' + swName.toLowerCase() + ' today.'}); }};
     })();
@@ -5393,7 +5578,7 @@ class Component extends DCLogic {
     const setEnv = function(k, val){ const cur = self.S(); const ne = Object.assign({}, cur.env); ne[k] = val; return ne; };
     const segsFor = function(n, of){ const out = []; for (let k = 0; k < of; k++) out.push({c: k < n ? 'f' : ''}); return out; };
     const optRow = function(label, sub, on, pick, segs, ic){ return {label:label, sub:sub || '', hasSub: !!sub, on:on, cls: on ? 'on' : '', pick:pick, segs:segs || [], hasSegs: !!(segs && segs.length), ic:ic || '', hasIc: !!ic}; };
-    const usualWhere = st.where === 'outdoors' ? 'outside' : st.where;
+    const usualWhere = self.pvWhereOf(st); /* the tab picked on Today's card (or your usual place) */
     const env = {coachLine: envAt !== 'bench', coachBox: envAt === 'bench', isQ: envAt !== 'plan', isPlan: envAt === 'plan', isWhere: envAt === 'where', isKit: envAt === 'kitlist', autoNote: envAt !== 'kitlist', isList: envAt !== 'where' && envAt !== 'plan' && envAt !== 'kitlist', kit:[],
       pos: Math.max(1, envQs.indexOf(envAt) + 1), count: envQs.length, coach:'', q:'', where:[], opts:[],
       dots: envQs.map(function(x, k){ return {st: k <= envQs.indexOf(envAt) ? 'background: #DDF58B' : 'background: #34353B'}; }),
@@ -5402,7 +5587,7 @@ class Component extends DCLogic {
     if (envAt === 'energy') { env.coach = 'You skipped the check-in earlier, so just this one.'; env.q = 'First, how’s your energy?';
       env.opts = bestFirst(CHECK[0], CHECK[0].opts.map(function(label, idx){ const lv = idx + 1; return Object.assign(optRow(label, '', v.energy === lv, function(){ const cur = self.S(); const nv = Object.assign({}, cur.vals, {energy:lv}); envAdvance(Object.assign({vals:nv, plan: self.rec(nv)}, self.ciLogPatch(nv, false))); }, segsFor(lv, 5)), {val:lv}); })); }
     if (envAt === 'where') { env.coach = 'Quick check before we start. Just a few taps.'; env.q = 'Where are you working out today?';
-      env.where = ENV_WHERE.map(function(w){ const on = E.where === w[0]; return {label:w[1], ic:IC[w[2]], on:on, usual: usualWhere === w[0], st: on ? 'background: #DDF58B; color: #111214' : 'background: #1C1D21; color: #F5F5F2', pick:function(){ const ne = setEnv('where', w[0]); delete ne.busy; delete ne.kit; delete ne.bench; envAdvance({env:ne}); }}; }); }
+      env.where = ENV_WHERE.map(function(w){ const on = E.where === w[0]; return {label:w[1], ic:IC[w[2]], on:on, st: on ? 'background: #DDF58B; color: #111214' : usualWhere === w[0] ? 'background: #1C1D21; color: #F5F5F2; box-shadow: inset 0 0 0 2px #DDF58B' : 'background: #1C1D21; color: #F5F5F2', pick:function(){ const ne = setEnv('where', w[0]); delete ne.busy; delete ne.kit; delete ne.bench; const ex = {env:ne}; if (['gym','home','outside'].indexOf(w[0]) >= 0) ex.pvWhere = w[0]; envAdvance(ex); }}; }); }
     if (envAt === 'space') { const sp = ENV_SPACE[E.where] || ENV_SPACE.gym; env.coach = sp.coach; env.q = sp.q;
       env.opts = sp.opts.map(function(o, idx){ return optRow(o[1], o[2], E[sp.key] === o[0], function(){ const ne = setEnv(sp.key, o[0]); delete ne.bench; envAdvance({env:ne}); }, sp.key === 'busy' ? segsFor(idx + 1, 3) : null); }); }
     if (envAt === 'kitlist') {
@@ -5499,7 +5684,7 @@ class Component extends DCLogic {
       const last = i >= s.ids.length - 1;
       const bolts = []; for (let k = 0; k < s.sets[i]; k++) bolts.push({st: k < s.done[i] ? 'background: #B7A6F6' : 'background: #DCDCD5'});
       act = {
-        pos:i + 1, count:s.ids.length, left: (function(){ const tot = s.sets.reduce(function(a, b){ return a + b; }, 0); const rem = s.sets.reduce(function(a, b, k){ return a + Math.max(0, b - s.done[k]); }, 0); const mins = (PLANS[s.plan] || {}).mins || 30; const m = Math.round(mins * rem / Math.max(1, tot)); return rem <= 1 ? 'Last set' : m <= 1 ? 'Nearly there' : 'About ' + m + ' min left'; })(),
+        pos:i + 1, count:s.ids.length, left: (function(){ const tot = s.sets.reduce(function(a, b){ return a + b; }, 0); const rem = s.sets.reduce(function(a, b, k){ return a + Math.max(0, b - s.done[k]); }, 0); const mins = (PLANS[s.plan] || {}).mins || 30; const m = Math.round(mins * rem / Math.max(1, tot)); return rem <= 1 ? 'Last set' : m <= 1 ? 'Nearly there' : m + ' min left'; })(),
         bars:s.ids.map(function(_, k){ return {cls: k < i ? 'sg-done' : (k === i ? 'sg-now' : 'sg-next')}; }),
         ex:{name:ex.name, areaText:areaText(ex.area)}, cues:ex.cues.map(function(t, k){ return {n:k + 1, t:t}; }),
         setBolts:bolts.slice().reverse(), setLine: allDone ? 'All sets done' : 'Set ' + (s.done[i] + 1) + ' of ' + s.sets[i],
@@ -5517,7 +5702,7 @@ class Component extends DCLogic {
           if (L.first) return ex.pat === 'cardio' ? off : {on:true, hasBtns:false, when:'Before you start', text:'First time on this one, so start light and see how it feels.', a:null, b:null, aLabel:'', bLabel:'', aSt:'', bSt:''};
           const v = st.vals || {};
           const wantUp = st.stepUpNext === id;
-          const easy = !wantUp && ((s.adapted > 0) || st.plan === 'short' || st.plan === 'min' || (v.energy && v.energy <= 2) || v.stress >= 4);
+          const easy = !wantUp && !s.pickedFull && ((s.adapted > 0) || st.plan === 'short' || st.plan === 'min' || (v.energy && v.energy <= 2) || v.stress >= 4);
           const ru = ex.repUnit || 'reps';
           const inc = ru.indexOf('second') >= 0 ? 5 : ru.indexOf('minute') >= 0 ? 1 : 2;
           const lastTxt = ex.bw ? L.reps + ' ' + ru : wt(L.kg) + ' ' + uu(ex.unit) + ' × ' + L.reps; const startTxt = ex.bw ? L.reps + ' ' + ru : wt(L.kg) + ' ' + uu(ex.unit);
@@ -5583,20 +5768,20 @@ class Component extends DCLogic {
     const pvS = (st.screen === 'today' && (st.pvSw || st.pvAdd)) && !wkAddMode ? (function(){ try { const P = self.previewSess(st); const k = st.pvAdd ? 0 : P.ids.indexOf(st.pvSw); return k >= 0 ? Object.assign({}, P, {cur:k}) : null; } catch (e) { return null; } })() : null;
     const stSw = pvS ? Object.assign({}, self.previewCtx(st), {sess:pvS}) : st; const pvFrom = pvS && !pvAddMode ? st.pvSw : null; const addPick = function(id){ if (wkAddMode) self.wkAddPick(id); else self.pvAddPick(id); };
     const swGroups = stSw.sess ? self.switchGroups(stSw) : [];
-    const swCurKit = stSw.sess ? EQUIP[stSw.sess.ids[stSw.sess.cur]] : null;
+    const swCurKit = stSw.sess ? tabKitOf(stSw.sess.ids[stSw.sess.cur]) : null;
     const swTabKey = swGroups.some(function(g){ return g.key === st.swTab; }) ? st.swTab : ((swGroups.find(function(g){ return g.key === swCurKit; }) || swGroups[0] || {}).key);
     const swList = (swGroups.find(function(g){ return g.key === swTabKey; }) || {ids:[]}).ids;
-    const TAB_LABEL = {machine:'Machines', cable:'Cables', free:'Free weights', band:'Bands', body:'Bodyweight', other:'Other'};
+    const TAB_LABEL = {machine:'Machines', plate:'Plate-loaded', cable:'Cables', free:'Free weights', band:'Bands', body:'Bodyweight', other:'Other'};
     const swCur = stSw.sess ? EX[stSw.sess.ids[stSw.sess.cur]] : null;
     const mGroups = st.swMuscle && stSw.sess ? self.muscleGroups(stSw, st.swMuscle) : [];
     const mTabKey = mGroups.some(function(g){ return g.key === st.swMTab; }) ? st.swMTab : (mGroups[0] || {}).key;
     const mList = (mGroups.find(function(g){ return g.key === mTabKey; }) || {ids:[]}).ids;
     const sw = {tabs: swGroups.map(function(g){ const on = g.key === swTabKey; return {label:TAB_LABEL[g.key], count:g.ids.length, on:on, cls: on ? 'on' : '', sel: on ? 'true' : 'false', pick:function(){ self.set({swTab:g.key}); }}; }),
-      tabCols: 'repeat(' + Math.max(1, swGroups.length) + ', minmax(0, 1fr))', hasTabs: swGroups.length > 1,
-      on: (!!st.swOpen && !!st.sess) || !!pvS || wkAddMode, pv: !!pvS && !pvAddMode, tabEmpty: !swList.length, tabEmptyText: 'This is the only ' + ({machine:'machine', cable:'cable', free:'free weights', band:'band', body:'bodyweight'}[swTabKey] || '') + ' option for this one. Try another tab.', taken: st.swReason === 'taken', from: pvAddMode ? 'today’s plan' : swCur ? swCur.name : '',
+      tabCols: 'repeat(' + (swGroups.length > 4 ? 3 : Math.max(1, swGroups.length)) + ', minmax(0, 1fr))', tabWrap: swGroups.length > 4 ? 'border-radius: 26px' : '', hasTabs: swGroups.length > 1,
+      on: (!!st.swOpen && !!st.sess) || !!pvS || wkAddMode, pv: !!pvS && !pvAddMode, tabEmpty: !swList.length, tabEmptyText: 'This is the only ' + ({machine:'machine', plate:'plate-loaded', cable:'cable', free:'free weights', band:'band', body:'bodyweight'}[swTabKey] || '') + ' option for this one. Try another tab.', taken: st.swReason === 'taken', from: pvAddMode ? 'today’s plan' : swCur ? swCur.name : '',
       title: pvAddMode ? 'Add an exercise' : st.swReason === 'taken' ? 'Taken? Try one of these' : swCur ? 'Switch ' + swCur.name : 'Switch exercise',
       sub: wkAddMode ? 'Pick a muscle group, or add your own. You’ll start it straight away.' : pvAddMode ? 'Pick a muscle group, or add your own. It goes at the end of today.' : pvS ? (st.swMode === 'other' ? 'Train something else in this slot today.' : 'Same muscles, different kit. Not easier, just different.') : st.swMode === 'other' ? 'Train something else in this slot. Sets you’ve done stay logged.' : st.swReason === 'taken' ? 'Same muscles, so your workout stays the same. Just different kit.' : 'Same muscles, different kit. Not easier, just different. Sets you’ve done stay logged.',
-      opts: swList.map(function(id){ const x = EX[id]; const L = self.lastOf(st, id); return {name:x.name, kit:KIT_LABEL[EQUIP[id]] || '', area:areaText(x.area), last: L.first || L.when === 'Last week' && st.fresh ? '' : (x.bw ? '' : 'Last time ' + wt(L.kg) + ' ' + uu(x.unit)), hasLast: !(L.first) && !x.bw && !(st.fresh && !(st.hist || {})[id]), pick:function(){ if (pvFrom) self.pvPick(pvFrom, id); else self.doSwitch(id, st.swReason); }}; }),
+      opts: swList.map(function(id, n){ const hd = withHeads(swList, swTabKey)[n]; const x = EX[id]; const L = self.lastOf(st, id); return {head:hd, hasHead:!!hd, name:x.name, kit:KIT_LABEL[EQUIP[id]] || '', area:areaText(x.area), last: L.first || L.when === 'Last week' && st.fresh ? '' : (x.bw ? '' : 'Last time ' + wt(L.kg) + ' ' + uu(x.unit)), hasLast: !(L.first) && !x.bw && !(st.fresh && !(st.hist || {})[id]), pick:function(){ if (pvFrom) self.pvPick(pvFrom, id); else self.doSwitch(id, st.swReason); }}; }),
       close:function(){ self.set({swOpen:false, swReason:null, swTab:null, swMode:null, swMuscle:null, swMTab:null, pvSw:null, pvAdd:false, pvNever:false, wkAdd:false}); },
       addMode: pvAddMode, notAdd: !pvAddMode,
       addOwn:function(){ const cur = self.S(); const curId = stSw.sess ? stSw.sess.ids[stSw.sess.cur] : null; const m0 = pvAddMode ? (cur.swMuscle || null) : (cur.swMode === 'other' ? cur.swMuscle : (curId ? muscleOf(EX[curId].pat) : null)); self.set({cx:{ctx: pvAddMode ? 'add' : 'swap', wkAdd: wkAddMode, muscle:m0 || null, pvFrom: pvFrom || null, inWorkout: !pvS && !!cur.sess, swReason: cur.swReason || null}, swOpen:false, swTab:null, swMTab:null, swMode:null, swMuscle:null, swMTab:null, pvSw:null, pvAdd:false, pvNever:false, wkAdd:false}); },
@@ -5605,8 +5790,8 @@ class Component extends DCLogic {
       muscles: (function(){ if (!stSw.sess) return []; const cm = muscleOf((stSw.sess.pats && stSw.sess.pats[stSw.sess.cur]) || (EX[stSw.sess.ids[stSw.sess.cur]] || {}).pat); return MUSCLES.filter(function(m){ return pvAddMode || m[0] !== cm; }).map(function(m){ const on = st.swMuscle === m[0]; return {label:m[1], on:on, cls: on ? 'on' : '', pick:function(){ self.set({swMuscle:m[0], swMTab:null}); }}; }); })(),
       noMuscle: !st.swMuscle,
       mTabs: mGroups.map(function(g){ const on = g.key === mTabKey; return {label:TAB_LABEL[g.key] || g.key, count:g.ids.length, on:on, cls: on ? 'on' : '', sel: on ? 'true' : 'false', pick:function(){ self.set({swMTab:g.key}); }}; }),
-      mTabCols: 'repeat(' + Math.max(1, mGroups.length) + ', minmax(0, 1fr))', mHasTabs: mGroups.length > 1, mNoTabs: mGroups.length <= 1,
-      mOpts: mList.map(function(id){ const x = EX[id]; return {name:x.name, area:areaText(x.area), kit:KIT_LABEL[EQUIP[id]] || '', pick:function(){ if (pvAddMode) addPick(id); else if (pvFrom) self.pvPick(pvFrom, id); else self.doSwitch(id, st.swReason === 'adapt' ? 'adapt' : 'muscle'); }}; }),
+      mTabCols: 'repeat(' + (mGroups.length > 4 ? 3 : Math.max(1, mGroups.length)) + ', minmax(0, 1fr))', mTabWrap: mGroups.length > 4 ? 'border-radius: 26px' : '', mHasTabs: mGroups.length > 1, mNoTabs: mGroups.length <= 1,
+      mOpts: mList.map(function(id, n){ const hd = withHeads(mList, mTabKey)[n]; const x = EX[id]; return {head:hd, hasHead:!!hd, name:x.name, area:areaText(x.area), kit:KIT_LABEL[EQUIP[id]] || '', pick:function(){ if (pvAddMode) addPick(id); else if (pvFrom) self.pvPick(pvFrom, id); else self.doSwitch(id, st.swReason === 'adapt' ? 'adapt' : 'muscle'); }}; }),
       mEmpty: !!st.swMuscle && !mGroups.length,
       neverLabel: pvFrom ? 'Don’t suggest ' + EX[pvFrom].name.toLowerCase() + ' again' : '', never: !!st.pvNever, neverCls: st.pvNever ? 'on' : '', toggleNever:function(){ self.set({pvNever:!self.S().pvNever}); },
       skipToday:function(){ const v1 = self.renderVals(); if (v1.pv && v1.pv.skip) v1.pv.skip(); },
@@ -5663,10 +5848,10 @@ class Component extends DCLogic {
       const total = s.sets.reduce(function(a, b){ return a + b; }, 0) + (s.skipN || 0); /* sets you skipped still count as planned */
       const logged = s.done.reduce(function(a, b){ return a + b; }, 0);
       // Real time: from your first logged set to when you finished, plus a couple of minutes of warm-up (same as your history).
-      const mins = s.t0 && s.tEnd ? Math.max(1, Math.round((s.tEnd - s.t0) / 60000) + 2) : Math.max(3, Math.round(PLANS[s.plan].mins * Math.max(logged, 1) / total));
-      let title = 'Every set, done.'; let msg = 'You did the whole session. Your future self says thanks.';
-      if (s.adapted > 0) { title = 'You adapted and kept going.'; msg = 'You adapted your plan and still got some movement in. That’s progress.'; }
-      else if (logged < total) { title = 'You showed up.'; msg = 'You moved, and you stopped when you needed to. That’s a skill, not a failure.'; }
+      const mins = s.t0 && s.tEnd ? sessMins(s.t0, s.tEnd) : Math.max(3, Math.round(PLANS[s.plan].mins * Math.max(logged, 1) / total));
+      let title = s.extra ? 'Bonus round included.' : 'Strong work today.'; let msg = s.extra ? 'You did the whole session and then some. Your future self says thanks.' : 'You did the whole session. Your future self says thanks.';
+      if (s.adapted > 0) { title = 'You adapted and kept going.'; msg = 'You changed things when you needed to and still got it done. That’s progress.'; }
+      else if (logged < total || (s.skipN || 0) > 0) { title = 'You showed up.'; msg = 'You moved, and you stopped when you needed to. That’s a skill, not a failure.'; }
       // The ring: how much of the plan you did. Lime = sets that matched or beat last time, lavender = the rest, blending into each other.
       const frac = total ? Math.min(1, logged / total) : 0; const met = Math.min(logged, s.metN || 0); const other = logged - met;
       const T = 360 * frac; const degA = logged ? T * met / logged : 0; const degB = T - degA;
@@ -5803,7 +5988,7 @@ class Component extends DCLogic {
       if (lifts.length && ups === lifts.length) headline = lifts.length === 1 ? 'Your ' + lifts[0].E.name.toLowerCase() + ' is stronger than when you started.' : 'Stronger on all ' + lifts.length + ' of your lifts since you started.';
       else if (ups) headline = 'Stronger on ' + ups + ' of your ' + lifts.length + ' lifts since you started.';
       else if (lifts.length) headline = 'Holding steady across your lifts. That’s where strength gets built.';
-      else if (once.length) headline = 'Your first numbers are in. Repeat them and your progress lines start.';
+      else if (once.length) headline = 'Your first numbers are in.';
       else headline = thisM ? (thisM === 1 ? 'One workout done this month.' : thisM + ' workouts done this month.') : 'What you did, not what you didn’t.';
       // Tiles: only comparisons with your own past
       const tiles = [];
@@ -5947,11 +6132,17 @@ class Component extends DCLogic {
       showStim: st.stimOn && restLeft > 0
     };
     const resting = rest.on;
-    if (act.prog && act.prog.on) act.showRing = false;
+    /* the set line and its pills stay put even while the coach's start question shows, so set 1 has the plate calculator, drop set and skip too */
     // Until you pick a starting point, the controls wait (so you start from a sensible weight).
     act.toastOn = !!st.toast && !!resting; /* banners only on the rest screen */
     act.gateCls = act.prog && act.prog.on && act.prog.hasBtns && act.prog.pending && !resting ? 'ws-gated' : '';
     act.showPills = !act.showRing && !!st.sess;
+    if (st.sess && act.ex) { const s9 = st.sess, i9 = s9.cur, done9 = s9.done[i9], tot9 = s9.sets[i9], all9 = done9 >= tot9;
+      act.setSegs = []; for (let k = 0; k < tot9; k++) act.setSegs.push({st: k < done9 ? 'background: #DDF58B' : k === done9 ? 'background: rgba(221,245,139,.32)' : 'background: rgba(245,245,242,.14)'});
+      act.pillPlates = !all9 && !!act.hasKg; act.plateOff = !usesPlates(s9.ids[i9]); /* no plates on this one: shown, but greyed out and untappable */ act.pillSkip = !all9; act.topSkip = !all9 && !resting; /* rest has its own skip pill */
+      act.endAsk = function(){ const c0 = self.S(); if (!c0.sess) return self.finish(); self.set({cfm:{kind:'endWk', logged: c0.sess.done.some(function(x){ return x > 0; })}}); }; act.hasPills = act.pillPlates || !!(act.tools && act.tools.dropBtn); act.plateGap = !act.pillPlates && !!act.hasKg && !!(act.tools && act.tools.dropBtn); /* keep Drop set above Reps */
+      act.plateCls = act.plateOff ? 'set-pill-off' : ''; act.plateDis = act.plateOff ? 'true' : 'false';
+      act.skipAsk = function(){ const c0 = self.S(); if (!c0.sess) return; self.set({cfm:{kind:'skipEx', name:EX[c0.sess.ids[c0.sess.cur]].name, last: c0.sess.cur >= c0.sess.ids.length - 1}}); }; }
     if (resting && st.sess) { const doneEx = st.sess.done[st.sess.cur] >= st.sess.sets[st.sess.cur];
       act.primaryLabel = doneEx ? act.primaryLabel : (restLeft <= 0 ? 'Go: ' : 'I’m ready: ') + (act.setLine || '').toLowerCase();
       act.primary = doneEx ? function(){ self.set({resting:false}); self.nextEx(); } : function(){ self.set({resting:false}); };
@@ -5959,7 +6150,7 @@ class Component extends DCLogic {
       if (st.restWarm && !doneEx) act.primaryLabel = (restLeft <= 0 ? 'Go: ' : 'I’m ready: ') + 'set 1 of ' + st.sess.sets[st.sess.cur];
       const sI = st.sess.cur; const remS = st.sess.sets[sI] - st.sess.done[sI];
       rest.skipSetOn = !doneEx && remS > 0; const oneLeft = !st.restWarm && remS === 1; rest.skipSetLabel = oneLeft ? 'Skip last set' : 'Skip this exercise';
-      rest.skipSet = oneLeft ? function(){ self.skipSet(); } : function(){ self.skipExercise(); };
+      rest.skipSet = function(){ const c0 = self.S(); if (!c0.sess) return; const nm = EX[c0.sess.ids[c0.sess.cur]].name; self.set({cfm:{kind: oneLeft ? 'skipSet' : 'skipEx', name:nm, last: c0.sess.cur >= c0.sess.ids.length - 1}}); };
       rest.skipExOn = false; }
     if (st.restWarm && rest.on) rest.title = restLeft <= 0 ? 'Warm-up done' : 'Warm-up rest';
     rest.badge = st.restWarm ? 'Warm-up done, not logged' : 'Set logged';
@@ -6038,7 +6229,7 @@ class Component extends DCLogic {
         const weighted = f.measure === 'wr' || f.measure === 'wd'; const uW = WU === 'lb' ? 'lbs' : 'kg';
         return {on:true, name:f.name || '', onName:up('name'), onSets:up('sets'), onReps:up('reps'), onKg:up('kg'),
           muscles:chips(MUSCLES.map(function(m){ return [m[0], m[1]]; }), 'muscle'), measures:chips(CX_MEASURE, 'measure'), timeUs:chips([['sec','Seconds'],['min','Minutes']], 'timeU'),
-          kits:chips([['machine','Machine'],['cable','Cables'],['free','Free weights'],['body','Bodyweight'],['other','Other kit']], 'kit'),
+          kits:chips([['machine','Machine'],['plate','Plate-loaded'],['cardio','Cardio machine'],['cable','Cables'],['free','Free weights'],['body','Bodyweight'],['other','Other kit']], 'kit'),
           isTime: f.measure === 'time', hasMeasure: !!f.measure, weighted:weighted, cols: weighted ? 3 : 2,
           setsLabel: f.muscle === 'cardio' && f.measure === 'time' ? 'Rounds' : 'Sets', repsLabel: f.measure === 'time' ? (f.timeU === 'sec' ? 'Seconds' : 'Minutes') : f.measure === 'wd' ? 'Metres' : 'Reps', kgLabel:'Weight (' + uW + ')',
           sets: f.sets != null ? f.sets : '3', reps: f.reps != null ? f.reps : (f.measure === 'time' ? (f.timeU === 'sec' ? '30' : '2') : f.measure === 'wd' ? '20' : '10'), kg: f.kg != null ? f.kg : '',
@@ -6060,14 +6251,38 @@ class Component extends DCLogic {
       // Workout done: finish here, or keep going. Either way, it counts.
       wu: (function(){ const s0 = st.sess; if (!s0) return {title:'', sets:0, exN:0, exLbl:'', mins:0, coach:'', back:function(){}, finish:function(){}, add:function(){}};
         const sets = s0.done.reduce(function(a, b){ return a + b; }, 0); const exN = s0.done.filter(function(x){ return x > 0; }).length;
-        const all = s0.done.every(function(x, k){ return x >= s0.sets[k]; }); const v0 = st.vals || {};
+        const all = s0.done.every(function(x, k){ return x >= s0.sets[k]; }) && !(s0.skipN > 0); const v0 = st.vals || {};
         const low = (v0.energy && v0.energy <= 2) || (v0.mood && v0.mood <= 1) || (v0.motiv && v0.motiv <= 1);
-        const mins = s0.t0 ? Math.max(1, Math.round((Date.now() - s0.t0) / 60000)) : 0;
+        const mins = s0.t0 ? sessMins(s0.t0, Date.now()) : 0;
         const coach = (s0.extra ? 'Bonus round done as well. ' : low ? 'Today wasn’t an easy one to start, and you did it anyway. ' : 'You showed up and did the work. ') + 'That’s the best thing you could have done for yourself today. If you’ve got a bit more in you, add another exercise. If not, finish here. Either way, today counts.';
         return {title: s0.extra ? 'Bonus round, done.' : all ? 'Every set, done.' : 'That’s your workout done.', sets:sets, exN:exN, exLbl: exN === 1 ? 'Exercise done' : 'Exercises done', mins:mins, coach:coach,
           back:function(){ self.set({screen:'active', back:'today', resting:false}); },
           finish:function(){ self.finish(); },
           add:function(){ self.set({wkAdd:true, swMode:'other', swMuscle:null, swMTab:null, swTab:null}); }}; })(),
+      coachName: self.aiReady(st) ? 'Spark AI Coach' : 'Spark Coach',
+      // Plate calculator: tap the plates you're loading, double for both sides, add the bar, then use the total.
+      plc: (function(){ const P = st.plc; const off = {on:false, open:function(){ self.set({plc:{u: WU === 'lb' ? 'lb' : 'kg', plates:[], x2:false, bar:0}}); }};
+        if (!P || !st.sess) return off; const u = P.u === 'lb' ? 'lb' : 'kg';
+        const LIST = u === 'lb' ? [1.25, 2.5, 5, 10, 15, 25, 35, 45] : [0.5, 1.25, 2.5, 5, 10, 15, 20, 25]; const max = LIST[LIST.length - 1];
+        const fmt = function(n){ return String(Math.round(n * 100) / 100); };
+        const upd = function(ch){ const cur = self.S().plc; if (!cur) return; self.set({plc:Object.assign({}, cur, ch)}); };
+        const plates = (P.plates || []).slice(); const per = plates.reduce(function(a, b){ return a + b; }, 0);
+        const total = per * (P.x2 ? 2 : 1) + (P.bar || 0);
+        const sorted = plates.slice().sort(function(a, b){ return b - a; });
+        const sumTxt = (P.x2 ? (plates.length > 1 ? '(' + sorted.map(fmt).join(' + ') + ') × 2 sides' : fmt(per) + ' × 2 sides') : sorted.map(fmt).join(' + ')) + (P.bar ? ' + ' + fmt(P.bar) + ' ' + (u === 'lb' ? 'lbs' : 'kg') + ' bar' : '');
+        const BARS = u === 'lb' ? [[0,'No bar'],[35,'35 lbs'],[45,'45 lbs']] : [[0,'No bar'],[15,'15 kg'],[20,'20 kg']];
+        const ul = u === 'lb' ? 'lbs' : 'kg';
+        return {on:true, open:function(){}, close:function(){ self.set({plc:null}); }, uLabel:ul,
+          tabs:[['kg','kg'],['lb','lbs']].map(function(t){ const on = u === t[0]; return {label:t[1], on:on, cls: on ? 'on' : '', sel: on ? 'true' : 'false', pick:function(){ if (!on) upd({u:t[0], plates:[], bar:0}); }}; }),
+          plates: LIST.map(function(v){ const n = plates.filter(function(x){ return x === v; }).length; const d = Math.round(54 + 26 * Math.sqrt(v / max)); return {label:fmt(v), n:n, has:n > 0, size:d + 'px', fs: (d >= 70 ? 16 : 14) + 'px', aria:'Add a ' + fmt(v) + ' ' + ul + ' plate' + (n ? ', ' + n + ' added' : ''), add:function(){ const cur = self.S().plc; upd({plates:(cur.plates || []).concat([v])}); }}; }),
+          stack: sorted.map(function(v, k){ return {label:fmt(v), aria:'Take off a ' + fmt(v) + ' ' + ul + ' plate', rm:function(){ const cur = self.S().plc; const a = (cur.plates || []).slice(); const i = a.lastIndexOf(v); if (i >= 0) a.splice(i, 1); upd({plates:a}); }}; }),
+          x2: !!P.x2, x2Cls: P.x2 ? 'on' : '', toggleX2:function(){ upd({x2:!self.S().plc.x2}); },
+          bars: BARS.map(function(b){ const on = (P.bar || 0) === b[0] && (b[0] > 0 || P.barSet); return {label:b[1], on:on, cls: on ? 'on' : '', pick:function(){ upd({bar:b[0], barSet:true}); }}; }),
+          has: plates.length > 0 || !!P.bar, none: !(total > 0), totalTxt: fmt(total), sumTxt: plates.length ? sumTxt : (P.bar ? 'Just the ' + fmt(P.bar) + ' ' + ul + ' bar' : ''),
+          useLabel: total > 0 ? 'Use ' + fmt(total) + ' ' + ul : 'Tap plates to add them up', useSt: total > 0 ? '' : 'opacity: .45; pointer-events: none',
+          clear:function(){ upd({plates:[], bar:0, barSet:false}); },
+          use:function(){ const cur = self.S(); if (!(total > 0) || !cur.sess) return; const ns = clone(cur.sess); const kg = u === 'lb' ? total / LB : total; ns.kg[ns.cur] = Math.round(kg * 1000) / 1000;
+            const patch = {sess:ns, plc:null, kgEdit:false, kgDraft:null, toast:''}; if ((cur.units || 'kg') !== u) { patch.units = u; patch.toast = 'Showing ' + (u === 'lb' ? 'pounds' : 'kilograms') + ' to match your plates. Change it back any time.'; } self.set(patch); }}; })(),
       skipRest:function(){ self.set({resting:false}); }, skipSetNow:function(){ self.skipSet(); }, skipExNow:function(){ self.skipExercise(); }, skipOneLeft: !!(st.sess && st.sess.sets[st.sess.cur] - st.sess.done[st.sess.cur] === 1), skipManyLeft: !(st.sess && st.sess.sets[st.sess.cur] - st.sess.done[st.sess.cur] === 1),
       addRest:function(){ const cur = self.S(); self.set({restLen: cur.restLen + 15, restBuzzed:false}); },
       drankWater:function(){ const cur = self.S(); self.buzz(15); self.set({waterDue:false, sips:(cur.sips || 0) + 1, toast:'Nice. Water logged.'}); },
@@ -6297,7 +6512,7 @@ class Component extends DCLogic {
       dimSt: (scr === 'active' && st.resting && st.stimTab === 'switch' && st.stimOn !== false && st.lightOn === false) ? 'opacity: 0.3' : 'opacity: 0',
       cfOn: !!st.confetti, cfBig: !!(st.confetti && st.confetti.big), cfSize: Math.min(52, Math.floor(350 / (Math.max(8, (st.confetti && st.confetti.hero ? st.confetti.hero.name : ((st.userName || '').trim() ? 'Well done, ' + st.userName.trim() + '!' : 'Well done!')).length) * 0.6))) + 'px',
       cfName: st.confetti && st.confetti.hero ? st.confetti.hero.name : (st.userName || '').trim() ? 'Well done, ' + st.userName.trim() + '!' : 'Well done!',
-      cfSub: (function(){ if (st.confetti && st.confetti.hero) return st.confetti.hero.sub; const s0 = st.sess; if (!s0) return 'Workout complete'; const n = s0.done.reduce(function(a, b){ return a + b; }, 0); return n + (n === 1 ? ' set' : ' sets') + ' done. Workout complete.'; })(),
+      cfSub: (function(){ if (st.confetti && st.confetti.hero) return st.confetti.hero.sub; const s0 = st.sess; if (!s0) return 'Workout complete'; const n = s0.done.reduce(function(a, b){ return a + b; }, 0); return n + (n === 1 ? ' set' : ' sets') + ' done.'; })(),
       cfPieces: (function(){ const c = st.confetti; if (!c) return []; let seed = (c.id % 233280) || 7; const rnd = function(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
         const COL = ['#DDF58B','#B7A6F6','#A6D8FA','#DDF58B','#B7A6F6','#F5F5F2']; const out = [];
         const nB = c.big ? 60 : 44; const nR = c.big ? 90 : 0;
@@ -6395,6 +6610,9 @@ class Component extends DCLogic {
           customRm:{t:'Remove ' + ((st.customEx || {})[c.id] || {}).name + '?', b:'Are you sure? It’s permanent. It leaves your exercise list and won’t be suggested again. Your past sets with it are kept.', y:'Yes, remove it'},
           pvRm:{t:'Remove ' + (c.name || 'this exercise') + ' from today?', b:'Are you sure? It comes out of today’s workout. You can bring it back with Back to the original plan.', y:'Yes, remove it'},
           liftRm:{t:'Delete all ' + (c.name || 'this exercise') + ' data?', b:'Are you sure? It’s permanent. Every set, weight and personal best you’ve logged for ' + (c.name || 'it') + ' will be deleted and its progress line will go. Your workouts still count towards your consistency.', y:'Yes, delete it'},
+          endWk:{t:'End your workout here?', b: c.logged ? 'Everything you’ve logged is saved, and it all counts. You can’t pick this workout back up afterwards.' : 'You haven’t logged a set yet, so there’s nothing to save from this one.', y:'Yes, end it'},
+          skipSet:{t:'Skip your last set of ' + (c.name || 'this exercise') + '?', b: c.last ? 'This is your last exercise, so you’ll go straight to the end of your workout. Your other sets stay logged.' : 'You’ll move straight on to the next exercise. Your other sets stay logged.', y:'Yes, skip it'},
+          skipEx:{t:'Skip ' + (c.name || 'this exercise') + '?', b: c.last ? 'This is your last exercise, so you’ll go straight to the end of your workout. Any sets you’ve done stay logged.' : 'You’ll move straight on to the next exercise. Any sets you’ve done stay logged.', y:'Yes, skip it'},
           aiKey:{t:'Remove your API key?', b:'Are you sure? It’s permanent. The key is deleted from this phone, and you’d need to paste it in again to use the AI coach.', y:'Yes, remove the key'}}[c.kind];
         if (!K) return {on:false};
         const close = function(){ self.set({cfm:null}); };
@@ -6403,9 +6621,12 @@ class Component extends DCLogic {
           if (k.kind === 'customRm') { const o = Object.assign({}, cur.customEx || {}); const nm = (o[k.id] || {}).name || 'it'; o[k.id] = Object.assign({}, o[k.id], {deleted:true}); syncCustom(o); return self.set({cfm:null, customEx:o, toast:'Removed ' + nm + '. Your past sets with it are kept.'}); }
           if (k.kind === 'pvRm') { self.set({cfm:null}); const f = self._pvRm && self._pvRm[k.id]; if (f) f(); return; }
           if (k.kind === 'liftRm') return self.liftDelete(k.id, k.name);
+          if (k.kind === 'endWk') { self.set({cfm:null}); return self.finish(); }
+          if (k.kind === 'skipSet') { self.set({cfm:null}); return self.skipSet(); }
+          if (k.kind === 'skipEx') { self.set({cfm:null}); return self.skipExercise(); }
           if (k.kind === 'aiKey') return self.set({cfm:null, aiKey:'', aiOn:false, aiStatus:'', aiErr:''});
           close(); };
-        return {on:true, title:String(K.t).replace(/-(?!\u2060)/g, '-\u2060'), body:K.b, yesLabel:K.y, yesBg: c.kind === 'planReset' ? '#DDF58B' : '#F4A29A', yes:yes, no:close, close:close}; })(),
+        return {on:true, title:String(K.t).replace(/-(?!\u2060)/g, '-\u2060'), body:K.b, yesLabel:K.y, yesBg: c.kind === 'planReset' || c.kind === 'skipEx' || c.kind === 'skipSet' || c.kind === 'endWk' ? '#DDF58B' : '#F4A29A', yes:yes, no:close, close:close}; })(),
       confirmWipe:st.confirmWipe, notConfirmWipe: !st.confirmWipe,
       askWipe:function(){ self.set({confirmWipe:true}); }, cancelWipe:function(){ self.set({confirmWipe:false}); },
       wipe:function(){ self.set({memories:[], confirmWipe:false}); },
