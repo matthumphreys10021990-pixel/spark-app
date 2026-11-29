@@ -807,7 +807,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <section class="edge" aria-label="Today's workout" style="position: relative; overflow: hidden; isolation: isolate; background: #1C1D21; border-radius: 34px; padding: 24px 18px 18px; display: flex; flex-direction: column">
       <div class="wc-amb" aria-hidden="true"><span class="wc-b l"></span><span class="wc-b g"></span></div>
       <sc-if value="{{pv.whereMatters}}" hint-placeholder-val="{{ true }}"><div class="sw-tabs" role="tablist" aria-label="Where you’re training" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin: -6px 0 18px"><sc-for list="{{pv.whereOpts}}" as="w" hint-placeholder-count="3"><button class="sw-tab {{w.cls}}" role="tab" aria-selected="{{w.sel}}" onClick="{{w.pick}}" style="font-size: 15px"><span class="sw-tab-l">{{w.label}}</span></button></sc-for></div></sc-if>
-      <span style="font-size: 14px; font-weight: 600; color: #B7A6F6; padding: 0 4px">Today's workout</span>
+      <span class="row" style="gap: 8px; padding: 0 4px; align-items: center"><span style="font-size: 14px; font-weight: 600; color: #B7A6F6">Today's workout</span><sc-if value="{{pv.savedOn}}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: rgba(221,245,139,.14); color: #DDF58B; font-size: 12px">Your version</span></sc-if></span>
       <h2 class="d" style="font-size: 36px; margin-top: 8px; padding: 0 4px">{{plan.title}}</h2>
       <span class="mut" style="font-size: 15px; margin-top: 8px; padding: 0 4px">{{todayMeta}}</span>
       <sc-if value="{{pv.has}}" hint-placeholder-val="{{ true }}">
@@ -826,8 +826,12 @@ body.kb [data-chat-wrap]{bottom:0!important}
         <sc-if value="{{pv.showReorder}}" hint-placeholder-val="{{ true }}"><button class="cx-add" style="margin-top: 0" onClick="{{pv.orderToggle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"></path></svg><span style="flex: 1; text-align: left; font-weight: 600">Reorder</span></button></sc-if>
         <sc-if value="{{pv.ordering}}" hint-placeholder-val="{{ false }}"><button class="cx-add" style="margin-top: 0" onClick="{{pv.orderDone}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="flex: 1; text-align: left; font-weight: 600">Done</span></button><button class="cx-add" style="margin-top: 0; border-color: #F4A29A; color: #F4A29A" onClick="{{pv.orderCancel}}" aria-label="Cancel: undo this reorder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span style="flex: 1; text-align: left; font-weight: 600">Cancel</span></button></sc-if>
         <sc-if value="{{pv.notOrdering}}" hint-placeholder-val="{{ true }}"><button class="cx-add" style="margin-top: 0" onClick="{{pv.add}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="flex: 1; text-align: left; font-weight: 600">Add an exercise</span></button></sc-if>
-        <sc-if value="{{pv.keepShow}}" hint-placeholder-val="{{ false }}"><button class="plc-x2 {{pv.keepCls}}" style="margin-top: 0" role="switch" aria-checked="{{pv.keepAria}}" onClick="{{pv.keepToggle}}"><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 16px">{{pv.keepLabel}}</span><span class="mut" style="display: block; font-size: 13px; margin-top: 2px">{{pv.keepSub}}</span></span><span class="plc-sw" aria-hidden="true"></span></button></sc-if>
-        <sc-if value="{{pv.showReset}}" hint-placeholder-val="{{ false }}"><button class="link" style="align-self: flex-start; min-height: 36px; padding: 0 4px; font-size: 14px; color: #B7A6F6" onClick="{{pv.reset}}">Back to the original plan</button></sc-if>
+        <sc-if value="{{pv.dirty}}" hint-placeholder-val="{{ false }}"><button class="btn full" style="margin-top: 2px; min-height: 52px; font-size: 16px; background: transparent; color: #DDF58B; box-shadow: inset 0 0 0 1.5px #DDF58B" onClick="{{pv.saveNow}}">Save for next time</button><span class="mut" style="display: block; font-size: 13px; line-height: 1.4; padding: 0 4px">{{pv.saveSub}}</span></sc-if>
+        <sc-if value="{{pv.savedRow}}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 10px; padding: 12px 14px; border-radius: 18px; background: rgba(221,245,139,.1); align-items: center"><span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: #DDF58B; color: #111214; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; font-size: 15px; font-weight: 600">{{pv.savedText}}</span></div></sc-if>
+        <div class="row" style="gap: 4px 16px; flex-wrap: wrap">
+          <sc-if value="{{pv.showUndo}}" hint-placeholder-val="{{ false }}"><button class="link" style="min-height: 36px; padding: 0 4px; font-size: 14px; color: #B7A6F6" onClick="{{pv.undoToday}}">Undo today’s changes</button></sc-if>
+          <sc-if value="{{pv.showReset}}" hint-placeholder-val="{{ false }}"><button class="link" style="min-height: 36px; padding: 0 4px; font-size: 14px; color: #B7A6F6" onClick="{{pv.reset}}">Go back to Spark’s plan</button></sc-if>
+        </div>
       </div>
       </sc-if>
       </sc-if>
@@ -1538,6 +1542,8 @@ body.kb [data-chat-wrap]{bottom:0!important}
     </div>
     <p style="margin: 0; font-size: 18px; line-height: 1.45"><sc-for list="{{wu.coachW}}" as="gw" hint-placeholder-count="8"><span class="{{gw.c}}" style="{{gw.st}}">{{gw.t}}</span></sc-for></p>
   </section>
+  <sc-if value="{{wu.canSave}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 14px; background: #1C1D21; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 15px; line-height: 1.45">You changed some exercises today. Keep them for your next {{wu.saveName}} day?</span><button class="btn b-ghost full" style="min-height: 50px" onClick="{{wu.saveNow}}">Save for next time</button></div></sc-if>
+  <sc-if value="{{wu.saved}}" hint-placeholder-val="{{ false }}"><div class="row" style="margin-top: 14px; gap: 10px; padding: 12px 14px; border-radius: 18px; background: rgba(221,245,139,.1); align-items: center"><span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: #DDF58B; color: #111214; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; font-size: 15px; font-weight: 600">Saved as your {{wu.saveName}} workout</span></div></sc-if>
   <div style="flex: 1; min-height: 32px"></div>
   <button class="btn b-lime full go-btn" style="min-height: 80px; font-size: 20px; justify-content: flex-start; padding: 0 10px; gap: 16px" onClick="{{wu.finish}}">
     <span style="width: 60px; height: 60px; flex: none; border-radius: 50%; background: #111214; color: #DDF58B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
@@ -1817,7 +1823,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 191</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 192</p>
 </div>
 </sc-if>
 
@@ -3514,7 +3520,7 @@ class Component extends DCLogic {
     if (R) return {day:dkey(new Date()), where:w, plan:pk, ids:(R.ids || []).slice(), swaps:Object.assign({}, R.swaps || {}), removed:Object.assign({}, R.removed || {}), added: light ? [] : (R.added || []).slice(), order:(R.order || []).slice()};
     return e0 && (!e0.where || e0.where === w) ? {day:e0.day, where:w, plan:pk, ids:(e0.ids || []).slice(), swaps:Object.assign({}, e0.swaps || {}), removed:Object.assign({}, e0.removed || {}), added:(e0.added || []).slice(), order:(e0.order || []).slice()} : {day:dkey(new Date()), where:w, plan:pk, swaps:{}, removed:{}, added:[], order:[]};
   }
-  withHist(sess, st){ const self = this; sess = this.applyPlanEdits(sess, st); if (!sess.at) sess.at = Date.now(); sess.kg = sess.ids.map(function(id){ return self.lastStart(st, id).kg; }); sess.reps = sess.ids.map(function(id){ return self.lastStart(st, id).reps; }); sess.rp = {}; sess.ids.forEach(function(id, k){ sess.rp[id] = sess.reps[k]; }); sess.prog = sess.ids.map(function(){ return null; }); return fitCardio(sess, (PLANS[sess.plan] || {}).mins); }
+  withHist(sess, st){ const self = this; sess = this.applyPlanEdits(sess, st); if (!sess.at) sess.at = Date.now(); if (!sess.startIds) sess.startIds = sess.ids.slice(); sess.kg = sess.ids.map(function(id){ return self.lastStart(st, id).kg; }); sess.reps = sess.ids.map(function(id){ return self.lastStart(st, id).reps; }); sess.rp = {}; sess.ids.forEach(function(id, k){ sess.rp[id] = sess.reps[k]; }); sess.prog = sess.ids.map(function(){ return null; }); return fitCardio(sess, (PLANS[sess.plan] || {}).mins); }
   coachInfo(st){
     // Everything the coach can "see": today's plan, check-in, quick check, workout, week, goals and (if allowed) memories.
     const self = this; const v = st.vals || {};
@@ -4228,10 +4234,6 @@ class Component extends DCLogic {
   S(){ const st = (this.state && this.state.screen) ? this.state : this.preset((this.props && this.props.start) || 'welcome'); WU = (st && st.units === 'lb') ? 'lb' : 'kg'; return st; }
   set(patch){
     const was = this.S();
-    if (patch && patch.planEdits && patch.planEdits.where && !('routines' in patch)) { const k = this.routineKey(Object.assign({}, was, patch), patch.planEdits.where); const old = (was.routines || {})[k];
-      if (old) { const pe = patch.planEdits; const light = ['short','min'].indexOf(pe.plan) >= 0; const r = Object.assign({}, was.routines || {});
-        r[k] = {where:pe.where, ids: this.routineIds(Object.assign({}, was, patch)), swaps:Object.assign({}, pe.swaps || {}), removed:Object.assign({}, pe.removed || {}), order:(pe.order || []).slice(), added: light ? (old.added || []).concat((pe.added || []).filter(function(x){ return (old.added || []).indexOf(x) < 0; })) : (pe.added || []).slice()};
-        patch = Object.assign({}, patch, {routines:r}); if (patch.toast) patch.toast = patch.toast.replace(/ (for|from|to) today\.$/, '.').replace(/\.$/, '. Saved for next time.'); } }
     // Today's exercise list always starts collapsed when you come back to Today.
     if (patch && patch.screen && patch.screen !== was.screen && (was.pvOpen || was.pvOrder)) patch = Object.assign({}, patch, {pvOpen:false, pvOrder:false});
     if (patch && patch.screen && patch.screen !== was.screen && was.pgShown) patch = Object.assign({}, patch, {pgShown:false});
@@ -5355,7 +5357,8 @@ class Component extends DCLogic {
       const swId = st.pvSw && P.ids.indexOf(st.pvSw) >= 0 ? st.pvSw : null;
       const editsBase = function(){ return self.editsFor(self.S()); };
       const pw = self.pvWhereOf(st); const hasEd = function(e){ return !!(e && (Object.keys(e.swaps || {}).length || Object.keys(e.removed || {}).length || (e.added || []).length || (e.order || []).length)); };
-      const edited = hasEd(E0) && (!E0.where || E0.where === pw); const keepOn = !!self.routineFor(st, pw); const keepName = (function(){ try { const t = planObj('full', self.envFoci(self.previewCtx(st)), gearOpts(self.previewCtx(st))).title || 'usual'; return t.replace(/^(Quick|Home) /i, '').toLowerCase(); } catch (x) { return 'usual'; } })();
+      const edited = hasEd(E0) && (!E0.where || E0.where === pw); const keepOn = !!self.routineFor(st, pw);
+      const dirty = edited && (function(){ try { const now = self.routineIds(st).join(','); const R = self.routineFor(st, pw); const before = R ? (R.ids || []).join(',') : self.routineIds(Object.assign({}, st, {planEdits:null})).join(','); return now !== before; } catch (x) { return false; } })(); const keepName = (function(){ try { const t = planObj('full', self.envFoci(self.previewCtx(st)), gearOpts(self.previewCtx(st))).title || 'usual'; return t.replace(/^(Quick|Home) /i, '').toLowerCase(); } catch (x) { return 'usual'; } })();
       const otherEd = hasEd(E0) && E0.where && E0.where !== pw;
       const WN = {gym:'the gym', home:'home', outside:'outside'};
       /* Only offer Gym / Home / Outside when the place actually changes the workout */ const whereMatters = (function(){ try { const keyOf = function(w){ const c = Object.assign({}, st, {pvWhere:w}); const A = adjOn(st) ? st.adj : null; const k = A && A.plan && ['short','full','plus'].indexOf(A.plan) >= 0 ? A.plan : self.origKey(st); return mkSession(k, self.envFoci(self.previewCtx(c)), gearOpts(self.previewCtx(c))).ids.join(','); }; const a = keyOf('gym'); return keyOf('home') !== a || keyOf('outside') !== a; } catch (x) { return true; } })();
@@ -5364,7 +5367,11 @@ class Component extends DCLogic {
       let P0 = null; if (E0) { try { P0 = self.previewSess(Object.assign({}, st, {planEdits:null})); } catch (e) { P0 = null; } }
       const sum = function(a){ return (a || []).reduce(function(t, x){ return t + (+x || 0); }, 0); };
       const setRatio = P0 && sum(P0.sets) ? sum(P.sets) / sum(P0.sets) : 1;
-      return {has:true, open: !!st.pvOpen, rows:rows, setRatio:setRatio, ordering: !!st.pvOrder && rows.length > 1, notOrdering: !st.pvOrder || rows.length < 2, canOrder: rows.length > 1, canRm: rows.length > 1, showReorder: rows.length > 1 && !st.pvOrder, showReset: (edited || keepOn) && !(st.pvOrder && rows.length > 1), keepShow: (edited || keepOn) && !(st.pvOrder && rows.length > 1), keepOn: keepOn, keepCls: keepOn ? 'on' : '', keepAria: keepOn ? 'true' : 'false', keepLabel: 'Keep this as my ' + keepName + ' workout', keepSub: keepOn ? 'Every ' + keepName + ' day ' + WN[pw].replace('the gym','at the gym').replace(/^home$/,'at home') + ' starts like this.' : 'Use these exercises, in this order, every time.', keepToggle:function(){ const c = self.S(); if (self.routineFor(c, pw)) return self.set({cfm:{kind:'routineOff', name:keepName}}); const e = self.planEditsToday(c) || self.editsFor(c); const r = Object.assign({}, c.routines || {}); r[self.routineKey(c, pw)] = {where:pw, ids: self.routineIds(c), swaps:Object.assign({}, e.swaps || {}), removed:Object.assign({}, e.removed || {}), added:(e.added || []).slice(), order:(e.order || []).slice()}; self.set({routines:r, toast:'Saved. Every ' + keepName + ' day will start like this.'}); },
+      return {has:true, open: !!st.pvOpen, rows:rows, setRatio:setRatio, ordering: !!st.pvOrder && rows.length > 1, notOrdering: !st.pvOrder || rows.length < 2, canOrder: rows.length > 1, canRm: rows.length > 1, showReorder: rows.length > 1 && !st.pvOrder, showReset: (edited || keepOn) && !(st.pvOrder && rows.length > 1), savedOn: keepOn,
+        dirty: dirty && !(st.pvOrder && rows.length > 1), savedRow: keepOn && !dirty && !(st.pvOrder && rows.length > 1), showUndo: keepOn && edited && dirty && !(st.pvOrder && rows.length > 1),
+        savedText: 'Saved as your ' + keepName + ' workout', saveSub: (keepOn ? 'Updates your saved version. ' : '') + 'Every ' + keepName + ' day ' + ({gym:'at the gym', home:'at home', outside:'outside'})[pw] + ' will start like this.',
+        saveNow:function(){ const c = self.S(); const e = self.planEditsToday(c) || self.editsFor(c); const r = Object.assign({}, c.routines || {}); r[self.routineKey(c, pw)] = {where:pw, ids: self.routineIds(c), swaps:Object.assign({}, e.swaps || {}), removed:Object.assign({}, e.removed || {}), added:(e.added || []).slice(), order:(e.order || []).slice()}; self.set({routines:r, toast:'Saved. Every ' + keepName + ' day will start like this.'}); },
+        undoToday:function(){ self.set({cfm:{kind:'undoToday', name:keepName}}); },
         orderToggle:function(){ const c = self.S(); self.set({pvOrder:true, pvOrderSnap: c.planEdits ? JSON.parse(JSON.stringify(c.planEdits)) : null}); },
         orderDone:function(){ self.set({pvOrder:false, pvOrderSnap:null}); },
         orderCancel:function(){ const c = self.S(); self.set({pvOrder:false, planEdits: c.pvOrderSnap || null, pvOrderSnap:null}); }, orderLabel: st.pvOrder ? 'Done' : 'Reorder', whereOpts:whereOpts, whereMatters:whereMatters, otherEd:otherEd, otherTxt: otherEd ? 'Your changes for ' + WN[E0.where] + ' are kept for ' + WN[E0.where] + '.' : '', label: st.pvOpen ? 'Hide exercises' : 'See exercises (' + rows.length + ')', ic: st.pvOpen ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
@@ -5555,7 +5562,7 @@ class Component extends DCLogic {
     const todayAfter = !todayTrain && !todayRest;
     // Reflect your changes in See exercises: how many there are now, and roughly how long it'll take.
     let metaN = plan.ids.length, metaMins = plan.mins;
-    if (self.planEditsToday(st) && !st.doneToday) { try { const sumS = function(a){ return (a || []).reduce(function(t, x){ return t + (+x || 0); }, 0); }; const pA = self.previewSess(st), pB = self.previewSess(Object.assign({}, st, {planEdits:null})); metaN = pA.ids.length; if (sumS(pB.sets)) metaMins = Math.max(1, Math.round(plan.mins * sumS(pA.sets) / sumS(pB.sets))); } catch (e) {} }
+    if ((self.planEditsToday(st) || self.routineFor(st, self.pvWhereOf(st))) && !st.doneToday) { try { const sumS = function(a){ return (a || []).reduce(function(t, x){ return t + (+x || 0); }, 0); }; const pA = self.previewSess(st), pB = self.previewSess(Object.assign({}, st, {planEdits:null, routines:null})); metaN = pA.ids.length; if (sumS(pB.sets)) metaMins = Math.max(1, Math.round(plan.mins * sumS(pA.sets) / sumS(pB.sets))); } catch (e) {} }
     const todayMeta = metaMins + ' mins · ' + metaN + (metaN === 1 ? ' exercise' : ' exercises');
     const tObj = prefTimeObj(st);
     const ciOff = {'30m':30, '1h':60}[st.remindWhen];
@@ -6280,7 +6287,11 @@ class Component extends DCLogic {
         return {title: s0.extra ? 'Bonus round, done.' : all ? 'Every set, done.' : 'That’s your workout done.', sets:sets, exN:exN, exLbl: exN === 1 ? 'Exercise done' : 'Exercises done', mins:mins, coach:coach,
           back:function(){ self.set({screen:'active', back:'today', resting:false}); },
           finish:function(){ self.finish(); },
-          add:function(){ self.set({wkAdd:true, swMode:'other', swMuscle:null, swMTab:null, swTab:null}); }}; })(),
+          add:function(){ self.set({wkAdd:true, swMode:'other', swMuscle:null, swMTab:null, swTab:null}); },
+          // Switched or added exercises during the workout? Offer to keep them for next time (full days only).
+          canSave: (function(){ if (['short','min'].indexOf(s0.plan) >= 0 || !Array.isArray(s0.startIds)) return false; const now = s0.ids.join(','); if (now === s0.startIds.join(',')) return false; const R = self.routineFor(st, gearOpts(st).where); return !(R && (R.ids || []).join(',') === now); })() && !s0.routineSaved,
+          saved: !!s0.routineSaved, saveName: (function(){ try { return (planObj('full', self.envFoci(st), gearOpts(st)).title || 'usual').replace(/^(Quick|Home) /i, '').toLowerCase(); } catch (x) { return 'usual'; } })(),
+          saveNow:function(){ const c = self.S(); if (!c.sess) return; const w = gearOpts(c).where; const r = Object.assign({}, c.routines || {}); r[self.routineKey(c, w)] = {where:w, ids:c.sess.ids.slice(), swaps:{}, removed:{}, added:[], order:c.sess.ids.slice()}; self.set({routines:r, sess:Object.assign({}, c.sess, {routineSaved:true}), toast:''}); }}; })(),
       coachName: self.aiReady(st) ? 'Spark AI Coach' : 'Spark Coach',
       // Plate calculator: tap the plates you're loading, double for both sides, add the bar, then use the total.
       plc: (function(){ const P = st.plc; const off = {on:false, open:function(){ self.set({plc:{u: WU === 'lb' ? 'lb' : 'kg', plates:[], x2:false, bar:0}}); }};
@@ -6628,8 +6639,8 @@ class Component extends DCLogic {
       goBack:function(){ const cur = self.S(); self.set({screen: cur.back && cur.back !== cur.screen ? cur.back : 'today', back:'today'}); },
       reducedMotion:st.reducedMotion, rmCls: st.reducedMotion ? 'on' : '', toggleRM:function(){ self.set({reducedMotion:!self.S().reducedMotion}); },
       cf:(function(){ const c = st.cfm; if (!c) return {on:false};
-        const K = {planReset:{t:'Back to the original plan?', b: c.saved ? 'Are you sure? It’s permanent. Your switches, removed and added exercises and new order will be lost, and your saved version of this workout too.' : 'Are you sure? It’s permanent. Your switches, removed and added exercises and new order for today will all be lost.', y:'Yes, go back to the original'},
-          routineOff:{t:'Stop keeping your ' + (c.name || 'saved') + ' workout?', b:'Next time, it goes back to the original plan. Today stays as it is.', y:'Yes, stop keeping it'},
+        const K = {planReset:{t:'Go back to Spark’s plan?', b: c.saved ? 'Are you sure? It’s permanent. Your saved version of this workout will be forgotten, along with today’s changes.' : 'Are you sure? It’s permanent. Your switches, removed and added exercises and new order for today will all be lost.', y:'Yes, go back to Spark’s plan'},
+          undoToday:{t:'Undo today’s changes?', b:'Your list goes back to your saved ' + (c.name || '') + ' workout.', y:'Yes, undo them'},
           customRm:{t:'Remove ' + ((st.customEx || {})[c.id] || {}).name + '?', b:'Are you sure? It’s permanent. It leaves your exercise list and won’t be suggested again. Your past sets with it are kept.', y:'Yes, remove it'},
           pvRm:{t:'Remove ' + (c.name || 'this exercise') + ' from today?', b:'Are you sure? It comes out of today’s workout. You can bring it back with Back to the original plan.', y:'Yes, remove it'},
           liftRm:{t:'Delete all ' + (c.name || 'this exercise') + ' data?', b:'Are you sure? It’s permanent. Every set, weight and personal best you’ve logged for ' + (c.name || 'it') + ' will be deleted and its progress line will go. Your workouts still count towards your consistency.', y:'Yes, delete it'},
@@ -6640,8 +6651,8 @@ class Component extends DCLogic {
         if (!K) return {on:false};
         const close = function(){ self.set({cfm:null}); };
         const yes = function(){ const cur = self.S(); const k = cur.cfm || {};
-          if (k.kind === 'planReset') { const c9 = self.S(); const r9 = Object.assign({}, c9.routines || {}); delete r9[self.routineKey(c9, self.pvWhereOf(c9))]; return self.set({cfm:null, planEdits:null, routines:r9, pvWhere:null, pvOrder:false, toast:'Back to the original plan.'}); }
-          if (k.kind === 'routineOff') { const c9 = self.S(); const e9 = self.planEditsToday(c9) || self.editsFor(c9); const r9 = Object.assign({}, c9.routines || {}); delete r9[self.routineKey(c9, self.pvWhereOf(c9))]; return self.set({cfm:null, routines:r9, planEdits:e9, toast:'Okay. Next time it’s the original plan again.'}); }
+          if (k.kind === 'planReset') { const c9 = self.S(); const r9 = Object.assign({}, c9.routines || {}); delete r9[self.routineKey(c9, self.pvWhereOf(c9))]; return self.set({cfm:null, planEdits:null, routines:r9, pvWhere:null, pvOrder:false, toast:'Back to Spark’s plan.'}); }
+          if (k.kind === 'undoToday') return self.set({cfm:null, planEdits:null, pvOrder:false, toast:'Back to your saved version.'});
           if (k.kind === 'customRm') { const o = Object.assign({}, cur.customEx || {}); const nm = (o[k.id] || {}).name || 'it'; o[k.id] = Object.assign({}, o[k.id], {deleted:true}); syncCustom(o); return self.set({cfm:null, customEx:o, toast:'Removed ' + nm + '. Your past sets with it are kept.'}); }
           if (k.kind === 'pvRm') { self.set({cfm:null}); const f = self._pvRm && self._pvRm[k.id]; if (f) f(); return; }
           if (k.kind === 'liftRm') return self.liftDelete(k.id, k.name);
@@ -6650,7 +6661,7 @@ class Component extends DCLogic {
           if (k.kind === 'skipEx') { self.set({cfm:null}); return self.skipExercise(); }
           if (k.kind === 'aiKey') return self.set({cfm:null, aiKey:'', aiOn:false, aiStatus:'', aiErr:''});
           close(); };
-        return {on:true, title:String(K.t).replace(/-(?!\u2060)/g, '-\u2060'), body:K.b, yesLabel:K.y, yesBg: c.kind === 'planReset' || c.kind === 'skipEx' || c.kind === 'skipSet' || c.kind === 'endWk' ? '#DDF58B' : '#F4A29A', yes:yes, no:close, close:close}; })(),
+        return {on:true, title:String(K.t).replace(/-(?!\u2060)/g, '-\u2060'), body:K.b, yesLabel:K.y, yesBg: c.kind === 'planReset' || c.kind === 'undoToday' || c.kind === 'skipEx' || c.kind === 'skipSet' || c.kind === 'endWk' ? '#DDF58B' : '#F4A29A', yes:yes, no:close, close:close}; })(),
       confirmWipe:st.confirmWipe, notConfirmWipe: !st.confirmWipe,
       askWipe:function(){ self.set({confirmWipe:true}); }, cancelWipe:function(){ self.set({confirmWipe:false}); },
       wipe:function(){ self.set({memories:[], confirmWipe:false}); },
