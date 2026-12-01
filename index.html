@@ -1911,7 +1911,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 219</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 220</p>
 </div>
 </sc-if>
 
@@ -3011,7 +3011,7 @@ function adjOn(st){ return !!(st && st.adj && st.adj.day === todayKeyNow()); }
 const ADJ_RANK = {rest:0, walk:1, stretch:2, min:2, short:3, full:4, plus:5};
 function adjRank(a){ if (!a) return 4; if (a.rest) return 0; const r = ADJ_RANK[a.plan] != null ? ADJ_RANK[a.plan] : 4; return a.lighter ? r - 0.5 : a.where === 'home' ? Math.min(r, 3) : r; }
 function adjLabel(a){ if (!a) return ''; const f = a.focus ? focusLabel(a.focus).toLowerCase() : '';
-  return {short:'a shorter session, about ' + PLANS.short.mins + ' minutes', min:'just the basics, about ' + PLANS.min.mins + ' minutes', walk:'an easy ' + PLANS.walk.mins + '-minute walk', home:'a simple home workout, about ' + PLANS.short.mins + ' minutes', light:'lighter weights today', plus:'a longer session, about ' + PLANS.plus.mins + ' minutes', focus: f + ' instead', rest:'a rest day', slide:'moving today’s session to tomorrow', add:(a.second ? 'another ' : 'an extra ') + f + ' workout, about ' + ((PLANS[a.plan] || PLANS.full).mins) + ' minutes'}[a.type] || 'a change to today'; }
+  return {short:'a shorter session, about ' + PLANS.short.mins + ' minutes', min:'just the basics, about ' + PLANS.min.mins + ' minutes', walk:'an easy ' + PLANS.walk.mins + '-minute walk', stretch:'a gentle ' + PLANS.stretch.mins + '-minute stretch', home:'a simple home workout, about ' + PLANS.short.mins + ' minutes', light:'lighter weights today', plus:'a longer session, about ' + PLANS.plus.mins + ' minutes', focus: f + ' instead', rest:'a rest day', slide:'moving today’s session to tomorrow', add:(a.second ? 'another ' : 'an extra ') + f + ' workout, about ' + ((PLANS[a.plan] || PLANS.full).mins) + ' minutes'}[a.type] || 'a change to today'; }
 function gearOpts(st){ st = st || {}; const e = st.env || {}; const w = e.where || (adjOn(st) && st.adj.where) || (st.where === 'outdoors' ? 'outside' : st.where === 'mix' ? 'gym' : st.where) || 'gym';
   // Home (or "somewhere else" without a gym): only what they've actually got. Space and a mat, or a little room = bodyweight.
   const homeish = w === 'home' || (w === 'else' && !!e.kit);
@@ -3233,7 +3233,7 @@ const BAR_LINES = {
   'Noise and crowds':'You mentioned noise and crowds get to you. Headphones and a quieter corner really help.',
   'Feeling watched':'You said feeling watched is tough. Honestly, people are far more focused on themselves than on you.',
   'Gym anxiety':'You told me the gym can feel anxious. Starting on one machine you know well takes the edge off.',
-  'Unavailable equipment':'You mentioned taken equipment throws you. Tap Something not right during a workout and I’ll swap it.',
+  'Unavailable equipment':'You mentioned taken equipment throws you. Tap Adapt during a workout and I’ll swap it.',
   'Finding time':'You told me finding time is hard, so remember: 20 minutes is a proper workout here.',
   'Plans changing':'You said plans change a lot. That’s exactly why moving a day is fine.',
   'Staying consistent':'You told me consistency is the tricky part. Showing up small still counts as showing up.',
@@ -3704,7 +3704,7 @@ class Component extends DCLogic {
   }
   previewSess(st){
     const ctx = this.previewCtx(st);
-    const A = adjOn(st) ? st.adj : null; const key = A && A.plan && ['short','full','plus'].indexOf(A.plan) >= 0 ? A.plan : this.origKey(st);
+    const A = adjOn(st) ? st.adj : null; const key = A && A.plan && ['short','full','plus','min','walk','stretch'].indexOf(A.plan) >= 0 ? A.plan : this.origKey(st);
     return this.withHist(mkSession(key, this.envFoci(ctx), gearOpts(ctx)), ctx);
   }
   editsFor(st){
@@ -4431,7 +4431,7 @@ class Component extends DCLogic {
     const st = this.S(); const P = this.envPlan(st);
     let sess, key;
     if (variant === 'mini') { key = 'min'; sess = this.withHist({plan:'min', ids:['pressup'], sets:[3], done:[0], kg:[0], reps:[0], cur:0, adapted:0, pbs:[]}, st); }
-    else { const A = adjOn(st) ? st.adj : null; key = variant === 'short' ? 'short' : variant === 'full' ? this.basePlanOf(st) : (A && A.plan && ['short','full','plus'].indexOf(A.plan) >= 0 ? A.plan : P.orig); sess = this.withHist(mkSession(key, P.foci, gearOpts(st)), st); sess.adapted = 0; if (variant === 'full') sess.pickedFull = true; /* choosing a plan before you start isn't adapting it */
+    else { const A = adjOn(st) ? st.adj : null; key = variant === 'short' ? 'short' : variant === 'full' ? this.basePlanOf(st) : (A && A.plan && ['short','full','plus','min','walk','stretch'].indexOf(A.plan) >= 0 ? A.plan : P.orig); /* what Today shows is what you start */ sess = this.withHist(mkSession(key, P.foci, gearOpts(st)), st); sess.adapted = 0; if (variant === 'full') sess.pickedFull = true; /* choosing a plan before you start isn't adapting it */
       if (A && A.lighter && variant !== 'full') sess.kg = sess.kg.map(function(k, i){ const ex = EX[sess.ids[i]]; return ex.bw ? k : Math.max(0, WU === 'lb' ? Math.round(k * 0.9 * LB / 2.5) * 2.5 / LB : Math.round(k * 0.9 / (ex.step || 1)) * (ex.step || 1)); }); }
     const toast = ''; /* no banner at the start of a workout */
     this.set({sess:sess, plan:key, screen:'active', back:'today', checked:true, envEnergy:false, envLadder:false, quiet: variant !== 'usual' && variant !== 'full' && P.quiet, envHot: P.hot, resting:false, toast:toast, pbNow:null, showCues:false, adaptStep:'pick', issue:null, paused:false});
@@ -4593,14 +4593,17 @@ class Component extends DCLogic {
       case 'restcheck': return M('Nice to hear from you. Rest days are when the strength actually builds, so enjoy it. Want a tip for a good rest day?', [['Go on then', 'resttip'], ['I’m good, thanks', 'bye']]);
       case 'resttip': if (ctx.n >= 3) return M('That’s my best ones for today. Enjoy the rest of your rest day.', [['Thanks, Spark', 'bye']]);
         return M((ctx.n ? 'And another: ' : 'Here’s one: ') + TIPS[(ctx.n * 2) % TIPS.length][1], ctx.n >= 2 ? [['Thanks, Spark', 'bye']] : [['Thanks, Spark', 'bye'], ['Another one', 'resttip']]);
-      case 'restmove': return M('Love that. A gentle stretch or a short walk is perfect for today. You’ll find both on your Today screen, under “If you fancy it”.', [['Thanks, Spark', 'bye'], ['Why do rest days matter?', 'restwhy']], 'Today');
+      case 'restmove': if (I.trained || (I.planKey === 'walk' || I.planKey === 'stretch') && adjOn(this.S())) return M('Love that. A gentle stretch or a short walk is perfect. ' + (I.trained ? 'You’ve trained today, so keep it easy.' : 'It’s already on your Today page.'), [['Thanks, Spark', 'bye']]);
+        return M('Love that. A short walk or a gentle stretch is perfect for today. Want me to put one on your Today page?', [['Yes, add a 10-minute walk', 'addwalk'], ['Yes, add a gentle stretch', 'addstretch'], ['No thanks', 'bye']], 'Today');
+      case 'addwalk': return M('Done. Your Today page now has a 10-minute walk. No pace, no goal, just air. Press Start workout there whenever you like.', [['Thanks, Spark', 'bye']], 'Updated Today');
+      case 'addstretch': return M('Done. Your Today page now has a gentle 8-minute stretch. Slow and easy. Press Start workout there whenever you like.', [['Thanks, Spark', 'bye']], 'Updated Today');
       case 'today':
         if (I.trained) return M('You’ve already trained today' + (I.summary ? ': ' + I.summary.exN + ' exercises, ' + I.summary.sets + ' sets' : '') + '. Nothing else on the plan. Enjoy the rest of your day.', [['How did it go?', 'howwent'], ['Thanks, Spark', 'bye']], 'Today’s workout');
         if (I.dayOff) return M('You’ve taken today off, so there’s nothing else on the plan.' + (I.nextDay ? ' Next up is ' + I.nextDay.focus + ', ' + I.nextDay.name + '.' : ''), [['Good to know', 'bye'], ['Actually, help me move a bit', 'cant']], 'Your week');
         if (!I.gym) { const ms = this.missedRecent(this.S()); return M('Rest day today, so nothing to do.' + (I.nextDay ? ' Your next workout is ' + I.nextDay.focus + ', ' + I.nextDay.name + '.' : '') + (ms ? ' If you’d like, you can do ' + (ms.name === 'yesterday' ? 'yesterday’s' : ms.dayName + '’s') + ' ' + focusLabel(ms.focus).toLowerCase() + ' session today instead.' : ''), ms ? [['Do ' + (ms.name === 'yesterday' ? 'yesterday’s' : ms.dayName + '’s') + ' session today', 'missed_today'], ['Keep it as a rest day', 'bye']] : [['Good to know', 'bye'], ['Why do rest days matter?', 'restwhy']], 'Your week'); }
         if (I.planKey === 'min' || I.planKey === 'walk') return M('Today is ' + (I.planKey === 'walk' ? 'an easy 10-minute walk' : 'just the basics: a few press-ups, then a short walk. About 8 minutes') + (adjOn(this.S()) ? ', like we agreed' : '') + '. It’s on your Today page, ready when you are.', [['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']], 'Today’s plan');
-        return M('Today is ' + I.focusL + ', about ' + I.mins + ' minutes. ' + (I.checked ? (I.lowE || I.highS ? 'You said your ' + (I.lowE ? 'energy’s ' + I.energy : 'stress is ' + I.stress) + ' at check-in, so I’ve kept it to the shorter version.' : 'Your check-in looked good, so it’s the full session.') : 'You haven’t done your check-in yet. Four taps and I can fine-tune it.'),
-          I.checked ? [['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']] : [['Start my check-in', 'checkin'], ['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']], I.checked ? 'Today’s plan · your check-in' : 'Today’s plan');
+        return M('Today is ' + I.focusL + ', about ' + I.mins + ' minutes. ' + (I.checked ? (I.lowE || I.highS ? 'You said your ' + (I.lowE ? 'energy’s ' + I.energy : 'stress is ' + I.stress) + ' at check-in' + (I.planKey === 'short' ? ', so it’s the 20-minute version.' : '. Want me to make it the 20-minute version?') : (I.planKey === 'short' ? 'It’s the 20-minute version today.' : 'Your check-in looked good, so it’s the full session.')) : 'You haven’t done your check-in yet. Four taps and I can fine-tune it.'),
+          I.checked && (I.lowE || I.highS) && I.planKey !== 'short' ? [['Yes, update my Today page', 'goshort'], ['Keep the full session', 'todayok'], ['I’d rather rest today', 'restok']] : I.checked ? [['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']] : [['Start my check-in', 'checkin'], ['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']], I.checked ? 'Today’s plan · your check-in' : 'Today’s plan');
       case 'todayok': return M('Great. Press Start workout on Today when you’re ready, and I’ll check what the space is like with you.', [['Thanks, Spark', 'bye'], ['Hype me up', 'hype']]);
       case 'howwent': {
         if (I.trained && I.summary && (I.jAck || {})['workout' + (I.trainedAt || 0)] && !ctx.fromOpener) return M('We covered it earlier: ' + I.summary.exN + ' exercises and ' + I.summary.sets + ' sets. Honestly, proud of you for that. Anything else on your mind?', [['Thanks, Spark', 'bye'], ['Rough day, actually', 'rough']], 'Today’s workout');
@@ -4687,7 +4690,7 @@ class Component extends DCLogic {
       case 'leave': return M(I.gymPending ? 'That’s allowed. Getting there was a win in itself. I’ve taken today off your plan, so rest and we’ll go again.' : 'That’s allowed. Getting there was a win in itself. Rest today and we’ll go again.', ctx.planned ? [['Thanks, Spark', 'bye']] : [['Pencil in ' + I.tomorrow, 'planTomorrow'], ['Thanks, Spark', 'bye']]);
       case 'short': return M(pick(['A shorter ' + (I.gym ? I.focusL + ' session' : 'session') + ' still counts. About 20 minutes, fewer sets, then head home proud.', 'Even shorter works. Ten minutes, or just one exercise. It all counts.', 'Honestly? Even five minutes is a win today. Do one thing, then decide.']),
         I.gym && !I.trained ? [['Make today shorter', 'goshort'], ['Maybe not today', 'restok']] : ctx.n >= 2 ? [['Sounds doable', 'shortyes'], ['Maybe not today', 'restok']] : [['Sounds doable', 'shortyes'], ['I’ve got even less time', 'short']]);
-      case 'shortyes': return M('Brilliant. Short and done beats long and skipped. When you press Start workout, pick the shorter version and it’s all set up.', [['Thanks, Spark', 'bye'], ['Hype me up', 'hype']]);
+      case 'shortyes': return I.gymPending && I.planKey !== 'short' && I.planKey !== 'min' ? M('Brilliant. Short and done beats long and skipped. Want me to make today the 20-minute version?', [['Yes, update my Today page', 'goshort'], ['Not right now', 'bye']]) : M('Brilliant. Short and done beats long and skipped.', [['Thanks, Spark', 'bye']]);
       case 'missed':
         if (!I.missed.length) return M(!I.total && !I.moved ? 'You haven’t missed anything. You’ve only just started with Spark, so every session from here is a win.' : (I.moved ? 'Actually, you haven’t missed anything this week. You’ve done ' + I.moved + ' of ' + I.plannedN + ' sessions so far. That’s going really well.' : 'You haven’t missed anything. Nothing was planned before today this week, so you’re right on track.' + (I.total ? ' You’ve done ' + I.total + (I.total === 1 ? ' workout' : ' workouts') + ' with Spark in total.' : '')), [['Oh, nice', 'bye'], ['Help me keep it going', 'hype']], 'Your week');
         return M(pick(['This week you didn’t train on ' + I.missed.join(' or ') + ', and that’s fine. Nothing to make up. Your routine just picks up from today.', 'Honestly, it’s fine. Today is a fresh start, same as any other day.']),
@@ -4886,6 +4889,8 @@ class Component extends DCLogic {
       case 'goshort': case 'sleepshort': case 'injshort': return on && st.plan !== 'short' && st.plan !== 'min' ? {t:'Make today shorter?', b:'Today’s ' + F + ' goes from ' + m + ' minutes to the 20-minute version. Same focus, fewer exercises and sets.', y:'Yes, update my Today page'} : null;
       case 'shorternext': return st.plan !== 'short' ? {t:'Make your next session shorter?', b:'Your next workout will be the 20-minute version. Same focus, fewer exercises and sets.', y:'Yes, make it shorter'} : null;
       case 'restok': case 'lowrest': case 'injoff': case 'illoff': case 'restgood': case 'leave': return on && !st.dayOff ? {t:'Take today off?', b:'Today’s ' + F + ' workout comes off your Today screen, so there’s nothing hanging over you. It won’t count as missed.', y:'Yes, take today off'} : null;
+      case 'addwalk': return !I.trained ? {t:'Add a walk to today?', b:'A 10-minute walk goes on your Today page.', y:'Yes, add a 10-minute walk'} : null;
+      case 'addstretch': return !I.trained ? {t:'Add a stretch to today?', b:'A gentle 8-minute stretch goes on your Today page.', y:'Yes, add a gentle stretch'} : null;
       case 'lowwalk': return on && st.plan !== 'walk' ? {t:'Swap today for an easy walk?', b:'Today’s ' + F + ' (' + m + ' minutes) becomes a 10-minute walk outside. No pace, no goal. You can undo this on Today.', y:'Yes, update my Today page'} : null;
       case 'slide': return on ? {t:'Move today’s workout to ' + I.tomorrow + '?', b:'Today becomes a rest day and your ' + F + ' workout moves to ' + I.tomorrow + '. No catching up.', y:'Yes, move it to ' + I.tomorrow} : null;
       case 'planTomorrow': return !st.tomorrowPlanned ? {t:'Add 15 minutes to ' + I.tomorrow + '?', b:'A short, easy session goes on Your week' + (I.time ? ' at ' + I.time : '') + '. If it doesn’t happen, there’s no catching up.', y:'Yes, add it to Your week'} : null;
@@ -4897,7 +4902,7 @@ class Component extends DCLogic {
   say(kind, text, confirmed){
     const st = this.S(); const self = this;
     if (st.chatThinking) return;
-    if (!confirmed && !st.sg && !/^Yes,/.test(String(text || ''))) { const chg = this.coachChange(kind, st);
+    if (!confirmed && !st.sg && !/^(Yes,|Step it up|Pencil |Pencil it in|Make today shorter|Go shorter|Clear today)/.test(String(text || ''))) { const chg = this.coachChange(kind, st);
       if (chg) { this.set({chat: st.chat.concat([{me:true, text:text}]), chatMenu:false, chatThinking:true}); this.scrollChat(); clearTimeout(this.thinkTimer);
         this.thinkTimer = setTimeout(function(){ const cur = self.S(); self.set({chat: cur.chat.concat([{spark:true, text:chg.t + ' ' + chg.b, replies:[[chg.y, kind], ['Keep my plan', 'keepplan']]}]), chatThinking:false}); self.scrollChat(); }, 700);
         return; } }
@@ -4939,6 +4944,8 @@ class Component extends DCLogic {
     const I0 = this.coachInfo(st);
     if ((kind === 'restok' || kind === 'injoff' || kind === 'illoff' || kind === 'lowrest' || kind === 'restgood' || kind === 'leave') && I0.gym && !I0.trained) patch.dayOff = true;
     if (kind === 'lowwalk' && I0.gym && !I0.trained) this.applyAdj('adj_walk', 'you’re having a low day');
+    if (kind === 'addwalk' && !I0.trained) this.applyAdj('adj_walk', 'you fancied moving');
+    if (kind === 'addstretch' && !I0.trained) this.applyAdj('adj_stretch', 'you fancied moving', {plan:'stretch'});
     if (kind === 'injshort') patch.plan = 'short';
     const inj0 = I0.J && I0.J.injury;
     if (kind === 'injoff' && st.memoryOn && inj0 && !st.memories.some(function(m){ return m.jid === inj0.id; })) patch.memories = st.memories.concat([{id:'m' + Date.now(), jid:inj0.id, text:'Hurt ' + (inj0.part ? 'your ' + (inj0.side ? inj0.side + ' ' : '') + inj0.part : 'yourself') + '. Keep sessions pain-free until it settles.', src:'From your journal, today', on:true}]);
@@ -5692,7 +5699,7 @@ class Component extends DCLogic {
       : 'Press start when you’re ready. I’ll check what the space is like and sort out the rest.';
     let slot = gymDay ? 'pre' : null;
     if (gymDay && st.checked && !st.dayOff && !st.doneToday) {
-      if (st.plan === 'short') slot = 'low', todayBubble = mem1 ? 'Stressful day, and you’ve said a busy gym feels harder after those. I’ve made it 20 minutes.' : 'Busy day, so I’ve made it 20 minutes. Same focus.';
+      if (st.plan === 'short') slot = 'low', todayBubble = v.stress >= 4 ? (mem1 ? 'Stressful day, and you’ve said a busy gym feels harder after those. I’ve made it 20 minutes.' : 'Stressful day, so it’s the 20-minute version. Same focus.') : v.energy && v.energy <= 2 ? 'Low energy today, so it’s the 20-minute version. Same focus.' : 'It’s the 20-minute version today. Same focus.';
       else if (st.plan === 'min') slot = 'low', todayBubble = 'Low battery today. A few minutes of this still counts.';
       else if (st.plan === 'plus') todayBubble = 'Feeling strong? I’ve stepped it up to 45 minutes.';
       else todayBubble = 'You’re in good shape today. Press start when you’re ready.';
