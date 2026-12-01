@@ -285,6 +285,9 @@ button.dc.d-tap{cursor:pointer}
 .sw-tab-n{font-size:11px;font-weight:600;opacity:.75}
 .sw-kit{display:inline-block;font-size:12px;font-weight:700;color:#111214;background:#B7A6F6;border-radius:999px;padding:3px 10px}
 .jdel{appearance:none;border:0;background:transparent;color:#F4A29A;width:36px;height:36px;margin:-8px -10px -8px 0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none}
+.ws-end,.jdel,.unit-sw button{position:relative}
+.ws-end::after,.jdel::after,.unit-sw button::after,.tg::before{content:'';position:absolute;inset:-6px}
+.tg::before{inset:-8px -4px}
 .jdel:hover,.jdel:focus-visible{background:#2A1F20}
 .ib{appearance:none;border:0;cursor:pointer;width:44px;height:44px;flex:none;border-radius:50%;background:#1C1D21;color:#F5F5F2;display:inline-flex;align-items:center;justify-content:center;padding:0;font:inherit}
 .ib-light{background:#F5F5F2;color:#111214}
@@ -444,6 +447,7 @@ button.dc.d-tap{cursor:pointer}
 .tile.on .meter{background:rgba(17,18,20,.08)}
 .tile.on .meter i{background:rgba(17,18,20,.14)}
 .tile.on .meter i.f{background:#111214}
+.itile span{overflow-wrap:normal;hyphens:manual}
 .itile{appearance:none;cursor:pointer;font:inherit;text-align:left;color:#111214;border:0;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:16px;min-height:124px;font-weight:600;font-size:16px;line-height:1.25;transition:transform .15s ease;position:relative;overflow:hidden}
 .itile:active{transform:scale(.97)}
 .ropt{appearance:none;cursor:pointer;font:inherit;flex:1;min-height:72px;max-height:104px;width:100%;display:flex;align-items:center;gap:16px;padding:0 22px;border:0;border-radius:24px;background:#1C1D21;color:#F5F5F2;font-weight:600;font-size:18px;transition:transform .15s ease}
@@ -524,8 +528,8 @@ button.dc.d-tap{cursor:pointer}
 @keyframes thinkSpin{to{transform:rotate(360deg)}}
 .think-spin{animation:thinkSpin .9s linear infinite;transform-origin:50% 50%}
 .rm .think-spin{animation-duration:2.4s}
-.tk-wrap{display:block;overflow:hidden;white-space:nowrap;container-type:inline-size}
-.tk{display:inline-block;white-space:nowrap;animation:tkPan 9s ease-in-out infinite}
+.tk-wrap{display:block}
+.tk{display:inline}
 @keyframes tkPan{0%,18%{transform:translateX(0)}50%,68%{transform:translateX(min(0px,calc(100cqw - 100%)))}100%{transform:translateX(0)}}
 .rm .tk{animation:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion: reduce){.tk{animation:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}}
@@ -856,8 +860,8 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div class="row" style="justify-content: space-between; align-items: center">
       <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600; color: #B7A6F6">{{weekTitle}}</span><span class="mut tk-wrap" style="font-size: 13px" title="{{weekSummary}}"><span class="tk">{{weekSummary}}</span></span></span>
       <span class="row" style="gap: 6px">
-        <button class="ib" style="width: 38px; height: 38px; {{weekPrevSt}}" aria-label="This week" onClick="{{weekPrev}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-        <button class="ib" style="width: 38px; height: 38px; {{weekNextSt}}" aria-label="Next week" onClick="{{weekNext}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+        <button class="ib" style="width: 44px; height: 44px; {{weekPrevSt}}" aria-label="This week" onClick="{{weekPrev}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <button class="ib" style="width: 44px; height: 44px; {{weekNextSt}}" aria-label="Next week" onClick="{{weekNext}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
         <button class="chip {{weekEditCls}}" style="min-height: 38px; padding: 0 16px; font-size: 13px" aria-pressed="{{weekEditing}}" onClick="{{toggleWeekEdit}}">{{weekEditLabel}}</button>
       </span>
     </div>
@@ -1010,7 +1014,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     </sc-if>
     <sc-if value="{{progHas}}" hint-placeholder-val="{{ true }}">
   <div style="display: grid; grid-template-columns: repeat({{pg.tileN}}, minmax(0, 1fr)); gap: 8px; margin-top: 16px">
-    <sc-for list="{{pg.tiles}}" as="t" hint-placeholder-count="3"><div class="edge" style="border-radius: 20px; padding: 14px; {{t.st}}"><span class="n9" style="font-size: 26px; display: block; color: {{t.nc}}">{{t.val}}</span><span style="display: block; font-size: 12px; font-weight: 500; line-height: 1.35; margin-top: 6px; color: #C4C4CC">{{t.label}}</span><sc-if value="{{t.hasSub}}" hint-placeholder-val="{{ true }}"><span style="display: block; font-size: 12px; font-weight: 700; line-height: 1.35; margin-top: 4px; color: #DDF58B">{{t.sub}}</span></sc-if></div></sc-for>
+    <sc-for list="{{pg.tiles}}" as="t" hint-placeholder-count="3"><div class="edge" style="border-radius: 20px; padding: 14px; {{t.st}}"><span class="n9" style="font-size: 26px; display: block; color: {{t.nc}}">{{t.val}}</span><span style="display: block; font-size: 12px; font-weight: 500; line-height: 1.35; margin-top: 6px; color: #C4C4CC; overflow-wrap: normal; hyphens: manual">{{t.label}}</span><sc-if value="{{t.hasSub}}" hint-placeholder-val="{{ true }}"><span style="display: block; font-size: 12px; font-weight: 700; line-height: 1.35; margin-top: 4px; color: #DDF58B">{{t.sub}}</span></sc-if></div></sc-for>
   </div>
   <sc-if value="{{pg.hasLifts}}" hint-placeholder-val="{{ true }}">
   <h3 class="d" style="font-size: 20px; margin-top: 26px">Your strength</h3>
@@ -1216,7 +1220,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 <sc-if value="{{is.prep}}" hint-placeholder-val="{{ false }}">
 <div class="scroll" style="padding: 0 0 36px">
   <div class="ph" style="height: 330px; padding: 22px 20px; display: flex; flex-direction: column">
-    <span class="phtag" style="top: auto; bottom: 60px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><circle cx="12" cy="13" r="3.5"></circle></svg>Workout photo</span>
+    
     <span class="shade"></span>
     <div class="row" style="justify-content: space-between; position: relative">
       <button class="ib" aria-label="Back" onClick="{{goBack}}" style="background: rgba(17,18,20,.5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
@@ -1348,7 +1352,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
       <div class="row" style="gap: 8px; margin-top: 16px">
         <button class="restpill" onClick="{{addRest}}">+15 sec</button>
         <button class="restpill" onClick="{{skipRest}}">Skip rest</button>
-        <sc-if value="{{rest.skipSetOn}}" hint-placeholder-val="{{ true }}"><button class="restpill" style="background: #A6D8FA; color: #0C1822" onClick="{{rest.skipSet}}">{{rest.skipSetLabel}}</button></sc-if>
+        <sc-if value="{{rest.skipSetOn}}" hint-placeholder-val="{{ true }}"><button class="restpill" onClick="{{rest.skipSet}}">{{rest.skipSetLabel}}</button></sc-if>
       </div>
       <sc-if value="{{rest.skipExOn}}" hint-placeholder-val="{{ true }}"><div class="row" style="justify-content: center; margin-top: 6px"><button class="link" style="min-height: 44px; color: #A6D8FA" onClick="{{rest.skipEx}}">Skip this exercise</button></div></sc-if>
       <div class="edge" style="align-self: stretch; margin-top: 16px; background: #172531; box-shadow: inset 0 0 0 1.5px rgba(166,216,250,.18); color: #F5F5F2; border-radius: 24px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-align: left">
@@ -1566,7 +1570,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     </div>
     <div class="rise" style="margin-top: 18px; background: #B7A6F6; color: #111214; border-radius: 30px; overflow: hidden">
       <div class="ph2" style="height: 170px; display: flex; align-items: center; justify-content: center">
-        <span class="phtag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><circle cx="12" cy="13" r="3.5"></circle></svg>Demo clip</span>
+        
         <button class="ib ib-light" aria-label="Play demo" style="width: 58px; height: 58px; position: relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
       </div>
       <div style="padding: 18px 20px 8px; position: relative">
@@ -1651,7 +1655,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
   </div>
   <div class="row" style="justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: #C4C4CC">
     <sc-if value="{{done.hasMet}}" hint-placeholder-val="{{ true }}"><span class="row" style="gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: #DDF58B"></i>{{done.met}} matched or beat last time</span></sc-if>
-    <sc-if value="{{done.hasOther}}" hint-placeholder-val="{{ true }}"><span class="row" style="gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: #B7A6F6"></i>{{done.other}} other sets</span></sc-if>
+    <sc-if value="{{done.hasOther}}" hint-placeholder-val="{{ true }}"><span class="row" style="gap: 6px"><i style="width: 10px; height: 10px; border-radius: 50%; background: #B7A6F6"></i>{{done.other}} {{done.otherLbl}}</span></sc-if>
   </div>
   <h1 class="d" style="font-size: 34px; margin-top: 20px">{{done.title}}</h1>
   <p class="mut" style="margin: 8px 0 0; font-size: 16px; line-height: 1.5">{{done.msg}}</p>
@@ -1907,7 +1911,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 218</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 219</p>
 </div>
 </sc-if>
 
@@ -6163,7 +6167,7 @@ class Component extends DCLogic {
       const full = T >= 359.5; const blend = Math.min(28, degA, full ? degB / 3 : degB); const seam = full && degA > 0 && degB > 0 ? Math.min(20, degB / 3) : 0;
       done = {title:title, msg:msg, mins:mins, sets:logged, adapted:s.adapted, pbs:s.pbs.map(function(p){ return p.kgN != null ? Object.assign({}, p, {kg:wt(p.kgN), unit:uu(p.unit), prev:wt(p.prevN) + ' ' + uu(p.unit)}) : p; }), pbCount:s.pbs.length,
         ringSt:'--A:' + degA.toFixed(1) + ';--B:' + degB.toFixed(1) + ';--bl:' + blend.toFixed(1) + ';--bl2:' + seam.toFixed(1) + ';--cZ:' + (full && degA > 0 ? '#DDF58B' : (degB > 0 ? '#B7A6F6' : '#DDF58B')) + ';--cS:' + (degA > 0 ? '#DDF58B' : '#B7A6F6') + ';--cE:' + (degB > 0 ? '#B7A6F6' : '#DDF58B'),
-        capOn: logged > 0 && !full, met:met, other:other, hasMet: met > 0, hasOther: other > 0,
+        capOn: logged > 0 && !full, met:met, other:other, otherLbl: met > 0 ? (other === 1 ? 'other set' : 'other sets') : (other === 1 ? 'set logged' : 'sets logged'), hasMet: met > 0, hasOther: other > 0,
         ringAria: logged + ' sets logged: ' + met + ' matched or beat last time, ' + other + ' other sets. ' + mins + ' minutes moving.'};
     }
     const FEELS = [['better','Better than before'],['same','About the same'],['tired','Tired but okay'],['rough','Rough, honestly']];
@@ -6644,7 +6648,7 @@ class Component extends DCLogic {
       goalCount:goalCount,
       goalOpts: GOALS.map(function(g){ const on = !!st.goals[g]; return {label:g, on:on, cls: on ? 'on' : '', pick:function(){ const cur = self.S(); const n = Object.keys(cur.goals).filter(function(k){ return cur.goals[k]; }).length; if (!on && n >= 3) return; const ng = Object.assign({}, cur.goals); ng[g] = !on; self.set({goals:ng}); }}; }),
       whereOpts: WHERE.map(function(w){ const on = st.where === w[0]; return {label:w[1], icon:w[2], on:on, st: on ? ON : OFF, pick:function(){ self.set({where:w[0]}); }}; }),
-      unitOpts: [['kg','Kilograms','kg'],['lb','Pounds','lbs']].map(function(u){ const on = st.units === u[0]; return {label:u[1], sub:u[2], on:on, cls: on ? 'on' : '', pick:function(){ self.set({units:u[0], kgEdit:false, kgDraft:null}); }}; }),
+      unitOpts: [['kg','Kilograms','kg'],['lb','Pounds','lbs']].map(function(u){ const on = st.units === u[0] || (!st.units && st.screen === 'settings' && u[0] === 'kg'); return {label:u[1], sub:u[2], on:on, cls: on ? 'on' : '', pick:function(){ self.set({units:u[0], kgEdit:false, kgDraft:null}); }}; }),
       expOpts: EXP.map(function(x){ const on = st.exp === x[0]; return {label:x[1], sub:x[2], on:on, st: on ? ON : OFF, pick:function(){ self.set({exp:x[0]}); }}; }),
       dayOpts: DAYS.map(function(d){ const on = !!st.days[d[0]]; return {short:d[1], full:d[2], on:on, st: on ? 'background: #DDF58B; color: #111214; border: 1.5px solid #DDF58B' : 'background: transparent; color: #F5F5F2; border: 1.5px solid #4A4B53', pick:function(){ const cur = self.S(); const nd = Object.assign({}, cur.days); nd[d[0]] = !on; const nt = Object.assign({}, cur.dayTimes); if (!on && !nt[d[0]]) { const u = cur.lastTimePick || (usualTime(cur) || [])[0]; if (u) nt[d[0]] = u; } self.set({days:nd, dayTimes:nt}); }}; }),
       dayTimeRows:dayTimeRows, hasDayTimes: dayKeys.length > 0, noDayTimes: dayKeys.length === 0,
