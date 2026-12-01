@@ -178,7 +178,7 @@ button.dc.d-tap{cursor:pointer}
 @keyframes tourInA{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes tourInB{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes tourBackA{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}@keyframes tourBackB{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 .rm .tour-slide{animation:none!important}
-.tour-mock{height:168px;border-radius:24px;background:#111214;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;margin:4px 0 8px;overflow:hidden}
+.tour-mock{height:188px;border-radius:24px;background:#111214;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;margin:4px 0 8px;overflow:hidden}
 .tour-card.big .tour-mock{background:rgba(255,255,255,.55)}
 .tour-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#B7A6F6}
 .tour-card.big .tour-kicker{color:#4B3F99}
@@ -200,6 +200,26 @@ button.dc.d-tap{cursor:pointer}
 .tour-back{appearance:none;border:1px solid #3F3F46;background:transparent;color:#F5F5F2;width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .tour-card.big .tour-back{border-color:rgba(17,18,20,.3);color:#111214}
 .tour-skip{appearance:none;border:0;background:transparent;color:#A1A1AA;font:inherit;font-size:15px;font-weight:600;min-height:48px;padding:0 6px;white-space:nowrap;cursor:pointer}
+/* Tour v214: full height. The mock-up fills whatever space is left; the text block has a fixed height, so the eyebrow sits in the same place on every slide. */
+.tour{align-items:stretch!important;padding:calc(12px + env(safe-area-inset-top)) 14px 106px!important}
+.tour-card{height:100%;min-height:0!important}
+.tour-slide{flex:1 1 auto;min-height:0;gap:0}
+.tour-mock{flex:1 1 0!important;height:auto!important;min-height:0;position:relative;display:block!important;padding:0!important;margin:6px 0 16px!important;background:#111214;overflow:hidden}
+.tour-text{flex:none;height:var(--tt,286px);display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:none}
+.tour-foot{flex:none}
+@media (max-height:860px){.tour-text{--tt:252px}.tour-title{font-size:25px!important}.tour-body{font-size:14px!important;line-height:1.45!important}.tour-why{font-size:14px!important;line-height:1.42!important;padding:11px 14px!important}.tour-why-k{font-size:13.5px!important}.tour-mock{margin:4px 0 12px!important}}
+@media (max-height:760px){.tour-text{--tt:236px}}
+.tm-screen{position:absolute;left:50%;top:50%;width:412px;box-sizing:border-box;transform:translate(-50%,-50%) scale(var(--k,.7));transform-origin:center;pointer-events:none;color:#F5F5F2;text-align:left}
+.tm-screen.top{top:0;transform:translate(-50%,0) scale(var(--k,.7));transform-origin:top center}
+.tour-mock.crop{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.tm-screen.bot{top:auto;bottom:0;transform:translate(-50%,0) scale(var(--k,.7));transform-origin:bottom center}
+.tour-mock.crop.cb{-webkit-mask-image:linear-gradient(transparent,#000 18%);mask-image:linear-gradient(transparent,#000 18%)}
+.tm-welcome{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.tmw-c{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box}
+.tmw-c.now{background:#DDF58B;color:#111214}
+.tmw-dot{height:12px;display:flex;align-items:center;justify-content:center}
+.tmw-dot.train::after{content:'';width:7px;height:7px;border-radius:50%;background:#B7A6F6}
+.tm-rest-bg{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 30%,#163042 0%,#0E1A24 70%)}
 .tm-welcome{display:flex;align-items:center;justify-content:center}
 .tm-disc{width:96px;height:96px;border-radius:50%;background:#111214;border:1px solid #2E2F35;display:flex;align-items:center;justify-content:center;animation:coachPulse 2.4s ease-out infinite}
 .tm-disc.sm{width:46px;height:46px;border:1px solid #2E2F35}
@@ -218,6 +238,23 @@ button.dc.d-tap{cursor:pointer}
 .tm-bars span{flex:1;border-radius:8px 8px 4px 4px;background:#3F3F46}.tm-bars span.hi{background:#DDF58B}
 .tm-pb{background:#DDF58B;color:#111214;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;flex:none}
 .tm-bub{background:#26272C;color:#F5F5F2;border-radius:18px 18px 18px 6px;padding:10px 13px;font-size:14px;line-height:1.4;max-width:100%}
+.tm-wk{width:100%;box-sizing:border-box;border-radius:20px;padding:10px 12px 10px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;background:radial-gradient(120% 90% at 90% 0%,#4A4369 0%,#2A2838 45%,#1C1D21 100%)}
+.tm-hd{font-size:11px;font-weight:600;color:#B7A6F6}
+.tm-go{margin-top:6px;display:flex;align-items:center;gap:9px;background:#DDF58B;color:#111214;border-radius:999px;padding:4px 14px 4px 4px;font-family:'Inter',sans-serif;font-weight:700;font-size:14px}
+.tm-gi{width:26px;height:26px;border-radius:50%;background:#111214;color:#DDF58B;display:flex;align-items:center;justify-content:center;flex:none}
+.tm-ic{width:26px;height:26px;border-radius:50%;background:#26272C;display:flex;align-items:center;justify-content:center;flex:none}
+.tm-kit{background:rgba(17,18,20,.55);color:#DDF58B;border-radius:999px;padding:3px 9px;font-size:10px;font-weight:600}
+.tm-ring{position:relative;width:70px;height:70px;flex:none}.tm-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.tm-rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F5F5F2}
+.tm-ring.tm-rest{width:92px;height:92px}
+.tm-tabs{display:flex;gap:4px;background:#1C1D21;border-radius:999px;padding:4px;width:100%;box-sizing:border-box}.tm-tabs span{flex:1;text-align:center;font-size:11px;font-weight:600;color:#D4D4D8;padding:6px 0;border-radius:999px}.tm-tabs span.on{background:#A6D8FA;color:#111214}
+.tm-restc{width:100%;box-sizing:border-box;background:#A6D8FA;color:#111214;border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.tm-add{margin-top:6px;border:1.5px solid rgba(17,18,20,.4);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+.tm-wrow{display:flex;align-items:center;gap:10px;border-radius:16px;padding:7px 10px;width:100%;box-sizing:border-box}
+.tm-mind{display:flex;align-items:center;gap:10px;background:#B7A6F6;color:#111214;border-radius:20px;padding:12px 12px 12px 14px;width:100%;box-sizing:border-box}
+.tm-plus{width:34px;height:34px;border-radius:50%;background:#111214;color:#F5F5F2;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;flex:none}
+.tm-sw{width:34px;height:20px;border-radius:999px;background:#3A3B42;position:relative;flex:none}.tm-sw::after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#F5F5F2}.tm-sw.on{background:#DDF58B}.tm-sw.on::after{left:17px;background:#111214}
+.tm-chip.pu{border-color:#B7A6F6}
 .tm-chip{border:1px solid #3A3B42;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:#F5F5F2}.tm-chip.on{background:#DDF58B;color:#111214;border-color:#DDF58B}
 .nav.tour-nav{z-index:21;pointer-events:none}
 .nav.tour-nav .nv,.nav.tour-nav .nv-c{opacity:.22;filter:grayscale(1)}
@@ -310,6 +347,58 @@ button.dc.d-tap{cursor:pointer}
 .numbtn:active{transform:scale(.94);background:#34353B}
 .nt-head{min-height:32px;align-items:center}
 .rep-n{line-height:normal;padding:0 0 2px;border-bottom:2px solid transparent;box-sizing:content-box} /* same box as the weight input, so both numbers sit on one line */
+.cm-scrim{position:absolute;inset:0;z-index:71;border:0;padding:0;margin:0;background:transparent;opacity:0;pointer-events:none;cursor:pointer;transition:opacity .28s ease}
+.cm-scrim.on{opacity:1;pointer-events:auto}
+.cm-panel{position:absolute;top:0;right:0;bottom:0;left:0;z-index:71;box-sizing:border-box;background:rgba(28,29,33,.95);border-radius:0;padding:calc(16px + env(safe-area-inset-top)) 20px 28px;box-shadow:-18px 0 40px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;transform:translateX(104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s linear .34s}
+.cm-panel.on{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.cm-panel.snap,.cm-scrim.snap{transition:none}
+.cm-bar{display:flex;align-items:center;justify-content:space-between;min-height:40px;flex:none}
+.cm-title{font-size:32px;line-height:1.08;margin:18px 0 0;text-wrap:balance}
+.cm-item{appearance:none;border:0;background:#111214;color:#F5F5F2;font:inherit;width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:22px;text-align:left;min-height:72px;cursor:pointer;transition:background .15s ease,transform var(--spring-d) var(--spring)}
+.cm-item:active{background:#26272C}
+.cm-ic{width:44px;height:44px;flex:none;border-radius:50%;background:#26272C;display:flex;align-items:center;justify-content:center}
+.cm-chev{flex:none;color:#71717A}
+/* Rename and Switch, opened from the options panel: they slide in on top of it, same edge, same title spot. */
+.cm-side{justify-content:stretch}
+.cm-side>.cm-dimx{background:transparent}
+.cm-side>[role=dialog]{position:absolute!important;top:0;right:0;bottom:0;left:0;height:auto!important;max-height:none!important;border-radius:0!important;padding:calc(16px + env(safe-area-inset-top)) 20px 28px!important;box-shadow:-18px 0 40px rgba(0,0,0,.45);animation:cmIn .34s cubic-bezier(.2,.8,.2,1) both}
+.cm-side.out>[role=dialog]{animation:cmOut .28s cubic-bezier(.4,0,.6,1) both}
+.cm-side>[role=dialog] .sheet-x-main{display:none}
+.cm-side>[role=dialog] h2.d.cm-h{font-size:32px!important;line-height:1.08;margin-top:18px;text-wrap:balance}
+.cm-subbar{display:none}
+.cm-side .cm-subbar{display:flex}
+.mnav.cm-wk{width:auto;border-radius:999px;padding:0 16px;font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;white-space:nowrap}
+.fs:not(.cm-side){justify-content:stretch!important}
+.fs:not(.cm-side)>[role=dialog],.fs:not(.cm-side)>[role=alertdialog],.fs-ghost>*{position:absolute!important;top:0;right:0;bottom:0;left:0;height:auto!important;max-height:none!important;border-radius:0!important;padding:calc(16px + env(safe-area-inset-top)) 20px 28px!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none;box-shadow:-18px 0 40px rgba(0,0,0,.45)!important;animation:cmIn .34s cubic-bezier(.22,1,.36,1) both!important;opacity:1}
+.fs:not(.cm-side) [role=dialog] .row:has(>.sheet-x)>h2.d,.fs:not(.cm-side) [role=alertdialog] .row:has(>.sheet-x)>h2.d,.fs:not(.cm-side) [role=dialog] .row:has(>.sheet-x)>span>h2.d{font-size:32px!important;line-height:1.08;text-wrap:balance}
+.fs:not(.cm-side) [role=dialog] .row:has(>.sheet-x):not(.cm-subbar),.fs:not(.cm-side) [role=alertdialog] .row:has(>.sheet-x){align-items:flex-start!important;flex-wrap:wrap!important;column-gap:0!important;row-gap:18px!important}
+.fs:not(.cm-side) [role=dialog] .row:has(>.sheet-x):not(.cm-subbar)>.sheet-x,.fs:not(.cm-side) [role=alertdialog] .row:has(>.sheet-x)>.sheet-x{order:-1;margin-left:auto!important}
+.fs:not(.cm-side) [role=dialog] .row:has(>.sheet-x):not(.cm-subbar)>:not(.sheet-x),.fs:not(.cm-side) [role=alertdialog] .row:has(>.sheet-x)>:not(.sheet-x){flex:1 0 100%!important;margin-top:0!important}
+.fs-ghost{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:block}
+.fs:not(.cm-side)>[role=dialog],.fs:not(.cm-side)>[role=alertdialog],.fs:not(.cm-side).fs-ghost>*{background:rgba(28,29,33,.95)!important}
+.fs:not(.cm-side)>button:first-child{background:transparent!important}
+.fs:not(.cm-side).fs-ghost>*{animation:cmOut .28s cubic-bezier(.4,0,.6,1) both!important}
+@keyframes cmIn{from{transform:translateX(104%)}to{transform:none}}
+@keyframes cmOut{from{transform:none}to{transform:translateX(104%)}}
+.set-ring-wrap{flex:1 1 0;min-height:140px;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 0 0}
+.set-ring{position:relative;width:clamp(124px,min(calc(100cqh - 16px),60cqw),180px);aspect-ratio:1;flex:none;container-type:inline-size}
+.set-ring .n9{font-size:33cqw!important}
+.ws-gated .set-ring-wrap{min-height:0;padding:4px 0 0}
+.ws-gated .set-ring{width:clamp(76px,min(calc(100cqh - 8px),74cqw),250px)}
+.set-ring>span>span:first-child{font-size:max(11px,8.5cqw)!important}.set-ring>span>span:last-child{font-size:max(13px,10cqw)!important}
+.card-head .tag{white-space:nowrap;margin-top:6px}
+.kit-tag{position:relative;overflow:hidden;justify-content:center;box-sizing:border-box}
+.kt-a{white-space:nowrap}
+.kt-b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;color:#111214;font-weight:600;white-space:nowrap;pointer-events:none}
+.scroll.ws.ws-gated{overflow-y:hidden}
+/* Before the first set the coach card fills the screen; the set controls arrive once it is answered. */
+.ws-gated .ws-below{display:none!important}
+.ws-gated .cg-btns{grid-template-columns:1fr!important;gap:10px!important;margin-top:4px}
+.ws-gated .cg-btns .btn{min-height:72px;font-size:18px;width:100%}
+@media (max-height:820px){.ws-gated .cg-btns .btn{min-height:60px}.ws-gated .cg-btns{gap:8px!important;margin-top:0}.ws-gated .set-ring-wrap{padding-top:4px!important;gap:6px!important}.ws-gated section[aria-label="Spark AI Coach"]{gap:10px!important;padding:14px!important}}
+.cues-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rm .cm-panel,.rm .cm-scrim,.rm .cm-side>[role=dialog]{transition:none;animation:none}
+@media (prefers-reduced-motion: reduce){.cm-panel,.cm-scrim{transition:none}.cm-side>[role=dialog],.cm-side.out>[role=dialog]{animation:none}}
 .plc-btn{background:#B7A6F6;color:#111214}.plc-btn:active{background:#A796E6}
 /* Plate calculator: real-looking plates to tap, sized by weight */
 .plc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;margin-top:16px;align-items:center;justify-items:center}
@@ -553,7 +642,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 </style>
 </head>
 <body>
-<template id="tpl"><div class="sp {{rmClass}} {{ambCls}}" style="width: 412px; height: 100%; position: relative; overflow: hidden; background: #111214; {{ambVars}}">
+<template id="tpl"><div class="sp {{rmClass}} {{ambCls}}" style="width: 412px; height: 100%; position: relative; overflow: clip; background: #111214; {{ambVars}}">
 <div class="amb" aria-hidden="true"><div class="amb-px"><i class="ab a1"></i><i class="ab a2"></i><i class="ab a3"></i></div></div>
 
 <!-- ================= WELCOME + ONBOARDING ================= -->
@@ -857,7 +946,6 @@ body.kb [data-chat-wrap]{bottom:0!important}
   <sc-if value="{{todayRest}}" hint-placeholder-val="{{ false }}">
   <div style="padding: 0 20px; margin-top: 30px; display: flex; flex-direction: column; gap: 14px">
     <section class="edge" style="position: relative; overflow: hidden; isolation: isolate; background: #A6D8FA; color: #111214; border-radius: 30px; padding: 22px">
-      <svg class="rings" viewBox="0 0 200 200" width="240" height="240" aria-hidden="true" style="right: -80px; top: -70px; z-index: -1"><g fill="none" stroke="#111214" stroke-opacity=".07" stroke-width="10"><circle cx="100" cy="100" r="30"></circle><circle cx="100" cy="100" r="55"></circle><circle cx="100" cy="100" r="80"></circle></g></svg>
       <span style="font-size: 14px; font-weight: 600">Rest day</span>
       <h2 class="d" style="font-size: 30px; margin-top: 6px">Recovery is part of the plan.</h2>
       <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.45">Your muscles rebuild on days like this.</p>
@@ -1181,35 +1269,33 @@ body.kb [data-chat-wrap]{bottom:0!important}
     </div>
 
     <sc-if value="{{act.toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast rise" style="margin-top: 14px; background: #DDF58B; color: #111214"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{toast}}</div></sc-if>
-    <sc-if value="{{hasPbNow}}" hint-placeholder-val="{{ false }}">
-    <div class="pb-pop" style="margin-top: 14px; background: #DDF58B; color: #111214; border-radius: 22px; padding: 14px 16px; display: flex; gap: 14px; align-items: center">
-      <span style="width: 44px; height: 44px; border-radius: 50%; background: #111214; color: #DDF58B; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"></path></svg></span>
-      <span style="flex: 1"><span style="display: block; font-weight: 700; font-size: 16px">New personal best</span><span style="font-size: 14px">{{pbNow.kg}} {{pbNow.unit}}, up from {{pbNow.prev}}. Saved.</span></span>
-    </div>
-    </sc-if>
 
     <!-- ===== SET STAGE ===== -->
     <sc-if value="{{notResting}}" hint-placeholder-val="{{ true }}">
-    <section class="rise edge" style="position: relative; overflow: hidden; isolation: isolate; margin-top: 16px; border-radius: 32px; padding: 22px 20px 20px; background: radial-gradient(120% 90% at 85% 0%, rgba(183,166,246,.42), rgba(183,166,246,0) 55%), radial-gradient(90% 80% at 0% 100%, rgba(221,245,139,.20), rgba(221,245,139,0) 60%), #1C1D21">
-      <div class="row" style="justify-content: space-between; align-items: center; gap: 10px; margin-top: -3px">
-        <span class="tag" style="background: rgba(17,18,20,.55); color: #DDF58B">{{act.kitLabel}}</span>
-        <span class="row" style="gap: 8px; flex: none"><button class="ic-btn" onClick="{{act.rename}}" aria-label="Rename this exercise: logged the wrong one?"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button><button class="ic-btn" onClick="{{openSwitch}}" aria-label="Switch to a similar exercise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg></button><button class="ic-btn" onClick="{{toggleCues}}" aria-expanded="{{showCues}}" aria-label="{{cuesLabel}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15M12 18.5v.5"></path></svg></button></span>
+    <section class="rise edge" style="position: relative; overflow: hidden; isolation: isolate; flex: 1 0 auto; display: flex; flex-direction: column; margin-top: 16px; border-radius: 32px; padding: 22px 20px 20px; background: radial-gradient(120% 90% at 85% 0%, rgba(183,166,246,.42), rgba(183,166,246,0) 55%), radial-gradient(90% 80% at 0% 100%, rgba(221,245,139,.20), rgba(221,245,139,0) 60%), #1C1D21">
+      <div class="card-head" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: start; gap: 8px; margin-top: -3px">
+        <span aria-hidden="true"></span>
+        <span class="row" style="justify-content: center; flex-wrap: wrap; gap: 6px; min-width: 0"><span class="tag kit-tag" style="background: rgba(17,18,20,.55); color: #DDF58B"><span class="kt-a">{{act.kitLabel}}</span><span class="kt-b" aria-hidden="true">New personal best</span></span></span>
+        <button class="ic-btn" onClick="{{act.menuToggle}}" aria-haspopup="dialog" aria-expanded="{{act.menuAria}}" aria-label="Exercise options"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
       </div>
-      <h1 class="d" style="font-size: 34px; margin-top: 16px">{{act.ex.name}}</h1>
-      <sc-if value="{{act.warmOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #C9C9CF">{{act.warmLine}}</p></sc-if>
-      <sc-if value="{{act.showRing}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(245,245,242,.12)">
-        <span class="d" style="display: block; font-size: 24px">{{act.setLine}}</span>
-        <span style="display: block; font-size: 14px; line-height: 1.4; color: #C9C9CF; margin-top: 2px">{{act.lastLine}}</span>
-        <div class="row" role="img" aria-label="{{act.setLine}}" style="gap: 6px; margin-top: 12px"><sc-for list="{{act.setSegs}}" as="g" hint-placeholder-count="3"><span style="flex: 1; height: 6px; border-radius: 999px; transition: background .35s ease; {{g.st}}"></span></sc-for></div>
+      <h1 class="d" style="font-size: 34px; margin-top: 16px; text-align: center; text-wrap: balance" aria-label="{{act.ex.name}}"><sc-for list="{{act.nameLines}}" as="nl" hint-placeholder-count="2"><span style="display: block">{{nl.t}}</span></sc-for></h1>
+      <sc-if value="{{act.warmOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #C9C9CF; text-align: center; text-wrap: balance">{{act.warmLine}}</p></sc-if>
+      <sc-if value="{{act.showRing}}" hint-placeholder-val="{{ true }}"><div class="set-ring-wrap">
+        <div class="set-ring">
+          <svg viewBox="0 0 200 200" role="img" aria-label="{{act.setLine}}" style="position: absolute; inset: 0; width: 100%; height: 100%">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(245,245,242,.1)" stroke-width="13"></circle>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#DDF58B" stroke-width="13" stroke-linecap="round" stroke-dasharray="{{act.ringDash}}" transform="rotate(-90 100 100)" style="transition: stroke-dasharray .45s ease"></circle>
+          </svg>
+          <span aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+            <span class="ws-mut" style="font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">Set</span>
+            <span class="n9" style="font-size: 44px; line-height: 1">{{act.setNow}}</span>
+            <span class="ws-mut" style="font-size: 13px; font-weight: 600">of {{act.setOf}}</span>
+          </span>
+        </div>
       </div></sc-if>
       
       <sc-if value="{{act.tools.dropActive}}" hint-placeholder-val="{{ false }}"><div class="sw-ask rise" style="border-color: rgba(221,245,139,.5)"><span style="display: block; font-size: 15px; line-height: 1.45">{{act.tools.dropLine}}</span><div class="row" style="gap: 8px; margin-top: 10px; flex-wrap: wrap"><button class="btn b-ghost sm" onClick="{{act.tools.dropCancel}}">Cancel drop set</button></div></div></sc-if>
       <sc-if value="{{swAsk.on}}" hint-placeholder-val="{{ false }}"><div class="sw-ask rise"><span style="font-size: 15px; line-height: 1.45">{{swAsk.text}}</span><div class="row" style="gap: 8px; margin-top: 10px"><button class="btn sm" style="background: #DDF58B; color: #111214" onClick="{{swAsk.yes}}">Yes, from now on</button><button class="btn b-ghost sm" onClick="{{swAsk.no}}">Just today</button></div></div></sc-if>
-      <sc-if value="{{showCues}}" hint-placeholder-val="{{ false }}">
-      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
-        <sc-for list="{{act.cues}}" as="c" hint-placeholder-count="3"><div class="row" style="gap: 12px; align-items: flex-start"><span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: #DDF58B; color: #111214; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{c.n}}</span><span style="font-size: 15px; line-height: 1.4; padding-top: 3px">{{c.t}}</span></div></sc-for>
-      </div>
-      </sc-if>
       <sc-if value="{{act.prog.on}}" hint-placeholder-val="{{ true }}">
       <section class="rise" aria-label="Spark AI Coach" style="margin-top: 14px; background: rgba(17,18,20,.6); border-radius: 26px; padding: 16px; box-shadow: inset 0 0 0 1.5px #B7A6F6; display: flex; flex-direction: column; gap: 12px">
         <div class="row" style="gap: 10px">
@@ -1217,19 +1303,18 @@ body.kb [data-chat-wrap]{bottom:0!important}
           <span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 600; color: #B7A6F6">{{coachName}}</span><span class="mut" style="display: block; font-size: 12px">{{act.prog.when}}</span></span>
         </div>
         <p style="margin: 0; font-size: 16px; line-height: 1.45"><sc-for list="{{act.prog.textW}}" as="gw" hint-placeholder-count="8"><span class="{{gw.c}}" style="{{gw.st}}">{{gw.t}}</span></sc-for></p>
-        <sc-if value="{{act.prog.hasBtns}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-if value="{{act.prog.hasBtns}}" hint-placeholder-val="{{ true }}"><div class="cg-btns" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
           <button class="btn sm" style="{{act.prog.aSt}}" onClick="{{act.prog.a}}">{{act.prog.aLabel}}</button>
-          <button class="btn sm" style="{{act.prog.bSt}}" onClick="{{act.prog.b}}">{{act.prog.bLabel}}</button>
+          <sc-if value="{{act.prog.hasB}}" hint-placeholder-val="{{ true }}"><button class="btn sm" style="{{act.prog.bSt}}" onClick="{{act.prog.b}}">{{act.prog.bLabel}}</button></sc-if>
         </div></sc-if>
       </section>
       </sc-if>
     </section>
 
 
-    <div style="flex: 1; min-height: 12px; display: flex; flex-direction: column; justify-content: flex-start">
-    </div>
-    <sc-if value="{{act.hasPills}}" hint-placeholder-val="{{ true }}"><div class="set-gate" style="display: grid; grid-template-columns: {{act.gridCols}}; gap: 10px; margin-bottom: 10px"><sc-if value="{{act.pillPlates}}" hint-placeholder-val="{{ true }}"><button class="set-pill {{act.plateCls}}" style="width: 100%; justify-content: center" aria-disabled="{{act.plateDis}}" onClick="{{plc.open}}">Plate calculator</button></sc-if><sc-if value="{{act.plateGap}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true"></span></sc-if><sc-if value="{{act.tools.dropBtn}}" hint-placeholder-val="{{ true }}"><button class="set-pill" style="width: 100%; justify-content: center" aria-label="{{act.tools.dropAria}}" onClick="{{act.tools.dropGo}}">{{act.tools.dropBtnLabel}}</button></sc-if></div></sc-if>
-    <div style="display: grid; grid-template-columns: {{act.gridCols}}; gap: 10px">
+    <div class="ws-below" style="flex: none; height: 16px"></div>
+    <sc-if value="{{act.hasPills}}" hint-placeholder-val="{{ true }}"><div class="set-gate ws-below" style="display: grid; grid-template-columns: {{act.gridCols}}; gap: 10px; margin-bottom: 10px"><sc-if value="{{act.pillPlates}}" hint-placeholder-val="{{ true }}"><button class="set-pill {{act.plateCls}}" style="width: 100%; justify-content: center" aria-disabled="{{act.plateDis}}" onClick="{{plc.open}}">Plate calculator</button></sc-if><sc-if value="{{act.plateGap}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true"></span></sc-if><sc-if value="{{act.tools.dropBtn}}" hint-placeholder-val="{{ true }}"><button class="set-pill" style="width: 100%; justify-content: center" aria-label="{{act.tools.dropAria}}" onClick="{{act.tools.dropGo}}">{{act.tools.dropBtnLabel}}</button></sc-if></div></sc-if>
+    <div class="ws-below" style="display: grid; grid-template-columns: {{act.gridCols}}; gap: 10px">
       <sc-if value="{{act.hasKg}}" hint-placeholder-val="{{ true }}">
       <div class="numtile">
         <span class="row nt-head" style="justify-content: space-between; gap: 6px; align-self: stretch"><span class="ws-mut" style="font-size: 13px; font-weight: 600">{{act.kgLabel}}</span><span class="unit-sw" role="group" aria-label="Units"><sc-for list="{{act.unitSw}}" as="u" hint-placeholder-count="2"><button class="{{u.cls}}" aria-pressed="{{u.on}}" onClick="{{u.pick}}">{{u.label}}</button></sc-for></span></span>
@@ -1248,7 +1333,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <!-- ===== REST STAGE ===== -->
     <sc-if value="{{rest.on}}" hint-placeholder-val="{{ false }}">
     <div class="rise" style="position: relative; isolation: isolate; margin-top: 22px; display: flex; flex-direction: column; align-items: center; text-align: center">
-      <div aria-hidden="true" style="position: absolute; top: -200px; bottom: 0; left: -18px; right: -18px; overflow: hidden; z-index: -1; pointer-events: none"><svg viewBox="0 0 200 200" width="520" height="520" aria-hidden="true" style="position: absolute; left: 50%; top: 355px; transform: translate(-50%, -50%); pointer-events: none"><g fill="none" stroke="#A6D8FA" stroke-width="7"><circle class="rr rr1" cx="100" cy="100" r="95" vector-effect="non-scaling-stroke"></circle><circle class="rr rr2" cx="100" cy="100" r="95" vector-effect="non-scaling-stroke"></circle></g></svg></div>
+      <div aria-hidden="true" style="position: absolute; top: -200px; bottom: 0; left: -18px; right: -18px; overflow: hidden; z-index: -1; pointer-events: none; contain: paint; transform: translateZ(0)"><svg viewBox="0 0 200 200" width="520" height="520" aria-hidden="true" style="position: absolute; left: 50%; top: 355px; transform: translate(-50%, -50%); pointer-events: none"><g fill="none" stroke="#A6D8FA" stroke-width="7"><circle class="rr rr1" cx="100" cy="100" r="95" vector-effect="non-scaling-stroke"></circle><circle class="rr rr2" cx="100" cy="100" r="95" vector-effect="non-scaling-stroke"></circle></g></svg></div>
       <span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 999px; background: #A6D8FA; color: #0C1822; font-size: 13px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{rest.badge}}</span>
       <div style="position: relative; width: 210px; height: 210px; margin-top: 18px">
         <svg width="210" height="210" viewBox="0 0 76 76" role="img" aria-label="Rest time left {{rest.left}}" style="position: absolute; inset: 0">
@@ -1266,7 +1351,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
         <sc-if value="{{rest.skipSetOn}}" hint-placeholder-val="{{ true }}"><button class="restpill" style="background: #A6D8FA; color: #0C1822" onClick="{{rest.skipSet}}">{{rest.skipSetLabel}}</button></sc-if>
       </div>
       <sc-if value="{{rest.skipExOn}}" hint-placeholder-val="{{ true }}"><div class="row" style="justify-content: center; margin-top: 6px"><button class="link" style="min-height: 44px; color: #A6D8FA" onClick="{{rest.skipEx}}">Skip this exercise</button></div></sc-if>
-      <div class="edge" style="align-self: stretch; margin-top: 16px; background: rgba(166,216,250,.07); box-shadow: inset 0 0 0 1.5px rgba(166,216,250,.18); color: #F5F5F2; border-radius: 24px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-align: left">
+      <div class="edge" style="align-self: stretch; margin-top: 16px; background: #172531; box-shadow: inset 0 0 0 1.5px rgba(166,216,250,.18); color: #F5F5F2; border-radius: 24px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; text-align: left">
         <span style="width: 42px; height: 42px; flex: none; border-radius: 50%; background: #A6D8FA; color: #111214; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
         <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 12px; font-weight: 600; color: #A6D8FA">{{rest.nextLabel}}</span><span style="display: block; font-size: 16px; font-weight: 600; margin-top: 2px">{{act.nextTitle}}</span><span style="display: block; font-size: 13px; margin-top: 2px; color: #9FB7C9">{{act.nextSub}}</span></span>
       </div>
@@ -1275,9 +1360,9 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 12px">
 
       <sc-if value="{{rest.showStim}}" hint-placeholder-val="{{ true }}">
-      <div class="edge" style="background: rgba(166,216,250,.06); border-radius: 28px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div class="edge" style="background: #15242F; border-radius: 28px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
       <span style="font-size: 13px; font-weight: 600; text-align: center; color: #9FB7C9">Something for your hands while you wait</span>
-      <div style="display: flex; background: rgba(255,255,255,.06); border-radius: 999px; padding: 4px; gap: 4px" role="group" aria-label="Rest tools">
+      <div style="display: flex; background: #23313B; border-radius: 999px; padding: 4px; gap: 4px" role="group" aria-label="Rest tools">
         <sc-for list="{{rest.tabs}}" as="t" hint-placeholder-count="3"><button aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="appearance: none; cursor: pointer; font: inherit; flex: 1; border: 0; border-radius: 999px; min-height: 40px; font-weight: 600; font-size: 14px; {{t.st}}">{{t.label}}</button></sc-for>
       </div>
       <sc-if value="{{rest.tabSpin}}" hint-placeholder-val="{{ true }}">
@@ -1370,8 +1455,8 @@ body.kb [data-chat-wrap]{bottom:0!important}
     </div>
     </sc-if>
 
-    <div style="height: 14px; flex: none"></div>
-    <div class="ws-dock" style="background: linear-gradient(180deg, {{wsBgFade}} 0%, {{wsBg}} 26%)">
+    <div class="ws-below" style="height: 14px; flex: none"></div>
+    <div class="ws-dock ws-below" style="background: linear-gradient(180deg, {{wsBgFade}} 0%, {{wsBg}} 26%)">
     <sc-if value="{{act.dockPrimary}}" hint-placeholder-val="{{ true }}">
     <div class="row" style="gap: 10px; align-items: stretch">
     <button class="btn full {{act.primaryCls}}" style="flex: 1; min-width: 0; min-height: 76px; justify-content: flex-start; padding: 0 10px; gap: 14px" onClick="{{act.primary}}">
@@ -1597,7 +1682,6 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
   <sc-if value="{{notComposing}}" hint-placeholder-val="{{ true }}">
     <button onClick="{{compose}}" style="appearance: none; cursor: pointer; font: inherit; width: 100%; text-align: left; border: 0; background: #B7A6F6; color: #111214; border-radius: 28px; padding: 20px; display: flex; align-items: center; gap: 14px; position: relative; overflow: hidden">
-      <svg class="rings" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true" style="right: -50px; top: -60px"><g fill="none" stroke="#111214" stroke-opacity=".08" stroke-width="10"><circle cx="100" cy="100" r="30"></circle><circle cx="100" cy="100" r="55"></circle><circle cx="100" cy="100" r="80"></circle></g></svg>
       <span style="flex: 1; position: relative"><span class="d" style="font-size: 22px; display: block">What's on your mind?</span><span style="font-size: 14px">A few words is plenty</span></span>
       <span style="width: 48px; height: 48px; border-radius: 50%; background: #111214; color: #F5F5F2; display: flex; align-items: center; justify-content: center; flex: none; position: relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
     </button>
@@ -1823,7 +1907,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 192</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 218</p>
 </div>
 </sc-if>
 
@@ -1870,7 +1954,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
 <!-- ================= DROP SET: how many reps did you do? ================= -->
 <sc-if value="{{act.tools.sheetOn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 72; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 72; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{act.tools.sheetClose}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.6); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="Drop set" style="position: relative; height: 88%; max-height: 88%; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px">
     <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><h2 class="d" style="font-size: 26px">Drop set</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{act.tools.sheetClose}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -1888,20 +1972,20 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
 <!-- ================= ARE YOU SURE? (permanent actions) ================= -->
 <sc-if value="{{cf.on}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{cf.close}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.6); cursor: pointer"></button>
   <div class="rise" role="alertdialog" aria-label="{{cf.title}}" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px">
     <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><h2 class="d" style="font-size: 26px; min-width: 0">{{cf.title}}</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{cf.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
     <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: #D4D4D8">{{cf.body}}</p>
     <button class="btn full" style="margin-top: 20px; min-height: 60px; background: {{cf.yesBg}}; color: #111214" onClick="{{cf.yes}}">{{cf.yesLabel}}</button>
-    <button class="link" style="display: block; margin: 12px auto 0; min-height: 40px; font-size: 15px; color: #B7A6F6" onClick="{{cf.no}}">No, keep it as it is</button>
+    <button class="link" style="display: block; margin: 12px auto 0; min-height: 40px; font-size: 15px; color: #B7A6F6" onClick="{{cf.no}}">{{cf.noLabel}}</button>
   </div>
 </div>
 </sc-if>
 
 <!-- ================= PLATE CALCULATOR ================= -->
 <sc-if value="{{plc.on}}" hint-placeholder-val="{{ false }}">
-<div class="sw-wrap">
+<div class="fs sw-wrap">
   <button class="sw-dim" aria-label="Close" onClick="{{plc.close}}"></button>
   <div class="sw-card rise" role="dialog" aria-modal="true" aria-label="Plate calculator">
     <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><h2 class="d" style="font-size: 26px; min-width: 0">Add up your plates</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{plc.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -1931,10 +2015,11 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
 <!-- ================= RENAME AN EXERCISE (move its history) ================= -->
 <sc-if value="{{mv.on}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 72; display: flex; flex-direction: column; justify-content: flex-end">
-  <button aria-label="Close" onClick="{{mv.close}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.6); cursor: pointer"></button>
-  <div class="rise" role="dialog" aria-label="{{mv.title}}" style="position: relative; height: 88%; max-height: 88%; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px">
-    <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><h2 class="d" style="font-size: 26px">{{mv.title}}</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{mv.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="fs {{cm.mvCls}}" style="position: absolute; inset: 0; z-index: 72; display: flex; flex-direction: column; justify-content: flex-end">
+  <button class="cm-dimx" aria-label="Close" onClick="{{mv.close}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.6); cursor: pointer"></button>
+  <div class="{{cm.mvRise}}" role="dialog" aria-label="{{mv.title}}" style="position: relative; height: 88%; max-height: 88%; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px">
+    <div class="cm-bar cm-subbar"><span></span><span class="row" style="gap: 10px; flex: none"><button class="mnav sheet-x" aria-label="Back to exercise options" onClick="{{cm.back}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="mnav sheet-x" aria-label="Close and back to workout" onClick="{{cm.jump}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span></div>
+    <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><h2 class="d cm-h" style="font-size: 26px">{{mv.title}}</h2><button class="mnav sheet-x sheet-x-main" aria-label="Close" onClick="{{mv.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
     <sc-if value="{{mv.pickStep}}" hint-placeholder-val="{{ true }}">
       <p class="mut" style="margin: 8px 0 0; font-size: 15px; line-height: 1.45">{{mv.sub}}</p>
       <input id="sp-mv-name" class="field" style="margin-top: 14px" maxlength="60" autocomplete="off" placeholder="What were you actually doing?" aria-label="New name" value="{{mv.q}}" onChange="{{mv.onQ}}">
@@ -1991,7 +2076,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
 <!-- ================= CHECK-IN FIRST? ================= -->
 <sc-if value="{{ciAskOn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{ciAskClose}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.55); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="Quick check-in first?" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 14px">
     <div class="row" style="justify-content: space-between; align-items: center; gap: 12px"><h2 class="d" style="font-size: 26px">Quick check-in first?</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{ciAskClose}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -2004,7 +2089,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
 <!-- ================= EXERCISE PICKER ================= -->
 <sc-if value="{{pg.pickOn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{pg.closePick}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.55); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="Choose an exercise" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 12px; max-height: 86%; box-sizing: border-box">
     <div class="row" style="justify-content: space-between; align-items: center; gap: 12px"><h2 class="d" style="font-size: 26px">Choose an exercise</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{pg.closePick}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -2016,7 +2101,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 </sc-if>
 
 <sc-if value="{{moreSheet}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{closeMore}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.55); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="Talk to the Spark coach" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 16px; max-height: 86%; box-sizing: border-box">
     <div class="row" style="justify-content: space-between; align-items: center; gap: 12px"><h2 class="d" style="font-size: 26px">Talk to the Spark coach</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{closeMore}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -2035,7 +2120,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 </sc-if>
 
 <sc-if value="{{rw.sheet}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{rw.close}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.55); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="Your rewards" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 14px; max-height: 88%; overflow-y: auto; box-sizing: border-box">
     <div class="row" style="justify-content: space-between; align-items: center; gap: 12px"><h2 class="d" style="font-size: 26px">Your rewards</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{rw.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -2058,7 +2143,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 </sc-if>
 
 <sc-if value="{{spl.sheet}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 21; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 21; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{spl.close}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.55); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="Spark AI" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 14px; max-height: 90%; overflow-y: auto; box-sizing: border-box">
     <div class="row" style="justify-content: space-between; align-items: center; gap: 12px"><h2 class="d" style="font-size: 26px">Spark AI</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{spl.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -2076,7 +2161,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
 <!-- ================= PROGRESS DAY ================= -->
 <sc-if value="{{progDayV.on}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{closeProgDay}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.55); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="{{progDayV.title}}" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 14px 20px 28px; display: flex; flex-direction: column; gap: 14px; max-height: 86%; overflow-y: auto; box-sizing: border-box">
     <div class="row" style="justify-content: space-between; align-items: center"><h2 class="d" style="font-size: 26px">{{progDayV.title}}</h2><button class="mnav" aria-label="Close" onClick="{{closeProgDay}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -2099,7 +2184,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
 <!-- ================= ADD A WORKOUT ================= -->
 <sc-if value="{{addOn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{closeAdd}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.55); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="{{addTitle}}" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 14px 20px 28px; display: flex; flex-direction: column; gap: 16px">
     <div><div class="row" style="justify-content: space-between; align-items: center; gap: 12px"><h2 class="d" style="font-size: 26px">{{addTitle}}</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{closeAdd}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><p class="mut" style="margin: 6px 0 0; font-size: 14px; line-height: 1.45">It goes straight onto your Today screen, and you can undo it any time.</p></div>
@@ -2114,7 +2199,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
 <!-- ================= DAY SHEET ================= -->
 <sc-if value="{{daySheetOn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{closeSheet}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.55); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="Plan {{sheet.title}}" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 14px 20px 28px; display: flex; flex-direction: column; gap: 16px; max-height: 92%; overflow-y: auto; box-sizing: border-box">
     <div>
@@ -2148,12 +2233,41 @@ body.kb [data-chat-wrap]{bottom:0!important}
 </div>
 </sc-if>
 
+<!-- ================= EXERCISE OPTIONS (⋮ on the workout card) ================= -->
+<button class="cm-scrim {{cm.cls}}" aria-hidden="true" tabindex="-1" onClick="{{cm.close}}"></button>
+<div class="cm-panel {{cm.cls}}" role="dialog" aria-modal="true" aria-label="Exercise options" aria-hidden="{{cm.hidden}}">
+  <div class="cm-bar"><span></span><button class="mnav sheet-x" aria-label="Close options" onClick="{{cm.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+  <h2 class="d cm-title">Exercise options</h2>
+  <p class="mut" style="margin: 8px 0 0; font-size: 15px; line-height: 1.45">{{cm.exName}}</p>
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 22px">
+    <button class="cm-item" onClick="{{cm.rename}}"><span class="cm-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 17px">Rename exercise</span><span class="mut" style="display: block; font-size: 14px; margin-top: 2px">Logged the wrong one?</span></span><svg class="cm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <button class="cm-item" onClick="{{cm.switch}}"><span class="cm-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 17px">Switch exercise</span><span class="mut" style="display: block; font-size: 14px; margin-top: 2px">Try something similar</span></span><svg class="cm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <button class="cm-item" onClick="{{cm.how}}"><span class="cm-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15M12 18.5v.5"></path></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 17px">How to do it</span><span class="mut" style="display: block; font-size: 14px; margin-top: 2px">Tips for good form</span></span><svg class="cm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+  </div>
+</div>
+
+<sc-if value="{{cm.howOn}}" hint-placeholder-val="{{ false }}">
+<div class="fs {{cm.howCls}}" style="position: absolute; inset: 0; z-index: 72; display: flex; flex-direction: column; justify-content: flex-end">
+  <button class="cm-dimx" aria-label="Close" onClick="{{cm.close}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
+  <div role="dialog" aria-modal="true" aria-label="How to do it" style="position: relative; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; background: #1C1D21">
+    <div class="cm-bar cm-subbar"><span></span><span class="row" style="gap: 10px; flex: none"><button class="mnav sheet-x" aria-label="Back to exercise options" onClick="{{cm.back}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="mnav sheet-x" aria-label="Close and back to workout" onClick="{{cm.jump}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span></div>
+    <h2 class="d cm-h" style="font-size: 26px" aria-label="{{cm.exName}}"><sc-for list="{{cm.nameLines}}" as="nl" hint-placeholder-count="2"><span style="display: block">{{nl.t}}</span></sc-for></h2>
+    <p class="mut" style="margin: 8px 0 0; font-size: 15px; line-height: 1.45">How to do it</p>
+    <ol style="list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{cm.cues}}" as="c" hint-placeholder-count="3"><li style="display: flex; gap: 14px; align-items: center; background: #111214; border-radius: 22px; padding: 14px; min-height: 72px; box-sizing: border-box"><span style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: #DDF58B; color: #111214; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{c.n}}</span><span style="font-size: 16px; line-height: 1.4">{{c.t}}</span></li></sc-for>
+    </ol>
+    <sc-if value="{{cm.noCues}}" hint-placeholder-val="{{ false }}"><p class="mut" style="margin: 22px 0 0; font-size: 15px; line-height: 1.5">No tips saved for this one yet. Move slowly, keep it controlled, and stop if anything hurts.</p></sc-if>
+  </div>
+</div>
+</sc-if>
+
 <!-- ================= SWITCH EXERCISE ================= -->
 <sc-if value="{{sw.on}}" hint-placeholder-val="{{ false }}">
-<div class="sw-wrap">
-  <button class="sw-dim" aria-label="Close" onClick="{{sw.close}}"></button>
-  <div class="sw-card rise" role="dialog" aria-modal="true" aria-label="{{sw.title}}">
-    <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><h2 class="d" style="font-size: 26px; min-width: 0">{{sw.title}}</h2><button class="mnav sheet-x" aria-label="Close" onClick="{{sw.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="fs sw-wrap {{cm.swCls}}">
+  <button class="sw-dim cm-dimx" aria-label="Close" onClick="{{sw.close}}"></button>
+  <div class="sw-card {{cm.swRise}}" role="dialog" aria-modal="true" aria-label="{{sw.title}}">
+    <div class="cm-bar cm-subbar"><span></span><span class="row" style="gap: 10px; flex: none"><button class="mnav sheet-x" aria-label="Back to exercise options" onClick="{{cm.back}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="mnav sheet-x" aria-label="Close and back to workout" onClick="{{cm.jump}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span></div>
+    <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><h2 class="d cm-h" style="font-size: 26px; min-width: 0">{{sw.title}}</h2><button class="mnav sheet-x sheet-x-main" aria-label="Close" onClick="{{sw.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
     <p class="mut" style="margin: 8px 0 14px; font-size: 15px; line-height: 1.45">{{sw.sub}}</p>
     <sc-if value="{{sw.notAdd}}" hint-placeholder-val="{{ true }}"><div class="sw-tabs" role="tablist" aria-label="What to switch to" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px"><sc-for list="{{sw.modes}}" as="t" hint-placeholder-count="2"><button class="sw-tab {{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="font-size: 14px"><span class="sw-tab-l">{{t.label}}</span></button></sc-for></div></sc-if>
     <sc-if value="{{sw.same}}" hint-placeholder-val="{{ true }}">
@@ -2181,7 +2295,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
 </sc-if>
 
 <sc-if value="{{cx.on}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 70; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="fs" style="position: absolute; inset: 0; z-index: 70; display: flex; flex-direction: column; justify-content: flex-end">
   <button aria-label="Close" onClick="{{cx.close}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,.6); cursor: pointer"></button>
   <div class="rise" role="dialog" aria-label="Add your own exercise" style="position: relative; background: #1C1D21; border-radius: 30px 30px 0 0; padding: 20px 20px 24px; display: flex; flex-direction: column; height: 88%; max-height: 88%; box-sizing: border-box">
     <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px"><span><h2 class="d" style="font-size: 26px">Add your own exercise</h2><span class="mut" style="display: block; font-size: 14px; margin-top: 4px">Anything Spark doesn’t list. It’s saved for next time.</span></span><button class="mnav sheet-x" aria-label="Close" onClick="{{cx.close}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -2218,41 +2332,117 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div class="tour-slide {{tour.anim}}">
       <div class="tour-mock">
         <sc-if value="{{tour.mWelcome}}" hint-placeholder-val="{{ false }}"><div class="tm-welcome"><span class="tm-disc"><img src="img/logo.png" alt="" style="width: 54px; height: auto"></span></div></sc-if>
-        <sc-if value="{{tour.mToday}}" hint-placeholder-val="{{ false }}"><div class="tm-col">
-          <div class="tm-hero"><span style="font-size: 12px; font-weight: 600; color: #6B5BC4">Today’s workout</span><span class="d" style="font-size: 24px; color: #111214">{{tour.focus}}</span><span style="font-size: 13px; color: #3F3F46">{{tour.mins}} mins · 3 exercises</span><span class="tm-pill">Start workout</span></div>
-          <div class="tm-row"><span class="tm-dot"></span><span style="font-size: 14px">Check-in: four quick taps</span></div>
+        <sc-if value="{{tour.mToday}}" hint-placeholder-val="{{ false }}"><div class="tm-screen" data-anchor="bottom" style="padding: 22px 0 20px">
+            <div class="row" style="justify-content: space-between; padding: 0 20px"><span><span class="d" style="font-size: 28px; display: block">Hi {{tour.name}}</span><span class="mut" style="font-size: 14px">{{tour.dateLabel}}</span></span><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25" fill="none" stroke="#26272C" stroke-width="5"></circle><path d="M29 17l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4-4.7-4.6 6.5-1z" fill="#B7A6F6"></path></svg></div>
+            <div class="row" style="justify-content: space-between; align-items: center; padding: 0 20px; margin-top: 24px"><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600; color: #B7A6F6">Your training week</span><span class="mut" style="font-size: 13px">{{tour.weekSum}}</span></span><span class="row" style="gap: 6px"><span class="ib" style="width: 38px; height: 38px; opacity: .45"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></span><span class="ib" style="width: 38px; height: 38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span><span class="chip" style="min-height: 38px; padding: 0 16px; font-size: 13px; display: inline-flex; align-items: center">Edit</span></span></div>
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 0 14px; margin-top: 14px"><sc-for list="{{tour.week}}" as="w" hint-placeholder-count="7"><span style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span class="mut" style="font-size: 13px">{{w.d}}</span><span class="tmw-c {{w.cls}}">{{w.n}}</span><span class="tmw-dot {{w.cls}}"></span></span></sc-for></div>
+            <div style="padding: 0 20px; margin-top: 28px"><section class="edge" style="position: relative; overflow: hidden; isolation: isolate; background: #1C1D21; border-radius: 34px; padding: 24px 18px 18px; display: flex; flex-direction: column">
+              <div class="wc-amb" aria-hidden="true"><span class="wc-b l"></span><span class="wc-b g"></span></div>
+              <span style="font-size: 14px; font-weight: 600; color: #B7A6F6; padding: 0 4px">Today's workout</span>
+              <span class="d" style="font-size: 36px; margin-top: 8px; padding: 0 4px">{{tour.focus}}</span>
+              <span class="mut" style="font-size: 15px; margin-top: 8px; padding: 0 4px">{{tour.meta}}</span>
+              <span class="pv-toggle"><span>See exercises</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+              <span class="btn b-lime full go-btn" style="margin-top: 22px; min-height: 92px; border-radius: 999px; padding: 0 12px; justify-content: flex-start; gap: 18px"><span style="width: 68px; height: 68px; flex: none; border-radius: 50%; background: #111214; color: #DDF58B; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg></span><span class="d" style="font-size: 26px">Start workout</span></span>
+            </section></div>
         </div></sc-if>
-        <sc-if value="{{tour.mRest}}" hint-placeholder-val="{{ false }}"><div class="tm-grid">
-          <span class="tm-tile" style="background: #B7A6F6; color: #111214">Stretch</span><span class="tm-tile" style="background: #DDF58B; color: #111214">Short walk</span><span class="tm-tile">Breathe</span><span class="tm-tile">Journal</span>
+        <sc-if value="{{tour.mWorkout}}" hint-placeholder-val="{{ false }}"><div class="tm-screen" style="padding: 20px">
+            <section class="edge" style="position: relative; overflow: hidden; isolation: isolate; border-radius: 34px; padding: 20px 18px 22px; background: radial-gradient(120% 70% at 85% 0%, #4A4369 0%, #2A2838 45%, #1C1D21 100%); display: flex; flex-direction: column; align-items: center">
+              <div style="display: grid; grid-template-columns: 40px 1fr 40px; width: 100%; align-items: start"><span></span><span style="display: flex; justify-content: center"><span class="tag" style="background: rgba(17,18,20,.55); color: #DDF58B; margin-top: 6px">Machines</span></span><span class="ic-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></span></div>
+              <span class="d" style="font-size: 34px; margin-top: 14px; text-align: center; line-height: 1.05">Chest press<br>machine</span>
+              <span style="position: relative; width: 132px; height: 132px; margin-top: 22px"><svg viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(245,245,242,.1)" stroke-width="13"></circle><circle cx="100" cy="100" r="80" fill="none" stroke="#DDF58B" stroke-width="13" stroke-linecap="round" stroke-dasharray="0.01 503" transform="rotate(-90 100 100)"></circle></svg><span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span class="ws-mut" style="font-size: 11px; font-weight: 700; letter-spacing: .14em">SET</span><span class="n9" style="font-size: 44px; line-height: 1">1</span><span class="ws-mut" style="font-size: 13px; font-weight: 600">of 3</span></span></span>
+            </section>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px">
+              <div class="numtile"><span class="ws-mut" style="font-size: 13px; font-weight: 600">Weight</span><span style="display: flex; align-items: flex-end; height: 54px"><span class="n9" style="font-size: 52px">47.5</span><span class="ws-mut" style="font-size: 14px; font-weight: 600; margin-left: 4px">kg</span></span><span class="row" style="gap: 8px"><span class="numbtn">−</span><span class="numbtn">+</span></span></div>
+              <div class="numtile"><span class="ws-mut" style="font-size: 13px; font-weight: 600">Reps</span><span style="display: flex; align-items: flex-end; height: 54px"><span class="n9" style="font-size: 52px">10</span><span class="ws-mut" style="font-size: 14px; font-weight: 600; margin-left: 4px">reps</span></span><span class="row" style="gap: 8px"><span class="numbtn">−</span><span class="numbtn">+</span></span></div>
+            </div>
+            <span class="btn full b-lime" style="margin-top: 14px; min-height: 76px; justify-content: flex-start; padding: 0 10px; gap: 14px"><span style="width: 56px; height: 56px; flex: none; border-radius: 50%; background: #111214; color: #DDF58B; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="d" style="font-size: 21px">Log set 1</span></span>
         </div></sc-if>
-        <sc-if value="{{tour.mWeek}}" hint-placeholder-val="{{ false }}"><div class="tm-col">
-          <div class="tm-week"><sc-for list="{{tour.week}}" as="w" hint-placeholder-count="7"><span class="tm-day {{w.cls}}"><span style="font-size: 11px; opacity: .7">{{w.d}}</span><span style="font-weight: 700">{{w.n}}</span></span></sc-for></div>
-          <div class="tm-row"><span style="font-size: 14px">Tap a day to change it</span></div>
+        <sc-if value="{{tour.mTimer}}" hint-placeholder-val="{{ false }}"><span class="tm-rest-bg"></span><div class="tm-screen" style="padding: 18px 20px; display: flex; flex-direction: column; align-items: center">
+            <span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 999px; background: #A6D8FA; color: #0C1822; font-size: 13px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Set logged</span>
+            <span style="position: relative; width: 210px; height: 210px; margin-top: 18px"><svg width="210" height="210" viewBox="0 0 76 76" style="position: absolute; inset: 0" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="#A6D8FA" fill-opacity=".06" stroke="rgba(166,216,250,.16)" stroke-width="4"></circle><circle cx="38" cy="38" r="34" fill="none" stroke="#A6D8FA" stroke-width="4" stroke-linecap="round" stroke-dasharray="150 214" transform="rotate(-90 38 38)"></circle></svg><span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 14px; font-weight: 700; letter-spacing: .14em; color: #A6D8FA">REST</span><span class="n9" style="font-size: 64px; margin-top: 4px">1:24</span></span></span>
+            <span class="row" style="gap: 8px; margin-top: 16px"><span class="restpill" style="display: inline-flex; align-items: center">+15 sec</span><span class="restpill" style="display: inline-flex; align-items: center">Skip rest</span></span>
+            <div class="edge" style="align-self: stretch; margin-top: 18px; background: #15242F; border-radius: 28px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+              <span style="font-size: 13px; font-weight: 600; text-align: center; color: #9FB7C9">Something for your hands while you wait</span>
+              <div style="display: flex; background: #23313B; border-radius: 999px; padding: 4px; gap: 4px"><span style="flex: 1; text-align: center; border-radius: 999px; padding: 11px 0; font-weight: 600; font-size: 14px; background: #A6D8FA; color: #0C1822">Spinner</span><span style="flex: 1; text-align: center; padding: 11px 0; font-weight: 600; font-size: 14px; color: #E6F3FD">Switch</span><span style="flex: 1; text-align: center; padding: 11px 0; font-weight: 600; font-size: 14px; color: #E6F3FD">Pop it</span><span style="flex: 1; text-align: center; padding: 11px 0; font-weight: 600; font-size: 14px; color: #E6F3FD">Breathe</span></div>
+            </div>
+            <span class="ws-adapt" style="align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 8px; color: #A6D8FA; box-shadow: inset 0 0 0 1.5px rgba(166,216,250,.25)">Something's not right? Adapt</span>
         </div></sc-if>
-        <sc-if value="{{tour.mJournal}}" hint-placeholder-val="{{ false }}"><div class="tm-entry">
-          <div class="row" style="justify-content: space-between; gap: 8px"><span style="font-weight: 600; font-size: 13px">Today, 18:40</span><span style="font-size: 11px; color: #B7A6F6; font-weight: 500">Spark remembers this</span></div>
-          <span style="font-size: 14px; line-height: 1.45; color: #E4E4E7">Quiet morning session. Felt really strong today.</span>
+        <sc-if value="{{tour.mRest}}" hint-placeholder-val="{{ false }}"><div class="tm-screen" data-anchor="bottom" style="padding: 22px 0 20px">
+            <div class="row" style="justify-content: space-between; padding: 0 20px"><span><span class="d" style="font-size: 28px; display: block">Hi {{tour.name}}</span><span class="mut" style="font-size: 14px">{{tour.dateLabel}}</span></span><svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25" fill="none" stroke="#26272C" stroke-width="5"></circle><path d="M29 17l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4-4.7-4.6 6.5-1z" fill="#B7A6F6"></path></svg></div>
+            <div class="row" style="justify-content: space-between; align-items: center; padding: 0 20px; margin-top: 24px"><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600; color: #B7A6F6">Your training week</span><span class="mut" style="font-size: 13px">{{tour.weekSum}}</span></span><span class="row" style="gap: 6px"><span class="ib" style="width: 38px; height: 38px; opacity: .45"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></span><span class="ib" style="width: 38px; height: 38px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span><span class="chip" style="min-height: 38px; padding: 0 16px; font-size: 13px; display: inline-flex; align-items: center">Edit</span></span></div>
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 0 14px; margin-top: 14px"><sc-for list="{{tour.week}}" as="w" hint-placeholder-count="7"><span style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span class="mut" style="font-size: 13px">{{w.d}}</span><span class="tmw-c {{w.cls}}">{{w.n}}</span><span class="tmw-dot {{w.cls}}"></span></span></sc-for></div>
+            <div style="padding: 0 20px; margin-top: 28px">
+              <section class="edge" style="background: #A6D8FA; color: #111214; border-radius: 30px; padding: 22px"><span style="font-size: 14px; font-weight: 600">Rest day</span><span class="d" style="display: block; font-size: 30px; margin-top: 6px">Recovery is part of the plan.</span><span style="display: block; margin: 8px 0 0; font-size: 15px; line-height: 1.45">Your muscles rebuild on days like this.</span><span class="btn sm" style="margin-top: 16px; background: transparent; color: #111214; box-shadow: inset 0 0 0 1.5px rgba(17,18,20,.4); gap: 8px; display: inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a workout</span></section>
+              <div class="row" style="gap: 12px; margin-top: 14px; align-items: flex-start"><span class="av" style="width: 36px; height: 36px"><img src="img/logo.png" alt="" style="width: 22px; height: auto"></span><span style="flex: 1; font-size: 16px; line-height: 1.45; padding-top: 6px">No workout today, so there’s nothing you need to do.</span></div>
+              <div class="edge" style="margin-top: 14px; border-radius: 24px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; box-shadow: inset 0 0 0 1.5px #2A2B30"><span style="width: 40px; height: 40px; border-radius: 50%; background: #26272C; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B7A6F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg></span><span style="flex: 1"><span style="display: block; font-weight: 600; font-size: 16px">How are you today?</span><span class="mut" style="font-size: 13px">Three quick taps.</span></span><span style="font-weight: 600; font-size: 15px; color: #B7A6F6">Start</span></div>
+            </div>
         </div></sc-if>
-        <sc-if value="{{tour.mProgress}}" hint-placeholder-val="{{ false }}"><div class="tm-col">
-          <div class="tm-bars"><span style="height: 34%"></span><span style="height: 46%"></span><span style="height: 52%"></span><span style="height: 64%"></span><span style="height: 78%"></span><span class="hi" style="height: 96%"></span></div>
-          <div class="tm-row"><span class="tm-pb">New personal best</span><span style="font-size: 14px">Chest press, 50 kg</span></div>
+        <sc-if value="{{tour.mWeek}}" hint-placeholder-val="{{ false }}"><div class="tm-screen" style="padding: 24px 20px 20px">
+            <span class="d" style="font-size: 34px; display: block">Your week</span>
+            <span class="mut" style="display: block; margin: 8px 0 0; font-size: 15px; line-height: 1.45">A loose shape, not a contract. Tap a day to change its focus or time.</span>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 18px"><sc-for list="{{tour.weekRows}}" as="r" hint-placeholder-count="4"><div class="edge" style="border-radius: 24px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; min-height: 72px; box-sizing: border-box; {{r.st}}"><span style="width: 46px; text-align: center; flex: none"><span style="display: block; font-size: 12px; opacity: .7">{{r.d}}</span><span class="d" style="display: block; font-size: 22px">{{r.n}}</span></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 16px">{{r.title}}</span><span style="font-size: 14px; opacity: .7">{{r.sub}}</span></span></div></sc-for></div>
         </div></sc-if>
-        <sc-if value="{{tour.mSettings}}" hint-placeholder-val="{{ false }}"><div class="tm-col">
-          <div class="tm-row"><span style="font-size: 14px; flex: 1">Days and times</span><span style="font-size: 13px; color: #3F3F46">Mon, Wed, Fri</span></div>
-          <div class="tm-row"><span style="font-size: 14px; flex: 1">Weights in</span><span class="tm-chip on">kg</span><span class="tm-chip">lbs</span></div>
-          <div class="tm-row"><span style="font-size: 14px; flex: 1">AI coach</span><span class="tm-pb">On</span></div>
+        <sc-if value="{{tour.mJournal}}" hint-placeholder-val="{{ false }}"><div class="tm-screen" style="padding: 24px 20px 20px">
+            <div class="row" style="justify-content: space-between; align-items: flex-start"><span class="d" style="font-size: 34px">Journal</span><span class="chip" style="display: inline-flex; align-items: center">Insights</span></div>
+            <span class="mut" style="display: block; margin: 8px 0 18px; font-size: 15px">Private to you. Spark only learns from entries you allow.</span>
+            <div style="background: #B7A6F6; color: #111214; border-radius: 28px; padding: 20px; display: flex; align-items: center; gap: 14px"><span style="flex: 1"><span class="d" style="font-size: 22px; display: block">What's on your mind?</span><span style="font-size: 14px">A few words is plenty</span></span><span style="width: 48px; height: 48px; border-radius: 50%; background: #111214; color: #F5F5F2; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></div>
+            <div class="card" style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px"><div class="row" style="justify-content: space-between"><span style="font-weight: 600; font-size: 15px">{{tour.jDate}}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4A29A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></div><span style="font-size: 16px; line-height: 1.5">Quiet evening session. Felt really strong, and the gym was nice and calm.</span><span class="row" style="gap: 6px"><span class="tag">Better than before</span></span></div>
         </div></sc-if>
-        <sc-if value="{{tour.mCoach}}" hint-placeholder-val="{{ false }}"><div class="tm-col" style="align-items: flex-start">
-          <div class="row" style="gap: 10px"><span class="tm-disc sm"><img src="img/logo.png" alt="" style="width: 30px; height: auto"></span><span class="d" style="font-size: 18px; color: #F5F5F2">Spark</span></div>
-          <span class="tm-bub">{{tour.coachLine}}</span>
-          <div class="row" style="gap: 6px; flex-wrap: wrap"><span class="tm-chip on">Up for it</span><span class="tm-chip">Not feeling it</span></div>
+        <sc-if value="{{tour.mProgress}}" hint-placeholder-val="{{ false }}"><div class="tm-screen" data-anchor="bottom" style="padding: 22px 20px 20px">
+            <span class="d" style="font-size: 28px; display: block">Your progress</span>
+            <span style="display: block; margin: 8px 0 0; font-size: 17px; font-weight: 600; line-height: 1.4">Stronger on 5 of your 6 lifts since you started.</span>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px">
+              <div class="edge" style="border-radius: 20px; padding: 14px; background: #1C1D21"><span class="n9" style="font-size: 26px; display: block; color: #DDF58B">4</span><span style="display: block; font-size: 12px; font-weight: 500; line-height: 1.35; margin-top: 6px; color: #C4C4CC">workouts this month</span></div>
+              <div class="edge" style="border-radius: 20px; padding: 14px; background: #1C1D21"><span class="n9" style="font-size: 26px; display: block; color: #B7A6F6">2</span><span style="display: block; font-size: 12px; font-weight: 500; line-height: 1.35; margin-top: 6px; color: #C4C4CC">personal bests this month</span></div>
+              <div class="edge" style="border-radius: 20px; padding: 14px; background: #1C1D21"><span class="n9" style="font-size: 26px; display: block; color: #A6D8FA">2 of 3</span><span style="display: block; font-size: 12px; font-weight: 500; line-height: 1.35; margin-top: 6px; color: #C4C4CC">workouts you felt better after</span></div>
+            </div>
+            <span class="d" style="font-size: 20px; display: block; margin-top: 24px">Your strength</span>
+            <div class="card" style="margin-top: 12px; padding-bottom: 14px">
+              <div class="row" style="justify-content: space-between; background: #111214; border-radius: 999px; padding: 4px; gap: 4px"><span class="mnav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></span><span class="ex-pick" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px">Leg press<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span><span class="mnav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span></div>
+              <div class="row" style="justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 14px"><span class="mut" style="font-size: 14px; line-height: 1.4; padding-top: 4px">Working weight since 12 October</span><span class="n9" style="font-size: 24px; color: #DDF58B">+30 kg</span></div>
+              <svg viewBox="0 0 300 108" width="100%" height="108" aria-hidden="true" style="margin-top: 8px; display: block">
+                <defs><linearGradient id="tmPg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDF58B" stop-opacity=".28"></stop><stop offset="1" stop-color="#DDF58B" stop-opacity="0"></stop></linearGradient></defs>
+                <path d="M14 100H286" stroke="#26272C" stroke-width="1"></path>
+                <g class="pg-g g0" style="animation-delay: .25s">
+                  <path class="pg-area" style="animation-delay: .25s" d="M30 72 L118 58 L206 44 L270 30 L270 100 L30 100 Z" fill="url(#tmPg)"></path>
+                  <polyline class="pg-line" style="animation-delay: .25s" pathLength="1" points="30,72 118,58 206,44 270,30" fill="none" stroke="#DDF58B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                  <circle class="pg-dot" style="animation-delay: .65s" cx="118" cy="58" r="3" fill="#DDF58B"></circle><circle class="pg-dot" style="animation-delay: .95s" cx="206" cy="44" r="3" fill="#DDF58B"></circle>
+                  <circle class="pg-dot" style="animation-delay: .25s" cx="30" cy="72" r="4.5" fill="#1C1D21" stroke="#DDF58B" stroke-width="2.5"></circle>
+                  <circle class="pg-end" style="animation-delay: 1.25s" cx="270" cy="30" r="6" fill="#DDF58B" stroke="#1C1D21" stroke-width="3"></circle>
+                </g>
+                <text class="pg-lbl g0" style="animation-delay: .3s" x="30" y="92" fill="#A1A1AA" font-size="13" font-weight="700" font-family="Inter, system-ui, sans-serif">80 kg</text>
+                <text class="pg-lbl g0" style="animation-delay: 1.3s" x="270" y="16" fill="#F5F5F2" font-size="14" font-weight="700" font-family="Inter, system-ui, sans-serif" text-anchor="end">110 kg</text>
+              </svg>
+            </div>
+        </div></sc-if>
+        <sc-if value="{{tour.mSettings}}" hint-placeholder-val="{{ false }}"><div class="tm-screen" style="padding: 24px 20px 20px">
+            <span class="d" style="font-size: 34px; display: block">Settings</span>
+            <span class="mut" style="display: block; margin: 8px 0 0; font-size: 15px">Your training week, coach and privacy.</span>
+            <div class="row" style="gap: 16px; margin-top: 20px"><span style="width: 64px; height: 64px; border-radius: 50%; background: #B7A6F6; color: #111214; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 28px; flex: none">{{tour.initial}}</span><span style="flex: 1"><span class="d" style="display: block; font-size: 24px">{{tour.name}}</span><span class="mut" style="font-size: 14px">Joined Spark today</span></span><span style="color: #B7A6F6; font-weight: 600; font-size: 15px">Edit</span></div>
+            <span class="d" style="font-size: 18px; display: block; margin-top: 26px">Comfort</span>
+            <div class="card" style="margin-top: 12px; display: flex; flex-direction: column; gap: 18px">
+              <div class="row"><span style="flex: 1"><span style="display: block; font-weight: 600">Fidget tools between sets</span><span class="mut" style="font-size: 13px">Spinner, pop-it and breathing during rests.</span></span><span class="tg on"></span></div>
+              <div class="row"><span style="flex: 1"><span style="display: block; font-weight: 600">Vibration</span><span class="mut" style="font-size: 13px">Little buzzes when you pop or spin.</span></span><span class="tg on"></span></div>
+              <div class="row"><span style="flex: 1"><span style="display: block; font-weight: 600">Reduce motion</span><span class="mut" style="font-size: 13px">Turns off animations.</span></span><span class="tg"></span></div>
+            </div>
+        </div></sc-if>
+        <sc-if value="{{tour.mCoach}}" hint-placeholder-val="{{ false }}"><div class="tm-screen" style="padding: 24px 20px 20px">
+            <div class="row" style="gap: 12px"><span class="av" style="width: 52px; height: 52px"><img src="img/logo.png" alt="" style="width: 32px; height: auto"></span><span style="flex: 1"><span class="d" style="font-size: 24px; display: block">Spark</span><span class="mut" style="font-size: 14px">Your AI coach. Memory on.</span></span></div>
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: 320px; margin-top: 24px"><div class="bub">{{tour.coachLine}}</div><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8B8B95; margin: -4px 0 0 6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B7A6F6" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg>Based on today</span></div>
+            <div style="border-top: 1px solid #1C1D21; margin: 26px -20px 0; padding: 14px 20px 0">
+              <span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #B7A6F6; margin: 0 2px 8px">Suggested replies</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="chip" style="min-height: 42px; font-size: 14px; padding: 0 16px; display: inline-flex; align-items: center; background: #DDF58B; color: #111214; border-color: #DDF58B">I’m up for it</span><span class="chip" style="min-height: 42px; font-size: 14px; padding: 0 16px; display: inline-flex; align-items: center; border-color: #B7A6F6">I can’t get started</span><span class="chip" style="min-height: 42px; font-size: 14px; padding: 0 16px; display: inline-flex; align-items: center">What’s my plan today?</span></div>
+              <span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; font-weight: 600; color: #B7A6F6">Talk to the Spark coach<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></span>
+            </div>
         </div></sc-if>
       </div>
+      <div class="tour-text">
       <span class="tour-kicker">{{tour.kicker}}</span>
       <h2 class="d tour-title">{{tour.title}}</h2>
       <p class="tour-body">{{tour.body}}</p>
       <sc-if value="{{tour.hasWhy}}" hint-placeholder-val="{{ true }}"><div class="tour-why"><span class="tour-why-k">Why it matters</span><span>{{tour.why}}</span></div></sc-if>
       <sc-if value="{{tour.hasHint}}" hint-placeholder-val="{{ true }}"><span class="tour-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>{{tour.hint}}</span></sc-if>
+      </div>
     </div>
     <div class="tour-foot">
       <div class="tour-dots" aria-hidden="true"><sc-for list="{{tour.dots}}" as="t" hint-placeholder-count="8"><span class="tour-dot {{t.cls}}"></span></sc-for></div>
@@ -3581,6 +3771,19 @@ class Component extends DCLogic {
     return hi + I.focus + ' is on for today' + (I.todayTime && I.laterToday ? ', pencilled in for ' + I.todayTime : '') + (I.recentPB ? ', and I’m still thinking about your ' + I.recentPB.txt + ' ' + I.recentPB.when : '') + '. How are you feeling about it?';
   }
 
+  // Back in the chat after a finished conversation, with nothing new since: carry on, don't start again.
+  coachContinue(st, I){
+    const A = adjOn(st) && st.adj; const P = PLANS[st.plan] || {};
+    const lead = I.trained ? 'Welcome back. You’ve trained today, so nothing else is needed.'
+      : st.dayOff && I.gym ? 'Welcome back. Today’s still a rest day, like we agreed.'
+      : A && !A.rest ? 'Welcome back. Your Today page is set to ' + (P.title || 'the version we agreed').toLowerCase().replace(/^just the basics$/, 'just the basics') + ', like we agreed.'
+      : 'Welcome back.';
+    const replies = I.trained ? [['How did it go?', 'howwent'], ['Just saying hi', 'hi']]
+      : I.gymPending ? [['What’s my plan today?', 'today'], ['Still low on energy', 'lowenergy'], ['Rough day, actually', 'rough']]
+      : st.dayOff && I.gym ? [['I’d like to move a bit', 'restmove'], ['Write in my journal', 'journal'], ['Just saying hi', 'hi']]
+      : [['I’d like to move a bit', 'restmove'], ['Why do rest days matter?', 'restwhy'], ['Just saying hi', 'hi']];
+    return {spark:true, cont:true, text: lead + ' Anything else you want to talk through? Pick one below, or tap Talk to the Spark coach to type anything.', replies:replies};
+  }
   coachOpener(st, I, talked){
     // What Spark says first, based on the most important thing that's true right now.
     const welcome = talked ? 'Welcome back. ' : 'Good ' + I.part + ', ' + (st.userName || 'there') + '. ';
@@ -4171,6 +4374,8 @@ class Component extends DCLogic {
       let op = null;
       if (!talked) { op = self.coachOpener(cur, I, false); patch.chat = [op]; patch.convTurns = 0; }
       else if (I.sig !== cur.chatSig) { op = self.coachOpener(cur, I, true); patch.chat = cur.chat.concat([op]); patch.convTurns = 0; }
+      else { const last = cur.chat[cur.chat.length - 1] || {}; const ended = last.spark && !last.cont && !last.sg && (last.replies || []).every(function(r){ return r[1] === 'bye'; });
+        if (ended) { patch.chat = cur.chat.concat([self.coachContinue(cur, I)]); patch.convTurns = 0; } }
       if (op && (op.jKey || op.jKeys)) { patch.jAck = Object.assign({}, cur.jAck || {}); (op.jKeys || [op.jKey]).forEach(function(k){ patch.jAck[k] = true; }); }
       if (op && self.aiReady(cur, 'opener')) {
         return self.aiCoach(cur, {opener:true, guide:op.text, replies:op.replies}).then(function(ai){
@@ -4234,6 +4439,18 @@ class Component extends DCLogic {
   S(){ const st = (this.state && this.state.screen) ? this.state : this.preset((this.props && this.props.start) || 'welcome'); WU = (st && st.units === 'lb') ? 'lb' : 'kg'; return st; }
   set(patch){
     const was = this.S();
+    // Every pop-up slides out to the right when it closes, the same way it came in.
+    { const open = [].slice.call(document.querySelectorAll('.fs>[role=dialog],.fs>[role=alertdialog]')).filter(function(d){ return !d.closest('.cm-side') && !d.closest('.fs-ghost'); }).map(function(d){ return {label:d.getAttribute('aria-label'), wrap:d.parentElement, host:d.parentElement.parentElement, z:getComputedStyle(d.parentElement).zIndex, top:d.scrollTop, node:d.cloneNode(true)}; });
+      if (open.length) requestAnimationFrame(function(){ if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; open.forEach(function(o){ const still = [].slice.call(document.querySelectorAll('.fs>[role=dialog],.fs>[role=alertdialog]')).some(function(d){ return !d.closest('.fs-ghost') && d.getAttribute('aria-label') === o.label; }); if (still || !o.host || !o.host.isConnected) return; const g = document.createElement('div'); g.className = 'fs fs-ghost'; g.setAttribute('aria-hidden', 'true'); g.style.zIndex = o.z; o.node.setAttribute('aria-hidden', 'true'); o.node.removeAttribute('aria-modal'); g.appendChild(o.node); o.host.appendChild(g); o.node.scrollTop = o.top; setTimeout(function(){ g.remove(); }, 300); }); }); }
+    // Answering the coach before the first set: the full-screen card settles into the usual workout layout.
+    { const g0 = document.querySelector('.scroll.ws.ws-gated section.edge'); if (g0) { const h0 = g0.getBoundingClientRect().height; const rg0 = g0.querySelector('.set-ring'); const r0 = rg0 ? rg0.getBoundingClientRect().width : 0; const selfG = this; requestAnimationFrame(function(){ selfG.gateMorph(h0, r0); }); } }
+    // Back from rest after a new personal best: the kit pill turns into "New personal best" for a moment, then back.
+    if (patch && was.resting && patch.resting === false && ('pbNow' in patch ? patch.pbNow : was.pbNow)) { const selfP = this; setTimeout(function(){ selfP.pbMorph(); }, 60); }
+    // The coach's first-set question locks the screen: bring it back to the top so nothing's hidden below.
+    if (patch && patch.screen === 'active') { setTimeout(function(){ const w = document.querySelector('.scroll.ws.ws-gated'); if (w) w.scrollTop = 0; }, 30); }
+    if (patch && patch.resting === true && was.cardMenu) patch = Object.assign({}, patch, {cardMenu:null, cmSub:null, cmOut:false});
+    // Rename or Switch opened from the options panel and finished some other way (a pick, Add your own…): close the whole stack at once.
+    if (patch && was.cmSub && !('cmSub' in patch) && ((was.cmSub === 'switch' && patch.swOpen === false) || (was.cmSub === 'rename' && 'mv' in patch && !patch.mv))) patch = Object.assign({}, patch, {cmSub:null, cmOut:false, cardMenu:null, cmSnap:true});
     // Today's exercise list always starts collapsed when you come back to Today.
     if (patch && patch.screen && patch.screen !== was.screen && (was.pvOpen || was.pvOrder)) patch = Object.assign({}, patch, {pvOpen:false, pvOrder:false});
     if (patch && patch.screen && patch.screen !== was.screen && was.pgShown) patch = Object.assign({}, patch, {pgShown:false});
@@ -4342,7 +4559,7 @@ class Component extends DCLogic {
       case 'hi': return M('Nice to hear from you. Enjoy the rest of your day, you’ve earned it.', [['Thanks, Spark', 'bye']]);
       case 'lowtalk': return M('Thank you for telling me. Low days are real, and they do pass, even when it doesn’t feel like it. Today the only goal is to be kind to yourself. A few minutes of breathing or ten minutes outside can lift things a little. Want to try one?',
         [['Breathe with me', 'calm'], ['A walk sounds good', 'lowwalk'], ['I’d rather just rest', 'lowrest']]);
-      case 'lowwalk': return M('Lovely. Ten minutes outside counts. No pace, no goal, just air. I’ll be here after.', [['Thanks, Spark', 'bye']]);
+      case 'lowwalk': return M(I.gymPending ? 'Lovely. I’ve swapped today for a 10-minute walk. No pace, no goal, just air. I’ll be here after.' : 'Lovely. Ten minutes outside counts. No pace, no goal, just air. I’ll be here after.', [['Thanks, Spark', 'bye']], I.gymPending ? 'Updated Today' : '');
       case 'lowrest': return M(GP ? 'That’s completely okay. I’ve taken today off your plan, so there’s nothing hanging over you. Rest is part of this too.' : 'That’s completely okay. Rest is part of this too. Be gentle with yourself today.', [['Thanks, Spark', 'bye']], GP ? 'Updated Today and Your week' : '');
       case 'lowsaid': return M('That counts. Writing it down is a real step. If it’s still heavy tomorrow, or it’s been like this for a while, talking to someone you trust or your GP can really help.', [['Breathe with me', 'calm'], ['Thanks, Spark', 'bye']]);
       case 'seehow': return M('Sounds good. Listen to your body today. If it ends up being a no, that’s a rest day, not a failure.', [['Thanks, Spark', 'bye']]);
@@ -4365,7 +4582,7 @@ class Component extends DCLogic {
       case 'feelmeh': return M('That’s honest, thanks. Is it more your energy, your head, or the gym itself?', [['Low energy', 'lowenergy'], ['A lot on my mind', 'rough'], ['The gym', 'busy']]);
       case 'talklow': return this.replyRaw(I.lowE ? 'lowenergy' : 'rough', memOn, ctx);
       case 'lowenergy':
-        if (I.planKey === 'short' || I.planKey === 'min') return M('Low-energy days are tough. I’ve already made today the 20-minute version. If even that feels like a lot, a few press-ups still count.', [['That I can do', 'feelgood'], ['Rest today instead', 'restok']], 'Today’s plan');
+        if (I.planKey === 'short' || I.planKey === 'min') return M('Low-energy days are tough. ' + (I.planKey === 'min' ? 'Today’s already just the basics: a few press-ups and a short walk. That still counts.' : 'Today’s already the 20-minute version. If even that feels like a lot, I can swap it for just the basics: a few press-ups and a short walk. That still counts.'), I.planKey === 'min' || !I.gymPending ? [['That I can do', 'feelgood'], ['Rest today instead', 'restok']] : [['Yes, update my Today page', 'lowmin'], ['I’ll keep the 20 minutes', 'feelgood'], ['Rest today instead', 'restok']], 'Today’s plan');
         return M('Low-energy days are when the shorter version shines. Want me to switch today to 20 minutes?', [['Yes, go shorter', 'goshort'], ['Rest today instead', 'restok']]);
       case 'goshort': return M('Done. Today’s now the 20-minute version. Same focus, less to get through.', [['Thanks, Spark', 'bye'], ['Hype me up', 'hype']], 'Updated today’s plan');
       case 'slide': return M('Done. Today’s moved to ' + I.tomorrow + ', so nothing’s hanging over you tonight. No catching up, just pick it up then.', [['Thanks, Spark', 'bye']], 'Updated Today and Your week');
@@ -4377,6 +4594,7 @@ class Component extends DCLogic {
         if (I.trained) return M('You’ve already trained today' + (I.summary ? ': ' + I.summary.exN + ' exercises, ' + I.summary.sets + ' sets' : '') + '. Nothing else on the plan. Enjoy the rest of your day.', [['How did it go?', 'howwent'], ['Thanks, Spark', 'bye']], 'Today’s workout');
         if (I.dayOff) return M('You’ve taken today off, so there’s nothing else on the plan.' + (I.nextDay ? ' Next up is ' + I.nextDay.focus + ', ' + I.nextDay.name + '.' : ''), [['Good to know', 'bye'], ['Actually, help me move a bit', 'cant']], 'Your week');
         if (!I.gym) { const ms = this.missedRecent(this.S()); return M('Rest day today, so nothing to do.' + (I.nextDay ? ' Your next workout is ' + I.nextDay.focus + ', ' + I.nextDay.name + '.' : '') + (ms ? ' If you’d like, you can do ' + (ms.name === 'yesterday' ? 'yesterday’s' : ms.dayName + '’s') + ' ' + focusLabel(ms.focus).toLowerCase() + ' session today instead.' : ''), ms ? [['Do ' + (ms.name === 'yesterday' ? 'yesterday’s' : ms.dayName + '’s') + ' session today', 'missed_today'], ['Keep it as a rest day', 'bye']] : [['Good to know', 'bye'], ['Why do rest days matter?', 'restwhy']], 'Your week'); }
+        if (I.planKey === 'min' || I.planKey === 'walk') return M('Today is ' + (I.planKey === 'walk' ? 'an easy 10-minute walk' : 'just the basics: a few press-ups, then a short walk. About 8 minutes') + (adjOn(this.S()) ? ', like we agreed' : '') + '. It’s on your Today page, ready when you are.', [['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']], 'Today’s plan');
         return M('Today is ' + I.focusL + ', about ' + I.mins + ' minutes. ' + (I.checked ? (I.lowE || I.highS ? 'You said your ' + (I.lowE ? 'energy’s ' + I.energy : 'stress is ' + I.stress) + ' at check-in, so I’ve kept it to the shorter version.' : 'Your check-in looked good, so it’s the full session.') : 'You haven’t done your check-in yet. Four taps and I can fine-tune it.'),
           I.checked ? [['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']] : [['Start my check-in', 'checkin'], ['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']], I.checked ? 'Today’s plan · your check-in' : 'Today’s plan');
       case 'todayok': return M('Great. Press Start workout on Today when you’re ready, and I’ll check what the space is like with you.', [['Thanks, Spark', 'bye'], ['Hype me up', 'hype']]);
@@ -4446,7 +4664,8 @@ class Component extends DCLogic {
           : (I.checked && I.highS ? 'You said your stress is ' + I.stress + ' at check-in, so this makes sense. ' : I.J && I.J.stress ? 'After what you wrote in your journal today, that makes total sense. ' : 'Sounds like a heavy week. ') + (I.memStress ? 'You’ve told me the gym feels harder after stressful days, and mornings tend to go better. ' : '') + 'Want 15 minutes pencilled in for ' + I.tomorrow + ' morning? No pressure either way.',
           [['Pencil it in', 'planTomorrow'], ['Not even that', 'roughno']], [I.checked && I.highS ? 'Your check-in' : '', I.memStress ? 'a memory' : ''].filter(Boolean).join(' · '));
       case 'roughno': return M('That’s completely fine. Nothing’s needed today. Would it help to get it out of your head and into your journal, or would you rather just rest?', [['Write in my journal', 'journal'], ['Just rest', 'restgood']]);
-      case 'restgood': return M('Good call. Rest is part of training, not a break from it. Look after yourself today.', [['Thanks, Spark', 'bye']]);
+      case 'keepplan': return M('No problem. I’ve left your plan exactly as it is.', [['Thanks, Spark', 'bye']]);
+      case 'restgood': return M(I.gymPending ? 'Good call. I’ve taken today off your plan, so there’s nothing hanging over you. Rest is part of training, not a break from it.' : 'Good call. Rest is part of training, not a break from it. Look after yourself today.', [['Thanks, Spark', 'bye']], I.gymPending ? 'Updated Today' : '');
       case 'planTomorrow': return M('Done. ' + I.tomorrow + (I.time ? ', ' + I.time : '') + ', 15 minutes. It’s on Your week now. If it doesn’t happen, no catching up.', [['Thanks, Spark', 'bye'], ['Give me a reason to go', 'reason']], 'Added to Your week');
       case 'over': if (ctx.n >= 2) return M('Sounds like today’s just a lot, and that’s okay. Let’s not push it. Rest, look after yourself, and we’ll try again another day.', [['Thanks, Spark', 'bye'], ['Breathe with me', 'calm']]);
         return M(pick(['Let’s take the pressure off. A couple of minutes of breathing first, then you decide. Stopping is allowed too.', 'Still a lot? Let’s keep it to just breathing for now. Nothing else needs deciding.']),
@@ -4455,11 +4674,13 @@ class Component extends DCLogic {
       case 'busy': {
         const told = I.env && I.env.where === 'gym' && I.env.busy >= 1 ? 'You told me earlier it was ' + (I.env.busy === 2 ? 'packed' : 'getting busy') + '. ' : '';
         return ctx.n
-          ? M('Still packed? Then let’s go right down to the minimum: a few press-ups in a quiet corner, and call it a win.', [['I’ll try that', 'busyyes'], ['I want to leave', 'leave']])
+          ? M('Still packed? Then let’s go right down to the minimum: a few press-ups in a quiet corner, then a short walk, and call it a win.', (I.gymPending && I.planKey !== 'min' ? [['Yes, update my Today page', 'busymin'], ['I want to leave', 'leave']] : [['I’ll try that', 'busyyes'], ['I want to leave', 'leave']]))
           : M(told + 'Busy gyms are hard. Do what you can and skip anything that’s taken, or find one quieter corner and stay there. Even ten minutes counts.', [['Good idea', 'busyyes'], ['It’s still too much', 'busy']], told ? 'Your quick check' : '');
       }
+      case 'lowmin': return M('Done. Your Today page now shows Just the basics: a few press-ups, then a short walk. About 8 minutes. Press Start workout there when you’re ready.', [['Thanks, Spark', 'bye'], ['Hype me up', 'hype']], 'Updated Today');
+      case 'busymin': return M('Done. Today’s now Just the basics: a few press-ups in one quiet spot, then a short walk. Headphones in. You’ve got this.', [['Thanks, Spark', 'bye']], 'Updated Today');
       case 'busyyes': return M('Nice. Headphones in, one spot, one exercise at a time. You’ve got this.', [['Thanks, Spark', 'bye']]);
-      case 'leave': return M('That’s allowed. Getting there was a win in itself. Rest today and we’ll go again.', ctx.planned ? [['Thanks, Spark', 'bye']] : [['Pencil in ' + I.tomorrow, 'planTomorrow'], ['Thanks, Spark', 'bye']]);
+      case 'leave': return M(I.gymPending ? 'That’s allowed. Getting there was a win in itself. I’ve taken today off your plan, so rest and we’ll go again.' : 'That’s allowed. Getting there was a win in itself. Rest today and we’ll go again.', ctx.planned ? [['Thanks, Spark', 'bye']] : [['Pencil in ' + I.tomorrow, 'planTomorrow'], ['Thanks, Spark', 'bye']]);
       case 'short': return M(pick(['A shorter ' + (I.gym ? I.focusL + ' session' : 'session') + ' still counts. About 20 minutes, fewer sets, then head home proud.', 'Even shorter works. Ten minutes, or just one exercise. It all counts.', 'Honestly? Even five minutes is a win today. Do one thing, then decide.']),
         I.gym && !I.trained ? [['Make today shorter', 'goshort'], ['Maybe not today', 'restok']] : ctx.n >= 2 ? [['Sounds doable', 'shortyes'], ['Maybe not today', 'restok']] : [['Sounds doable', 'shortyes'], ['I’ve got even less time', 'short']]);
       case 'shortyes': return M('Brilliant. Short and done beats long and skipped. When you press Start workout, pick the shorter version and it’s all set up.', [['Thanks, Spark', 'bye'], ['Hype me up', 'hype']]);
@@ -4653,9 +4874,29 @@ class Component extends DCLogic {
     this.aiCoach(this.S(), {tapped:text, guide:'The app has just changed today’s plan. ' + did + ' Confirm it briefly and warmly in one or two sentences, and mention they can undo it on the Today screen. Do not offer another plan change.', replies:fallback.replies, noAdj:true}).then(function(ai){
       const c = self.S(); self.set({chat:c.chat.concat([ai && ai.text ? Object.assign({}, fallback, ai, {src:'Updated today’s plan'}) : fallback]), chatThinking:false}); self.scrollChat(); });
   }
-  say(kind, text){
+  // Anything the scripted coach would change in your plan is confirmed by the app first, in its own pop-up, never just by the coach.
+  coachChange(kind, st){
+    const I = this.coachInfo(st); const on = I.gym && !I.trained; const F = I.focusL || 'workout'; const m = I.mins;
+    switch (kind) {
+      case 'lowmin': case 'busymin': return on && st.plan !== 'min' ? {t:'Change today’s workout?', b:'Today’s ' + F + ' (' + m + ' minutes) becomes Just the basics: a few press-ups, then a short walk. About 8 minutes. You can undo this on Today.', y:'Yes, update my Today page'} : null;
+      case 'goshort': case 'sleepshort': case 'injshort': return on && st.plan !== 'short' && st.plan !== 'min' ? {t:'Make today shorter?', b:'Today’s ' + F + ' goes from ' + m + ' minutes to the 20-minute version. Same focus, fewer exercises and sets.', y:'Yes, update my Today page'} : null;
+      case 'shorternext': return st.plan !== 'short' ? {t:'Make your next session shorter?', b:'Your next workout will be the 20-minute version. Same focus, fewer exercises and sets.', y:'Yes, make it shorter'} : null;
+      case 'restok': case 'lowrest': case 'injoff': case 'illoff': case 'restgood': case 'leave': return on && !st.dayOff ? {t:'Take today off?', b:'Today’s ' + F + ' workout comes off your Today screen, so there’s nothing hanging over you. It won’t count as missed.', y:'Yes, take today off'} : null;
+      case 'lowwalk': return on && st.plan !== 'walk' ? {t:'Swap today for an easy walk?', b:'Today’s ' + F + ' (' + m + ' minutes) becomes a 10-minute walk outside. No pace, no goal. You can undo this on Today.', y:'Yes, update my Today page'} : null;
+      case 'slide': return on ? {t:'Move today’s workout to ' + I.tomorrow + '?', b:'Today becomes a rest day and your ' + F + ' workout moves to ' + I.tomorrow + '. No catching up.', y:'Yes, move it to ' + I.tomorrow} : null;
+      case 'planTomorrow': return !st.tomorrowPlanned ? {t:'Add 15 minutes to ' + I.tomorrow + '?', b:'A short, easy session goes on Your week' + (I.time ? ' at ' + I.time : '') + '. If it doesn’t happen, there’s no catching up.', y:'Yes, add it to Your week'} : null;
+      case 'lastup': return I.last && I.last.name && I.last.up ? {t:'Step up the ' + I.last.name + '?', b:'When you get to the ' + I.last.name + ', it’ll be set to ' + I.last.up + ' instead of your usual starting weight.', y:'Yes, step it up'} : null;
+    }
+    return null;
+  }
+  coachChgNo(){ const st = this.S(); const c = st.cfm || {}; this.set({cfm:null, chat: st.chat.concat([{me:true, text:'Keep my plan'}, {spark:true, text:'No problem. I’ve left your plan exactly as it is.', replies:[['Thanks, Spark', 'bye']]}])}); this.scrollChat(); }
+  say(kind, text, confirmed){
     const st = this.S(); const self = this;
     if (st.chatThinking) return;
+    if (!confirmed && !st.sg && !/^Yes,/.test(String(text || ''))) { const chg = this.coachChange(kind, st);
+      if (chg) { this.set({chat: st.chat.concat([{me:true, text:text}]), chatMenu:false, chatThinking:true}); this.scrollChat(); clearTimeout(this.thinkTimer);
+        this.thinkTimer = setTimeout(function(){ const cur = self.S(); self.set({chat: cur.chat.concat([{spark:true, text:chg.t + ' ' + chg.b, replies:[[chg.y, kind], ['Keep my plan', 'keepplan']]}]), chatThinking:false}); self.scrollChat(); }, 700);
+        return; } }
     if (kind === 'undo_act' || kind === 'missed_today' || String(kind).indexOf('open_') === 0) return this.sayAction(kind, text);
     if (kind !== 'bye') this.awardLater('coach');
     if (kind.indexOf('adj_') === 0) return this.sayAdj(kind, text);
@@ -4692,16 +4933,20 @@ class Component extends DCLogic {
     const patch = {chat: st.chat.concat([{me:true,text:text}]), chatDraft:'', promptsMenu:false, chatMenu:false, chatThinking:true, startStep:step, askCount:counts, convTurns: kind === 'bye' ? 0 : turns};
     if (kind === 'planTomorrow') patch.tomorrowPlanned = true;
     const I0 = this.coachInfo(st);
-    if ((kind === 'restok' || kind === 'injoff' || kind === 'illoff' || kind === 'lowrest') && I0.gym && !I0.trained) patch.dayOff = true;
+    if ((kind === 'restok' || kind === 'injoff' || kind === 'illoff' || kind === 'lowrest' || kind === 'restgood' || kind === 'leave') && I0.gym && !I0.trained) patch.dayOff = true;
+    if (kind === 'lowwalk' && I0.gym && !I0.trained) this.applyAdj('adj_walk', 'you’re having a low day');
     if (kind === 'injshort') patch.plan = 'short';
     const inj0 = I0.J && I0.J.injury;
     if (kind === 'injoff' && st.memoryOn && inj0 && !st.memories.some(function(m){ return m.jid === inj0.id; })) patch.memories = st.memories.concat([{id:'m' + Date.now(), jid:inj0.id, text:'Hurt ' + (inj0.part ? 'your ' + (inj0.side ? inj0.side + ' ' : '') + inj0.part : 'yourself') + '. Keep sessions pain-free until it settles.', src:'From your journal, today', on:true}]);
+    if (kind === 'busymin' && I0.gym && !I0.trained) this.applyAdj('adj_min', 'the gym was too busy');
+    if (kind === 'lowmin' && I0.gym && !I0.trained) this.applyAdj('adj_min', 'your energy was low');
     if (kind === 'lastup') patch.stepUpNext = I0.last.id;
     if (kind === 'slide' && I0.gym && !I0.trained) { patch.dayOff = true; patch.tomorrowPlanned = true; }
     if (kind === 'shorternext' || kind === 'sleepshort' || kind === 'goshort') { patch.plan = 'short'; patch.trainedToday = kind === 'sleepshort' ? st.trainedToday : st.trainedToday; }
     if (kind === 'quitover' && st.memoryOn) patch.memories = st.memories.concat([{id:'m' + Date.now(), text:'Busy, loud sessions can get too much. A shorter, quieter version first helps.', src:'From a chat with Spark, today', on:true}]);
     if (answer && (answer.jKey || answer.jKeys)) { patch.jAck = Object.assign({}, st.jAck || {}); (answer.jKeys || [answer.jKey]).forEach(function(k){ patch.jAck[k] = true; }); }
     this.set(patch); this.scrollChat();
+    this.set({chatSig: this.coachInfo(this.S()).sig}); /* changes made here aren’t news next time you open the chat */
     // a short, random "thinking" pause so replies feel considered: 0.5 to 3 seconds
     const wait = 500 + Math.floor(Math.random() * 2500);
     clearTimeout(this.thinkTimer);
@@ -4792,6 +5037,32 @@ class Component extends DCLogic {
     out.forEach(function(g){ g.ids = stackFirst(g.ids); });
     return out;
   }
+  gateMorph(h0, r0){
+    const w = document.querySelector('.scroll.ws'); if (!w || w.classList.contains('ws-gated')) return; const card = w.querySelector('section.edge'); if (!card || !card.animate) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const h1 = card.getBoundingClientRect().height; if (Math.abs(h0 - h1) < 4) return;
+    const E = 'cubic-bezier(.33,0,.67,1)'; const D = 760;
+    const rg = card.querySelector('.set-ring'); const r1 = rg ? rg.getBoundingClientRect().width : 0;
+    card.animate([{height:h0 + 'px'}, {height:h1 + 'px'}], {duration:D, easing:E});
+    if (rg && r0) { if (Math.abs(r0 - r1) > 2) { rg.style.width = r1 + 'px'; const an = rg.animate([{transform:'scale(' + (r0 / r1).toFixed(4) + ')'}, {transform:'scale(1)'}], {duration:D, easing:E}); an.onfinish = an.oncancel = function(){ rg.style.width = ''; }; } }
+    const parts = [].slice.call(w.querySelectorAll('.set-gate.ws-below, div.ws-below[style*="grid"], .ws-dock.ws-below'));
+    parts.forEach(function(el, k){ el.animate([{opacity:0, transform:'translateY(24px)'}, {opacity:1, transform:'none'}], {duration:600, delay:220 + k * 90, easing:E, fill:'backwards'}); });
+  }
+  pbMorph(){
+    const el = document.querySelector('.ws .kit-tag'); if (!el || !el.animate) return; const a = el.querySelector('.kt-a'), b = el.querySelector('.kt-b'); if (!a || !b) return;
+    el.getAnimations && el.getAnimations().forEach(function(x){ x.cancel(); });
+    const cs = getComputedStyle(el); const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+    const w1 = el.getBoundingClientRect().width, w2 = b.getBoundingClientRect().width + pad;
+    const E = 'cubic-bezier(.33,0,.67,1)'; /* easy ease */ const T = 2450; const dim = 'rgba(17,18,20,.55)', lime = '#DDF58B';
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 0.5s still, 0.45s morph, 1s held, 0.5s back
+    el.animate([{offset:0, width:w1 + 'px', backgroundColor:dim, easing:E}, {offset:.204, width:w1 + 'px', backgroundColor:dim, easing:E}, {offset:.388, width:(still ? w1 : w2) + 'px', backgroundColor:lime, easing:E}, {offset:.796, width:(still ? w1 : w2) + 'px', backgroundColor:lime, easing:E}, {offset:1, width:w1 + 'px', backgroundColor:dim}], {duration:T});
+    a.animate([{offset:0, opacity:1}, {offset:.204, opacity:1, easing:E}, {offset:.29, opacity:0}, {offset:.89, opacity:0, easing:E}, {offset:1, opacity:1}], {duration:T});
+    b.animate([{offset:0, opacity:0}, {offset:.29, opacity:0, easing:E}, {offset:.388, opacity:1}, {offset:.796, opacity:1, easing:E}, {offset:.89, opacity:0}, {offset:1, opacity:0}], {duration:T});
+  }
+  cmBack(){ const self = this; if (this.S().cmOut) return; this.set({cmOut:true}); setTimeout(function(){ self.set({cmSub:null, cmOut:false, swOpen:false, swReason:null, swTab:null, swMode:null, swMuscle:null, swMTab:null, mv:null}); }, 280); }
+  cmJump(){ this.set({cardMenu:null, cmSnap:true, cmOut:false, cmSub:null, swOpen:false, swReason:null, swTab:null, swMode:null, swMuscle:null, swMTab:null, mv:null}); }
+  cmCloseAll(){ const self = this; if (this.S().cmOut) return; this.set({cardMenu:null, cmOut:true, cmSnap:false}); setTimeout(function(){ self.set({cmSub:null, cmOut:false, swOpen:false, swReason:null, swTab:null, swMode:null, swMuscle:null, swMTab:null, mv:null}); }, 280); }
   doSwitch(to, reason){
     const st = this.S(); const s = clone(st.sess); const i = s.cur; const from = s.ids[i];
     const pat = (s.pats && s.pats[i]) || EX[from].pat; const L = this.lastStart(st, to);
@@ -5124,6 +5395,11 @@ class Component extends DCLogic {
     return Date.now() - tS < 6 * 3600000 && dkey(new Date(tS)) === dkey(new Date());
   }
   componentDidMount(){
+    // Tour mock-ups are real-size screens (412px wide), scaled to fit the space the tour card has on this phone.
+    { const fitTM = function(){ [].slice.call(document.querySelectorAll('.tour-mock')).forEach(function(m){ const el = m.querySelector('.tm-screen'); if (!el) { m.classList.remove('crop'); return; } const W = m.clientWidth, H = m.clientHeight, h = el.offsetHeight || 1; const fit = Math.min(W / 412, (H - 20) / h); const k = Math.max(.6, fit); m.style.setProperty('--k', k.toFixed(4)); const crop = fit < .6; const bot = crop && el.getAttribute('data-anchor') === 'bottom'; el.classList.toggle('top', crop && !bot); el.classList.toggle('bot', bot); m.classList.toggle('crop', crop); m.classList.toggle('cb', bot); }); };
+      let fq = 0; const q = function(){ if (fq) return; fq = requestAnimationFrame(function(){ fq = 0; fitTM(); }); };
+      new MutationObserver(q).observe(document.body, {childList:true, subtree:true}); window.addEventListener('resize', q); }
+    { const selfK = this; document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && selfK.S().cardMenu) { if (selfK.S().cmSub) selfK.cmBack(); else selfK.set({cardMenu:null}); } }); }
     const self = this;
     if (this.S().cx || this.S().pvAdd || this.S().pvOpen || this.S().pvOrder || this.S().cfm || this.S().plc || this.S().dropSheet) this.set({cx:null, pvAdd:false, pvOpen:false, pvOrder:false, cfm:null, plc:null, dropSheet:null});
     // Leaving the app (switching apps or locking the phone) also folds the list away.
@@ -5706,7 +5982,7 @@ class Component extends DCLogic {
     const planOpts = ['plus','full','short','min'].map(function(k){ const on = st.plan === k; return {label:PLANS[k].label + ' ' + PLANS[k].mins + 'm', on:on, cls: on ? 'on' : '', pick:function(){ self.set({plan:k}); }}; });
 
     // Active
-    let act = {prog:{on:false},showRing:false,showPills:false,setNow:1,setOf:1,ringDash:'',lastLine:'',setPills:[],repTitle:'Reps',nextTitle:'',nextSub:'',primaryCls:'b-lime',primaryIcSt:'',primaryIc:'',pos:1,count:1,bars:[],ex:{name:'',areaText:''},cues:[],setBolts:[],setLine:'',hasKg:false,kg:'',unit:'',reps:0,repUnit:'reps',primary:null,primaryLabel:'',gridCols:'minmax(0, 1fr)'};
+    let act = {prog:{on:false},nameLines:[],showRing:false,showPills:false,setNow:1,setOf:1,ringDash:'',lastLine:'',setPills:[],repTitle:'Reps',nextTitle:'',nextSub:'',primaryCls:'b-lime',primaryIcSt:'',primaryIc:'',pos:1,count:1,bars:[],ex:{name:'',areaText:''},cues:[],setBolts:[],setLine:'',hasKg:false,kg:'',unit:'',reps:0,repUnit:'reps',primary:null,primaryLabel:'',gridCols:'minmax(0, 1fr)'};
     if (st.sess) {
       const s = st.sess; const i = s.cur; const ex = EX[s.ids[i]];
       const allDone = s.done[i] >= s.sets[i];
@@ -5728,7 +6004,7 @@ class Component extends DCLogic {
           // Warm-up first, every exercise (not cardio): light sets that aren't logged.
           const warm = ex.pat === 'cardio' ? '' : (ex.bw ? 'Don’t forget to warm up: 2 or 3 easy, short sets first. They aren’t logged. ' : 'Don’t forget to warm up: 2 or 3 light, short sets first. They aren’t logged. ');
           if (!s.prog) return off;
-          if (L.first) return ex.pat === 'cardio' ? off : {on:true, hasBtns:false, when:'Before you start', text:'First time on this one, so start light and see how it feels.', a:null, b:null, aLabel:'', bLabel:'', aSt:'', bSt:''};
+          if (L.first) return ex.pat === 'cardio' ? off : {on:true, hasBtns:true, hasB:false, pending:true, when:'Before you start', text:'First time on this one, so start light and see how it feels.', a:function(){ const cur = self.S(); const ns = clone(cur.sess); ns.prog[i] = 'first'; self.set({sess:ns, toast:''}); }, aLabel:'Do my first set', aSt:'background: #DDF58B; color: #111214', b:null, bLabel:'', bSt:''};
           const v = st.vals || {};
           const wantUp = st.stepUpNext === id;
           const easy = !wantUp && !s.pickedFull && ((s.adapted > 0) || st.plan === 'short' || st.plan === 'min' || (v.energy && v.energy <= 2) || v.stress >= 4);
@@ -5744,8 +6020,8 @@ class Component extends DCLogic {
           const dark = 'background: #DDF58B; color: #111214'; const light = 'background: transparent; color: #F5F5F2; border: 1.5px solid #4A4B53';
           const upLbl = (asked === 'up' ? '✓ ' : '') + 'Up to ' + upTxt; const sameLbl = (asked === 'same' ? '✓ ' : '') + 'Start at ' + startTxt;
           const stUp = asked ? (asked === 'up' ? dark : light) : (easy ? light : dark); const stSame = asked ? (asked === 'same' ? dark : light) : (easy ? dark : light);
-          return easy ? {on:true, hasBtns:true, pending:!asked, when:'Remembering your last session', text:text, a:same, aLabel:sameLbl, aSt:stSame, b:up, bLabel:upLbl, bSt:stUp}
-                      : {on:true, hasBtns:true, pending:!asked, when:'Remembering your last session', text:text, a:up, aLabel:upLbl, aSt:stUp, b:same, bLabel:sameLbl, bSt:stSame};
+          return easy ? {on:true, hasBtns:true, hasB:true, pending:!asked, when:'Remembering your last session', text:text, a:same, aLabel:sameLbl, aSt:stSame, b:up, bLabel:upLbl, bSt:stUp}
+                      : {on:true, hasBtns:true, hasB:true, pending:!asked, when:'Remembering your last session', text:text, a:up, aLabel:upLbl, aSt:stUp, b:same, bLabel:sameLbl, bSt:stSame};
         })(),
         primary: allDone ? (last ? function(){ self.set({screen:'wrapup', back:'active', toast:''}); } : function(){ self.nextEx(); }) : function(){ self.logSet(); },
         primaryLabel: allDone ? (last ? 'Finish workout' : 'Next: ' + EX[s.ids[i + 1]].name) : (s.drop && s.drop.id === s.ids[i] ? 'Log drop set' : 'Log set ' + (s.done[i] + 1)),
@@ -5811,7 +6087,7 @@ class Component extends DCLogic {
       title: pvAddMode ? 'Add an exercise' : st.swReason === 'taken' ? 'Taken? Try one of these' : swCur ? 'Switch ' + swCur.name : 'Switch exercise',
       sub: wkAddMode ? 'Pick a muscle group, or add your own. You’ll start it straight away.' : pvAddMode ? 'Pick a muscle group, or add your own. It goes at the end of today.' : pvS ? (st.swMode === 'other' ? 'Train something else in this slot today.' : 'Same muscles, different kit. Not easier, just different.') : st.swMode === 'other' ? 'Train something else in this slot. Sets you’ve done stay logged.' : st.swReason === 'taken' ? 'Same muscles, so your workout stays the same. Just different kit.' : 'Same muscles, different kit. Not easier, just different. Sets you’ve done stay logged.',
       opts: swList.map(function(id, n){ const hd = withHeads(swList, swTabKey)[n]; const x = EX[id]; const L = self.lastOf(st, id); return {head:hd, hasHead:!!hd, name:x.name, kit:KIT_LABEL[EQUIP[id]] || '', area:areaText(x.area), last: L.first || L.when === 'Last week' && st.fresh ? '' : (x.bw ? '' : 'Last time ' + wt(L.kg) + ' ' + uu(x.unit)), hasLast: !(L.first) && !x.bw && !(st.fresh && !(st.hist || {})[id]), pick:function(){ if (pvFrom) self.pvPick(pvFrom, id); else self.doSwitch(id, st.swReason); }}; }),
-      close:function(){ self.set({swOpen:false, swReason:null, swTab:null, swMode:null, swMuscle:null, swMTab:null, pvSw:null, pvAdd:false, pvNever:false, wkAdd:false}); },
+      close:function(){ if (self.S().cmSub === 'switch') return self.cmCloseAll(); self.set({swOpen:false, swReason:null, swTab:null, swMode:null, swMuscle:null, swMTab:null, pvSw:null, pvAdd:false, pvNever:false, wkAdd:false}); },
       addMode: pvAddMode, notAdd: !pvAddMode,
       addOwn:function(){ const cur = self.S(); const curId = stSw.sess ? stSw.sess.ids[stSw.sess.cur] : null; const m0 = pvAddMode ? (cur.swMuscle || null) : (cur.swMode === 'other' ? cur.swMuscle : (curId ? muscleOf(EX[curId].pat) : null)); self.set({cx:{ctx: pvAddMode ? 'add' : 'swap', wkAdd: wkAddMode, muscle:m0 || null, pvFrom: pvFrom || null, inWorkout: !pvS && !!cur.sess, swReason: cur.swReason || null}, swOpen:false, swTab:null, swMTab:null, swMode:null, swMuscle:null, swMTab:null, pvSw:null, pvAdd:false, pvNever:false, wkAdd:false}); },
       same: !pvAddMode && (st.swMode !== 'other'), other: pvAddMode || (st.swMode === 'other'),
@@ -6096,26 +6372,32 @@ class Component extends DCLogic {
     });
 
     // First-run tour: a swipeable overlay on Today that explains each part of Spark.
-    const TOUR_N = 8; const ti0 = (typeof st.tour === 'number' && is.today) ? Math.max(0, Math.min(TOUR_N - 1, st.tour)) : -1;
+    const TOUR_N = 10; const ti0 = (typeof st.tour === 'number' && is.today) ? Math.max(0, Math.min(TOUR_N - 1, st.tour)) : -1;
     const tFoc = (function(){ try { return self.coachInfo(st).focus; } catch (e) { return 'Chest and back'; } })();
     const TOUR = [
-      {k:'Welcome', kicker:'Welcome to Spark', title:'Let’s show you around, ' + (st.userName || 'friend'), body:'A one-minute tour of how Spark helps you move. Swipe through, or close it any time. You can replay it from Settings.', why:'', hint:'', nav:''},
-      {k:'Today', kicker:'Today', title:'Your home base', body:'This is the Today tab, which keeps everything in one place. You can easily see your week ahead, today’s workout or rest day, a four-tap mindset check-in, and a button to add another session. Press ‘Start workout’ and Spark checks how you’re feeling at the gym and adapts to you.', why:'No planning and no decisions. One button gets you moving.', hint:'Today lives on the home button', nav:'today'},
-      {k:'Rest', kicker:'Rest days', title:'Rest days count too', body:'On rest days, the Today tab switches to gentle options, such as a stretch, a short walk, a breathing break or a journal entry. All of them are optional.', why:'Your body gets stronger while it recovers. A rest day is part of the plan, not a day missed.', hint:'Same home button, a calmer screen', nav:'today'},
-      {k:'Week', kicker:'Your week', title:'Plans that bend', body:'This is the Your Week tab. See your training and rest days at a glance. Tap any day to change it, slide a session to tomorrow, or plan next week.', why:'Life rarely goes to plan. Moving a day is a reset, never a failure.', hint:'Your week lives on the calendar button', nav:'routine'},
-      {k:'Journal', kicker:'Journal', title:'Get it out of your head', body:'This is your Journal. Jot down how a session went or how your day felt. A few words is plenty. You choose which entries Spark learns from, and you can edit or delete any of them.', why:'Spark spots what helps you, like the times of day that feel easier, so its coaching gets more personal.', hint:'Journal lives on the book button', nav:'journal'},
-      {k:'Progress', kicker:'Your progress', title:'Wins, not streaks', body:'Scroll down on the Today tab to see your progress: the days you moved, your strength chart for every exercise, and your personal bests. Tap a green day to see what you did.', why:'Watching small wins add up is one of the best motivators there is. No streaks to break, no guilt.', hint:'Scroll down on Today', nav:'today'},
-      {k:'Settings', kicker:'Settings', title:'Make Spark yours', body:'In Settings you can change your training days and times, switch between kg and lbs, connect the AI coach, choose what Spark remembers, and replay this tour.', why:'Spark works best when it fits your life, so you can change any of it whenever things change.', hint:'Settings lives on the cog button', nav:'settings'},
-      {k:'Coach', kicker:'Your Spark AI coach', title:'Someone in your corner', body:'Tap the black Spark icon any time to talk to your Spark AI coach. Whether it’s before a workout, when you can’t get started or after a rough day, your coach is there to help. Spark already knows your plan, check-ins, journal and progress, so its advice fits your needs.', why:'This is the heart of Spark: encouragement that understands you, every single day.', hint:'Your coach is the black button in the middle', nav:'companion'}
+      {k:'Welcome', kicker:'Welcome to Spark', title:'Let’s show you around, ' + (st.userName || 'friend'), body:'A quick tour of how Spark works. Swipe through, or close it any time. You can replay it from Settings.', why:'', nav:''},
+      {k:'Today', kicker:'Today', title:'Your home base', body:'Your week sits at the top, today’s workout below. Tap Start workout and Spark asks where you are and how you feel, then shapes the session to fit.', why:'No planning and no decisions. One button gets you moving.', nav:'today'},
+      {k:'Workout', kicker:'During a workout', title:'One set at a time', body:'One exercise, one set at a time. The coach suggests a starting weight, and you tap Log set after each set. The three-dot menu lets you switch an exercise or see how to do it.', why:'Less on screen means fewer decisions, so it’s easier to keep going.', nav:''},
+      {k:'Timer', kicker:'Between sets', title:'Rests that keep you there', body:'A timer counts down your rest. While you wait, a spinner, switch, pop-it or breathing guide keeps your hands busy. Something not right? Tap Adapt.', why:'Waiting is where focus drifts. Something to fiddle with keeps you in the session.', nav:''},
+      {k:'Rest', kicker:'Rest days', title:'Rest days count too', body:'On rest days, Today shows a calm rest card. There’s nothing you need to do, but if you feel like moving, tap Add a workout.', why:'Your body gets stronger while it recovers. A rest day is part of the plan, not a day missed.', nav:'today'},
+      {k:'Week', kicker:'Your week', title:'Plans that bend', body:'The Your week tab lays out every training and rest day. Tap any day to change its focus or time, or make it a rest day.', why:'Life rarely goes to plan. Moving a day is a reset, never a failure.', nav:'routine'},
+      {k:'Journal', kicker:'Journal', title:'Get it out of your head', body:'Tap What’s on your mind? to note how your day or a session went. A few words is plenty, and Spark only learns from entries you allow.', why:'Spark spots what helps you, like the times of day that feel easier, so its coaching gets more personal.', nav:'journal'},
+      {k:'Progress', kicker:'Your progress', title:'Wins, not streaks', body:'Scroll down on Today to see the days you moved, your strength over time and your personal bests. Beat one mid-workout and Spark shows it straight away.', why:'Watching small wins add up is one of the best motivators there is. No streaks to break, no guilt.', nav:'today'},
+      {k:'Settings', kicker:'Settings', title:'Make Spark yours', body:'Tune your training week, kg or lbs, fidget tools, vibration, reduced motion and what Spark remembers. You can replay this tour here too.', why:'Spark works best when it fits your life, so you can change any of it whenever things change.', nav:'settings'},
+      {k:'Coach', kicker:'Your Spark AI coach', title:'Someone in your corner', body:'Tap the black Spark button to talk to your coach. It suggests replies, so you never have to think what to type, and it already knows your plan and progress.', why:'This is the heart of Spark: encouragement that understands you, every single day.', nav:'companion'}
     ];
     const TS = ti0 >= 0 ? TOUR[ti0] : TOUR[0];
     const tourVals = {on: ti0 >= 0, step: (ti0 + 1) + ' of ' + TOUR_N, kicker:TS.kicker, title:TS.title, body:TS.body, why:TS.why, hasWhy: !!TS.why, hint:'', hasHint:false,
       isFirst: ti0 === 0, notFirst: ti0 > 0, nextLabel: ti0 === TOUR_N - 1 ? 'Let’s go' : ti0 === 0 ? 'Start the tour' : 'Next', cardCls: '',
       anim: (st.tourDir || 1) > 0 ? ((st.tourN || 0) % 2 ? 'ta' : 'tb') : ((st.tourN || 0) % 2 ? 'ra' : 'rb'),
       dots: TOUR.map(function(x, i){ return {cls: i === ti0 ? 'on' : ''}; }),
-      mWelcome: TS.k === 'Welcome', mToday: TS.k === 'Today', mRest: TS.k === 'Rest', mWeek: TS.k === 'Week', mJournal: TS.k === 'Journal', mProgress: TS.k === 'Progress', mSettings: TS.k === 'Settings', mCoach: TS.k === 'Coach',
+      mWelcome: TS.k === 'Welcome', mToday: TS.k === 'Today', mRest: TS.k === 'Rest', mWeek: TS.k === 'Week', mWorkout: TS.k === 'Workout', mTimer: TS.k === 'Timer', weekRows: routineRows.slice(0, 4), name: st.userName || 'there', initial: (st.userName || 'S').trim().charAt(0).toUpperCase(),
+      dateLabel: (function(){ const d = new Date(); return d.toLocaleDateString('en-GB', {weekday:'long'}) + ', ' + d.getDate() + ' ' + d.toLocaleDateString('en-GB', {month:'long'}); })(),
+      weekSum: (function(){ const tr = st.week.filter(function(w){ return w.t !== 'rest'; }); return tr.length + (tr.length === 1 ? ' workout: ' : ' workouts: ') + tr.map(function(w){ return w.d; }).join(', '); })(),
+      meta: ((PLANS[st.plan] || PLANS.full).mins || 35) + ' mins · 4 exercises',
+      jDate: (function(){ const d = new Date(); return d.toLocaleDateString('en-GB', {weekday:'short'}) + ' ' + d.getDate() + ' ' + d.toLocaleDateString('en-GB', {month:'short'}) + ', 18:40'; })(), mJournal: TS.k === 'Journal', mProgress: TS.k === 'Progress', mSettings: TS.k === 'Settings', mCoach: TS.k === 'Coach',
       focus: tFoc, mins: (PLANS[st.plan] || PLANS.full).mins || 35,
-      week: st.week.map(function(w){ return {d: w.d.slice(0, 1), n: w.n, cls: w.today ? 'now' : w.t !== 'rest' ? 'train' : ''}; }),
+      week: st.week.map(function(w){ return {d: w.d.slice(0, 1), n: w.n, cls: (w.today ? 'now ' : '') + (w.t !== 'rest' ? 'train' : '')}; }),
       coachLine: 'Morning, ' + (st.userName || 'there') + '. ' + tFoc + ' today. How are you feeling about it?'};
     const tourHi = {today:'', routine:'', companion:'', journal:'', settings:''}; if (ti0 >= 0 && TS.nav) tourHi[TS.nav] = 'tour-on';
     const showNav = ['today','routine','journal','companion','progress','memories','settings'].indexOf(scr) >= 0;
@@ -6169,6 +6451,18 @@ class Component extends DCLogic {
     if (st.sess && act.ex) { const s9 = st.sess, i9 = s9.cur, done9 = s9.done[i9], tot9 = s9.sets[i9], all9 = done9 >= tot9;
       act.setSegs = []; for (let k = 0; k < tot9; k++) act.setSegs.push({st: k < done9 ? 'background: #DDF58B' : k === done9 ? 'background: rgba(221,245,139,.32)' : 'background: rgba(245,245,242,.14)'});
       act.pillPlates = !all9 && !!act.hasKg; act.plateOff = !usesPlates(s9.ids[i9]); /* no plates on this one: shown, but greyed out and untappable */ act.pillSkip = !all9; act.topSkip = !all9 && !resting; /* rest has its own skip pill */
+      // Exercise options menu: open for this exercise only; closes itself when you move on or rest.
+      const mOpen = !resting && st.cardMenu === i9 + ':' + s9.ids[i9];
+      act.menuAria = mOpen ? 'true' : 'false';
+      act.menuToggle = function(){ const c0 = self.S(); self.set({cardMenu: c0.sess.cur + ':' + c0.sess.ids[c0.sess.cur], cmSub:null, cmOut:false, cmSnap:false}); };
+      act.hideCues = function(){ self.set({showCues:false}); };
+      // Names of two words or more always sit on two lines (hyphenated words like Pull-ups count as one). With three or more words the
+      // second line keeps at least two of them, and the split is the most even one by length.
+      act.nameLines = (function(nm){ const w = String(nm || '').trim().split(/\s+/); if (w.length < 2) return [{t:nm}];
+        let best = 1, bd = 1e9; const minLast = w.length >= 3 ? 2 : 1;
+        for (let k = 1; k <= w.length - minLast; k++) { const d = Math.abs(w.slice(0, k).join(' ').length - w.slice(k).join(' ').length); if (d < bd) { bd = d; best = k; } }
+        return [{t:w.slice(0, best).join(' ')}, {t:w.slice(best).join(' ')}]; })(act.ex && act.ex.name);
+      act.cuesToggle = function(){ self.set({showCues:!self.S().showCues}); }; act.cuesClosed = !st.showCues; act.cuesAria = st.showCues ? 'true' : 'false'; act.cuesAriaLabel = st.showCues ? 'Hide how to' : 'How to do it'; act.cuesHeadOn = !act.showRing;
       act.endAsk = function(){ const c0 = self.S(); if (!c0.sess) return self.finish(); self.set({cfm:{kind:'endWk', logged: c0.sess.done.some(function(x){ return x > 0; })}}); }; act.hasPills = act.pillPlates || !!(act.tools && act.tools.dropBtn); act.plateGap = !act.pillPlates && !!act.hasKg && !!(act.tools && act.tools.dropBtn); /* keep Drop set above Reps */
       act.plateCls = act.plateOff ? 'set-pill-off' : ''; act.plateDis = act.plateOff ? 'true' : 'false';
       act.skipAsk = function(){ const c0 = self.S(); if (!c0.sess) return; self.set({cfm:{kind:'skipEx', name:EX[c0.sess.ids[c0.sess.cur]].name, last: c0.sess.cur >= c0.sess.ids.length - 1}}); }; }
@@ -6460,7 +6754,19 @@ class Component extends DCLogic {
           goLabel: own && m.pick === 'new' ? 'Save the new name' : what ? 'Move my history' : 'Switch to it',
           msg: m.msg || '', canUndo: !!m.undo,
           onQ:function(e){ const cur = self.S().mv; self.set({mv:Object.assign({}, cur, {q:e.target.value, pick: own ? 'new' : null, err:''})}); },
-          go:function(){ self.mvConfirm(); }, undo:function(){ self.mvUndo(); }, close:function(){ self.set({mv:null}); }};
+          go:function(){ self.mvConfirm(); }, undo:function(){ self.mvUndo(); }, close:function(){ if (self.S().cmSub === 'rename') return self.cmCloseAll(); self.set({mv:null}); }};
+      })(),
+      cm: (function(){ const s0 = st.sess; const id0 = s0 && s0.ids ? s0.ids[s0.cur] : null;
+        const open = st.screen === 'active' && !st.resting && !!id0 && st.cardMenu === s0.cur + ':' + id0;
+        const sub = st.cmSub || null; const side = function(k){ return sub === k ? 'cm-side' + (st.cmOut ? ' out' : '') : ''; };
+        return {cls: (open ? 'on' : '') + (st.cmSnap ? ' snap' : ''), hidden: open && !sub ? 'false' : 'true', exName: id0 && EX[id0] ? EX[id0].name : '',
+          close:function(){ self.cmCloseAll(); }, back:function(){ self.cmBack(); }, jump:function(){ self.cmJump(); },
+          rename:function(){ const c0 = self.S(); self.set({cmSub:'rename', cmOut:false}); self.mvOpen(c0.sess.ids[c0.sess.cur], 'active'); },
+          switch:function(){ self.set({cmSub:'switch', cmOut:false, swOpen:true, swReason:null}); },
+          how:function(){ self.set({cmSub:'how', cmOut:false}); },
+          howOn: sub === 'how' && !!id0, howCls: side('how'), cues: (id0 && EX[id0] && EX[id0].cues || []).map(function(t, k){ return {n:k + 1, t:t}; }), noCues: !(id0 && EX[id0] && EX[id0].cues && EX[id0].cues.length),
+          nameLines: (function(nm){ const w = String(nm || '').trim().split(/\s+/); if (w.length < 2) return [{t:nm}]; let best = 1, bd = 1e9; const minLast = w.length >= 3 ? 2 : 1; for (let k = 1; k <= w.length - minLast; k++) { const d = Math.abs(w.slice(0, k).join(' ').length - w.slice(k).join(' ').length); if (d < bd) { bd = d; best = k; } } return [{t:w.slice(0, best).join(' ')}, {t:w.slice(best).join(' ')}]; })(id0 && EX[id0] ? EX[id0].name : ''),
+          swCls: side('switch'), mvCls: side('rename'), swRise: sub === 'switch' ? '' : 'rise', mvRise: sub === 'rename' ? '' : 'rise'};
       })(),
       tip:{kind:tipRow[0], text:tipRow[1]}, nextTip:function(){ self.set({tipIdx:(self.S().tipIdx || 0) + 1}); },
       ciAskOn: !!st.ciAsk,
@@ -6647,10 +6953,12 @@ class Component extends DCLogic {
           endWk:{t:'End your workout here?', b: c.logged ? 'Everything you’ve logged is saved, and it all counts. You can’t pick this workout back up afterwards.' : 'You haven’t logged a set yet, so there’s nothing to save from this one.', y:'Yes, end it'},
           skipSet:{t:'Skip your last set of ' + (c.name || 'this exercise') + '?', b: c.last ? 'This is your last exercise, so you’ll go straight to the end of your workout. Your other sets stay logged.' : 'You’ll move straight on to the next exercise. Your other sets stay logged.', y:'Yes, skip it'},
           skipEx:{t:'Skip ' + (c.name || 'this exercise') + '?', b: c.last ? 'This is your last exercise, so you’ll go straight to the end of your workout. Any sets you’ve done stay logged.' : 'You’ll move straight on to the next exercise. Any sets you’ve done stay logged.', y:'Yes, skip it'},
+          coachChg:{t:c.t, b:c.b, y:c.y, n:'No, keep my plan'},
           aiKey:{t:'Remove your API key?', b:'Are you sure? It’s permanent. The key is deleted from this phone, and you’d need to paste it in again to use the AI coach.', y:'Yes, remove the key'}}[c.kind];
         if (!K) return {on:false};
-        const close = function(){ self.set({cfm:null}); };
+        const close = function(){ if ((self.S().cfm || {}).kind === 'coachChg') return self.coachChgNo(); self.set({cfm:null}); };
         const yes = function(){ const cur = self.S(); const k = cur.cfm || {};
+          if (k.kind === 'coachChg') { self.set({cfm:null}); return self.say(k.ck, k.label, true); }
           if (k.kind === 'planReset') { const c9 = self.S(); const r9 = Object.assign({}, c9.routines || {}); delete r9[self.routineKey(c9, self.pvWhereOf(c9))]; return self.set({cfm:null, planEdits:null, routines:r9, pvWhere:null, pvOrder:false, toast:'Back to Spark’s plan.'}); }
           if (k.kind === 'undoToday') return self.set({cfm:null, planEdits:null, pvOrder:false, toast:'Back to your saved version.'});
           if (k.kind === 'customRm') { const o = Object.assign({}, cur.customEx || {}); const nm = (o[k.id] || {}).name || 'it'; o[k.id] = Object.assign({}, o[k.id], {deleted:true}); syncCustom(o); return self.set({cfm:null, customEx:o, toast:'Removed ' + nm + '. Your past sets with it are kept.'}); }
@@ -6661,7 +6969,7 @@ class Component extends DCLogic {
           if (k.kind === 'skipEx') { self.set({cfm:null}); return self.skipExercise(); }
           if (k.kind === 'aiKey') return self.set({cfm:null, aiKey:'', aiOn:false, aiStatus:'', aiErr:''});
           close(); };
-        return {on:true, title:String(K.t).replace(/-(?!\u2060)/g, '-\u2060'), body:K.b, yesLabel:K.y, yesBg: c.kind === 'planReset' || c.kind === 'undoToday' || c.kind === 'skipEx' || c.kind === 'skipSet' || c.kind === 'endWk' ? '#DDF58B' : '#F4A29A', yes:yes, no:close, close:close}; })(),
+        return {on:true, title:String(K.t).replace(/-(?!\u2060)/g, '-\u2060'), body:K.b, yesLabel:K.y, yesBg: c.kind === 'planReset' || c.kind === 'coachChg' || c.kind === 'undoToday' || c.kind === 'skipEx' || c.kind === 'skipSet' || c.kind === 'endWk' ? '#DDF58B' : '#F4A29A', yes:yes, no:close, close:close, noLabel: K.n || 'No, keep it as it is'}; })(),
       confirmWipe:st.confirmWipe, notConfirmWipe: !st.confirmWipe,
       askWipe:function(){ self.set({confirmWipe:true}); }, cancelWipe:function(){ self.set({confirmWipe:false}); },
       wipe:function(){ self.set({memories:[], confirmWipe:false}); },
