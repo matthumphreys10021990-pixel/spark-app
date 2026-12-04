@@ -1933,7 +1933,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 240</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 241</p>
 </div>
 </sc-if>
 
@@ -3487,6 +3487,28 @@ function toU(kg){ return WU === 'lb' ? kg * LB : kg; }
 function fromU(v){ return WU === 'lb' ? v / LB : v; }
 // How the basics plan reads in a sentence: "press-ups and squats".
 function basicsText(){ const NICE = {pressup:'press-ups', squat:'squats'}; return (PLANS.min.ids || []).map(function(x){ return NICE[x] || (EX[x] ? EX[x].name.toLowerCase() : x); }).join(' and '); }
+// Every exercise Spark knows, grouped by kit, for the coach to build workouts from.
+function exListText(st){
+  const G = [['body','Bodyweight'],['band','Bands'],['free','Free weights'],['machine','Machines'],['plate','Plate-loaded'],['cable','Cables'],['cardio','Cardio machines']]; const by = {};
+  Object.keys(EX).forEach(function(id){ const x = EX[id]; if (!x || x.custom || !x.name) return; const k = EQUIP[id] || 'other'; (by[k] = by[k] || []).push(x.name); });
+  const own = Object.keys((st && st.customEx) || {}).filter(function(id){ const c = st.customEx[id]; return c && !c.deleted; }).map(function(id){ return st.customEx[id].name; });
+  const parts = G.filter(function(g){ return by[g[0]] && by[g[0]].length; }).map(function(g){ return g[1] + ': ' + by[g[0]].join(', '); });
+  if (own.length) parts.push('Their own: ' + own.join(', '));
+  return 'EXERCISE LIST (every exercise Spark knows, by kit; use these exact names in "exercises"): ' + parts.join('. ') + '.';
+}
+// Finds the exercise someone means from loose wording: "sit ups", "situps" and "Sit-ups" all match.
+function exByName(name, where){
+  const norm = function(x){ return String(x || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
+  const flat = function(x){ return norm(x).replace(/ /g, '').replace(/s$/, ''); };
+  const q = norm(name), qf = flat(name); if (!q) return null;
+  const fits = function(id){ const k = EQUIP[id]; if (where === 'home') return k !== 'machine' && k !== 'plate' && k !== 'cable' && k !== 'cardio' && homeNeeds(id) !== 'gym'; if (where === 'outside') return k === 'body' || k === 'band'; return true; };
+  let best = null, bs = 0;
+  Object.keys(EX).forEach(function(id){ const x = EX[id]; if (!x || !x.name || x.deleted) return; const n = norm(x.name), nf = flat(x.name); let sc = 0;
+    if (n === q || nf === qf) sc = 100; else if (nf.indexOf(qf) >= 0 && qf.length >= 4) sc = 60 - Math.min(30, nf.length - qf.length); else if (qf.indexOf(nf) >= 0 && nf.length >= 4) sc = 50 - Math.min(30, qf.length - nf.length);
+    else { const qw = q.split(' ').map(function(w){ return w.replace(/s$/, ''); }), nw = n.split(' ').map(function(w){ return w.replace(/s$/, ''); }); const hit = qw.filter(function(w){ return w.length > 2 && nw.indexOf(w) >= 0; }).length; if (hit && hit >= Math.min(2, qw.length)) sc = 20 + hit * 5 - Math.abs(nw.length - qw.length); }
+    if (sc > 0 && fits(id)) sc += 10; if (sc > bs) { bs = sc; best = id; } });
+  return bs >= 25 ? best : null;
+}
 function wt(kg){ return WU === 'lb' ? fmt(Math.round(kg * LB * 4) / 4) : fmt(kg); }
 function uu(unit){ return String(unit || '').replace(/^kg/, WU === 'lb' ? 'lbs' : 'kg'); }
 // Minutes moving, the same everywhere: from your first logged set, plus a couple for the warm-up before it.
@@ -3539,7 +3561,7 @@ const AI_SYSTEM = [
   'REPLY BUTTONS: offer 2 or 3 tappable replies you choose. Pick kinds only from the REPLY OPTIONS list. Write each label as the user speaking, 2 to 6 words, in their voice. Usually keep the draft reply options; add a general one only if it clearly helps. Never offer to start or launch a workout.',
   'You never mention being an AI, a model, Claude or Anthropic. You are simply Spark.',
   'ACTIONS: you can make changes in the app when the user clearly asks you to. Add "actions":[...] to your JSON using only these (keys exactly as written): '
-  + '{"do":"today","focus":["chest|back|shoulders|arms|legs|core|cardio|full", up to 2],"length":"short|full|plus"} set today’s workout (works on rest days and after they have trained too) · '
+  + '{"do":"today","focus":["chest|back|shoulders|arms|legs|core|cardio|full", up to 2],"length":"short|full|plus","where":"gym|home|outside","exercises":["exact names from EXERCISE LIST", ...]} set today’s workout (works on rest days and after they have trained too). "exercises" makes today exactly those exercises in that order · '
   + '{"do":"missed_today"} do the most recent missed session from the last few days today · {"do":"rest_today"} · {"do":"move_tomorrow"} · {"do":"home_today"} · {"do":"lighter_today"} · '
   + '{"do":"set_day","day":"Mon..Sun","type":"train|rest","focus":[...]} change their weekly routine from now on · {"do":"swap_days","a":"Tue","b":"Thu"} · {"do":"set_time","day":"Mon","time":"early|morning|lunch|afternoon|evening|late|flex"} · '
   + '{"do":"rename","name":"..."} · {"do":"units","to":"kg|lb"} · {"do":"session_length","minutes":10|20|35|45} · {"do":"rest_time","seconds":30-300} · {"do":"setting","name":"fidget|coach_line","on":true|false} · '
@@ -3548,6 +3570,7 @@ const AI_SYSTEM = [
   + '{"do":"add_exercise","name":"...","muscle":"chest|back|shoulders|arms|legs|core|cardio","measure":"weight|reps|time|distance","unit":"seconds|minutes","sets":n,"amount":n,"kit":"machine|plate|cardio|cable|free|body|other","today":true|false} save their own exercise that Spark doesn’t list (e.g. sled push, boxing bag), optionally adding it to today · '
   + 'during a workout only: {"do":"set_weight","weight":n} (in their units) · {"do":"set_reps","reps":n} · {"do":"add_set"} · {"do":"skip_exercise"} · {"do":"switch","to":"<exercise name>"}. '
   + 'Rules: include an action only when the user asked for that change or clearly agreed to it. For changes you are suggesting yourself, use REPLY BUTTONS instead. The app applies actions straight away and shows what changed with an Undo button, so write "text" in the past tense ("Done, today is now…"). If a request is unclear, ask one short question and include no action. If they ask for something the app cannot do (prices, credits, rewards, deleting history, logging workouts they did not do, anything outside Spark), say so kindly and plainly.',
+  'BUILDING A WORKOUT THEY ASKED FOR: when they describe the workout they want (named exercises, kit they have, body parts, where they are), build exactly that with "today" and an "exercises" list. Include every exercise they named, matched to the closest name in EXERCISE LIST (for example “sit ups” is Sit-ups, “press ups” is Press-ups). Turn general wishes into fitting exercises from the list: “something for arms with my bands” means band arm moves such as Band biceps curl and Band triceps pushdown. Use kit they say they have even if it is not in their saved home equipment, and add it with home_kit. Set "where" when they say where they are. Aim for 3 to 6 exercises; for a quick session keep it to their asks plus at most one more. Never quietly drop or replace something they asked for: if it is not in the list, say so and offer add_exercise. In "text", list the exercises you set, in order.',
   'OUTPUT: only JSON, no other text: {"text":"your message","replies":[{"kind":"<kind>","label":"<label>"}],"actions":[...]} (leave "actions" out when there is nothing to change) and, only when needed, "concern":"self|others|abuse" or "reason":"<why, when offering an adj_ change>".'
 ].join('\n\n');
 const aiPlain = function(t){ return String(t == null ? '' : t).replace(/[⁠]/g, '').replace(/ /g, ' ').replace(/\{name\}/g, ''); };
@@ -3619,7 +3642,7 @@ class Component extends DCLogic {
     const lightDay = ['short','min'].indexOf(sess.plan) >= 0;
     if (fromSaved && lightDay) e = Object.assign({}, e, {added:[]});
     // Your saved workout: on a full day, exactly your exercises in your order, whatever the gym answers were.
-    if (Array.isArray(e.ids) && e.ids.length && !lightDay) { const n = e.ids.filter(function(id){ return !!EX[id]; }); if (n.length) { const old = sess; const base = (old.sets && old.sets[0]) || 3;
+    if (Array.isArray(e.ids) && e.ids.length && (!lightDay || (e.exact && sess.plan !== 'min'))) { const n = e.ids.filter(function(id){ return !!EX[id]; }); if (n.length) { const old = sess; const base = (old.sets && old.sets[0]) || 3;
       const pick = function(f, def){ return n.map(function(id){ const j = old.ids.indexOf(id); return j >= 0 && Array.isArray(old[f]) && old[f].length === old.ids.length ? old[f][j] : def(id); }); };
       sess = Object.assign({}, old, {ids:n, pats: pick('pats', function(id){ return EX[id].pat || null; }), sets: pick('sets', function(id){ return EX[id].sets || base; }), done: n.map(function(){ return 0; }), kg: pick('kg', function(id){ return snapU(EX[id].kg || 0); }), reps: pick('reps', function(id){ return EX[id].reps; })});
       if (Array.isArray(old.prog)) sess.prog = pick('prog', function(){ return null; }); } }
@@ -3751,7 +3774,7 @@ class Component extends DCLogic {
     const w = this.pvWhereOf(st); const e0 = this.planEditsToday(st); const A = adjOn(st) ? st.adj : null; const pk = A && A.plan && ['short','full','plus'].indexOf(A.plan) >= 0 ? A.plan : this.origKey(st);
     const R = !(e0 && (!e0.where || e0.where === w)) ? this.routineFor(st, w) : null; const light = ['short','min'].indexOf(pk) >= 0;
     if (R) return {day:dkey(new Date()), where:w, plan:pk, ids:(R.ids || []).slice(), swaps:Object.assign({}, R.swaps || {}), removed:Object.assign({}, R.removed || {}), added: light ? [] : (R.added || []).slice(), order:(R.order || []).slice()};
-    return e0 && (!e0.where || e0.where === w) ? {day:e0.day, where:w, plan:pk, ids:(e0.ids || []).slice(), swaps:Object.assign({}, e0.swaps || {}), removed:Object.assign({}, e0.removed || {}), added:(e0.added || []).slice(), order:(e0.order || []).slice()} : {day:dkey(new Date()), where:w, plan:pk, swaps:{}, removed:{}, added:[], order:[]};
+    return e0 && (!e0.where || e0.where === w) ? {day:e0.day, where:w, plan:pk, exact: !!e0.exact, ids:(e0.ids || []).slice(), swaps:Object.assign({}, e0.swaps || {}), removed:Object.assign({}, e0.removed || {}), added:(e0.added || []).slice(), order:(e0.order || []).slice()} : {day:dkey(new Date()), where:w, plan:pk, swaps:{}, removed:{}, added:[], order:[]};
   }
   withHist(sess, st){ const self = this; sess = this.applyPlanEdits(sess, st); if (!sess.at) sess.at = Date.now(); if (!sess.startIds) sess.startIds = sess.ids.slice(); sess.kg = sess.ids.map(function(id){ return self.lastStart(st, id).kg; }); sess.reps = sess.ids.map(function(id){ return self.lastStart(st, id).reps; }); sess.rp = {}; sess.ids.forEach(function(id, k){ sess.rp[id] = sess.reps[k]; }); sess.prog = sess.ids.map(function(){ return null; }); return fitCardio(sess, (PLANS[sess.plan] || {}).mins); }
   coachInfo(st){
@@ -4048,7 +4071,24 @@ class Component extends DCLogic {
       return {ok: (label || ((doneNow ? 'Added ' : 'Today is now ') + fl(A.focus || foci))) + ', about ' + pl.mins + ' minutes.'};
     };
     switch (kind) {
-      case 'today': { const foci = focusList(a.focus); const plan = lenKey(a.length || a.minutes); if (!foci.length && !plan) return {no:'I wasn’t sure what to change today to.'}; return setToday(foci, plan); }
+      case 'today': {
+        let foci = focusList(a.focus); const plan = lenKey(a.length || a.minutes);
+        const W = {gym:'gym', home:'home', outside:'outside', outdoors:'outside'}[String(a.where || '').toLowerCase()] || null;
+        const asked = [].concat(a.exercises || []).map(function(x){ return String(x || '').trim(); }).filter(Boolean).slice(0, 10);
+        if (asked.length) {
+          const where = W || this.pvWhereOf(st); const ids = [], missing = [];
+          asked.forEach(function(nm){ const id = exByName(nm, where); if (id && ids.indexOf(id) < 0) ids.push(id); else if (!id) missing.push(nm); });
+          if (!ids.length) return {no:'I couldn’t find ' + asked.join(', ') + ' in Spark’s exercises.'};
+          if (mode === 'check') return {ok:'ok'};
+          if (!foci.length) { const ms = []; ids.forEach(function(id){ const m = muscleOf(EX[id].pat) || 'full'; if (ms.indexOf(m) < 0) ms.push(m); }); foci = ms.length <= 2 ? ms : ['full']; }
+          setToday(foci, plan || (ids.length <= 3 ? 'short' : null));
+          const c = this.S(); const A = adjOn(c) ? c.adj : null; const pk = A && A.plan ? A.plan : (plan || 'full');
+          this.set({pvWhere: where, planEdits:{day:dkey(new Date()), where:where, plan:pk, ids:ids.slice(), swaps:{}, removed:{}, added:[], order:ids.slice(), exact:true}, pvOpen:true});
+          const names = ids.map(function(id){ return EX[id].name.toLowerCase(); }); const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+          return {ok:(doneNow ? 'Added a ' : 'Today is now a ') + ({gym:'gym', home:'home', outside:'outside'}[where]) + ' workout: ' + list + '.' + (missing.length ? ' I couldn’t find ' + missing.join(', ') + ' in Spark’s exercises.' : '')};
+        }
+        if (W) this.set({pvWhere: W});
+        if (!foci.length && !plan) return W ? {ok:'Today is now a ' + W + ' workout.'} : {no:'I wasn’t sure what to change today to.'}; return setToday(foci, plan); }
       case 'missed_today': { const m = this.missedRecent(st); if (!m) return {no:'I couldn’t find a missed session from the last few days.'}; return setToday(m.focus, lenKey(a.length) || null, (doneNow ? 'Added ' : 'Today is now ') + (m.name === 'yesterday' ? 'yesterday’s' : m.dayName + '’s') + ' ' + fl(m.focus)); }
       case 'rest_today': this.applyAdj('adj_rest', 'you asked', {manual:true}); return {ok:'Today is now a rest day.'};
       case 'move_tomorrow': this.applyAdj('adj_slide', 'you asked', {manual:true}); return {ok:'Today’s session has moved to tomorrow. Today is a rest day.'};
@@ -4110,7 +4150,7 @@ class Component extends DCLogic {
   }
   runActions(list, mode){
     const self = this; const st0 = this.S();
-    const KEYS = ['exAvoid','exPrefs','ciPopSeen','customEx','planEdits','routines','userName','routine','week','adj','adjConflict','plan','dayOff','tomorrowPlanned','extraToday','doneToday','trainedToday','sess','checked','dayTimes','units','sessLen','restLen','stimOn','coachLineOn','homeKit','homeKitSaved','about','journal','screen'];
+    const KEYS = ['exAvoid','exPrefs','ciPopSeen','customEx','planEdits','routines','userName','routine','week','adj','adjConflict','plan','dayOff','tomorrowPlanned','extraToday','doneToday','trainedToday','sess','checked','dayTimes','units','sessLen','restLen','stimOn','coachLineOn','homeKit','homeKitSaved','about','journal','screen','pvWhere','pvOpen'];
     const snap = {}; KEYS.forEach(function(k){ snap[k] = st0[k] === undefined ? null : JSON.parse(JSON.stringify(st0[k])); });
     const done = [], fail = [], open = [];
     (Array.isArray(list) ? list : []).slice(0, 5).forEach(function(a){ let r = null; try { r = self.doAction(a, mode); } catch (e) { r = {no:'Something went wrong making that change.'}; }
@@ -4282,6 +4322,7 @@ class Component extends DCLogic {
     if (prefs.length || avoid.length) L.push('Exercise preferences: ' + (prefs.length ? 'prefers ' + prefs.join(', ') : '') + (prefs.length && avoid.length ? '; ' : '') + (avoid.length ? 'swapped away from ' + avoid.join(', ') : '') + '.');
     L.push('Kit preference at the gym: ' + ({machine:'machines', cable:'cables', free:'free weights', mix:'a mix'}[st.gear] || st.gear || 'a mix') + '. Rest between sets: ' + Math.round((st.restLen || 180) / 60) + ' minutes. Home equipment: ' + (st.homeKitSaved ? kitText(st.homeKit) : 'not told Spark yet') + '.');
     this.aboutLines(st).forEach(function(x){ L.push(x); });
+    L.push(exListText(st));
     const J = (st.journal || []).filter(function(j){ const t1 = jAt(j); return !t1 || dkey(new Date(t1)) < dkey(lastMon); }).slice(0, 30);
     if (J.length) L.push('OLDER JOURNAL ENTRIES (before last week, ' + (st.journal || []).length + ' entries in total), newest first:\n' + J.map(function(j){ return '- [' + aiPlain(whenOf(j)) + '] ' + aiPlain(j.text).slice(0, 500) + (j.tags && j.tags.length ? ' (tags: ' + j.tags.join(', ') + ')' : ''); }).join('\n'));
     else L.push('Older journal entries: none (this week and last week are listed above).');
@@ -4386,9 +4427,10 @@ class Component extends DCLogic {
       const cur = self.S();
       if (ai && ai.concern) return toSG(cur, ai.concern);
       let msg0 = ai && ai.text ? Object.assign({spark:true, src:'What you wrote'}, ai) : null;
-      if (msg0 && ai.actions && ai.actions.length) { const R = self.runActions(ai.actions, 'chat'); if (R.done.length || R.fail.length || R.open.length) { const m2 = self.actionMsg(R, ai.text, (ai.replies || []).filter(function(r){ return String(r[1]).indexOf('adj_') !== 0; })); msg0 = Object.assign({}, msg0, m2, {ai:true}); delete msg0.actions; } }
+      let acted = false;
+      if (msg0 && ai.actions && ai.actions.length) { const R = self.runActions(ai.actions, 'chat'); acted = R.done.length > 0; if (R.done.length || R.fail.length || R.open.length) { const keepR = (ai.replies || []).filter(function(r){ return String(r[1]).indexOf('adj_') !== 0 && ['missed_today','restyes','shortyes','lowmin','busymin'].indexOf(String(r[1])) < 0; }); const m2 = self.actionMsg(R, ai.text, keepR.length ? keepR : [['Perfect, thanks', 'bye'], ['Show my plan', 'open_plan']]); msg0 = Object.assign({}, msg0, m2, {ai:true}); if (!m2.replies) msg0.replies = keepR.length ? keepR : [['Perfect, thanks', 'bye'], ['Show my plan', 'open_plan']]; delete msg0.actions; } }
       if (msg0) delete msg0.actions;
-      if (msg0 && self.isRestToday(cur) && self.wantsToTrain(text) && !(msg0.replies || []).some(function(r){ return String(r[1]).indexOf('adj_') === 0; })) msg0 = Object.assign({}, msg0, {replies: self.restAddReplies(cur, text), adjReason: msg0.adjReason || 'you felt up for training'});
+      if (msg0 && !acted && self.isRestToday(self.S()) && self.wantsToTrain(text) && !(msg0.replies || []).some(function(r){ return String(r[1]).indexOf('adj_') === 0; })) msg0 = Object.assign({}, msg0, {replies: self.restAddReplies(cur, text), adjReason: msg0.adjReason || 'you felt up for training'});
       const msg = msg0 ? msg0 : {spark:true, err:true, retry:text, text:'I couldn’t get an answer from the AI just then. ' + ((ai && ai.fail) || cur.aiErr || 'Something went wrong.') + ' Tap Try again, or check AI coach in Settings.', replies:[['Try again', 'airetry']]};
       self.set({chat: cur.chat.concat([msg]), chatThinking:false}); self.scrollChat(); });
   }
@@ -4436,7 +4478,7 @@ class Component extends DCLogic {
     return chest ? {q:'Is there a bench free?', kind:'bench', opts:[[true,'Yes','I’ll grab it and some dumbbells'],[false,'No','Let’s work around it'],['over','It’s all a bit much','Keep it really simple today']]}
                  : {q:'Can you grab a pair of dumbbells?', kind:'db', opts:[[true,'Yes','Dumbbells it is'],[false,'No','Bodyweight only, then'],['over','It’s all a bit much','Keep it really simple today']]}; }
   needBench(st){ const e = st.env || {}; if (e.where !== 'gym' || !(e.busy >= 1)) return false; const p = planObj(st.plan, this.envFoci(st), gearOpts(st)); return p.ids.some(function(id){ return !EX[id].bw; }); }
-  envSteps(st){ const s = []; const pe = this.planEditsToday(st); const planned = !!(pe && (Object.keys(pe.swaps || {}).length || Object.keys(pe.removed || {}).length) && (st.env || {}).where && (!pe.where || pe.where === (st.env || {}).where)); if (!st.checked || st.envEnergy) s.push('energy'); if (!(adjOn(st) && st.adj.where && (st.env || {}).where === st.adj.where)) s.push('where'); s.push('space'); if ((st.env || {}).kit === 'equip' && !planned) s.push('kitlist'); if ((st.env || {}).where === 'gym' && !planned) s.push('gear'); s.push('noise', 'temp'); s.push('plan'); return s; }
+  envSteps(st){ const s = []; const pe = this.planEditsToday(st); const planned = !!(pe && (pe.exact || Object.keys(pe.swaps || {}).length || Object.keys(pe.removed || {}).length) && (st.env || {}).where && (!pe.where || pe.where === (st.env || {}).where)); if (!st.checked || st.envEnergy) s.push('energy'); if (!(adjOn(st) && st.adj.where && (st.env || {}).where === st.adj.where) && !(pe && pe.exact && pe.where && (st.env || {}).where === pe.where)) s.push('where'); s.push('space'); if ((st.env || {}).kit === 'equip' && !planned) s.push('kitlist'); if ((st.env || {}).where === 'gym' && !planned) s.push('gear'); s.push('noise', 'temp'); s.push('plan'); return s; }
   envPlan(st){
     // Coaching, not planning: read how today feels, then say how far to lower the bar.
     const e = st.env || {}; const v = st.vals || {};
@@ -4860,8 +4902,8 @@ class Component extends DCLogic {
     const nm = function(k){ const f = FOCUS.find(function(x){ return x[0] === k; }); return f ? f[1].toLowerCase() : k; };
     const done = !!(st.doneToday || st.trainedToday);
     const ms = !done && !named.length ? this.missedRecent(st) : null;
-    if (ms) return [['Do ' + (ms.name === 'yesterday' ? 'yesterday’s' : ms.dayName + '’s') + ' ' + focusLabel(ms.focus).toLowerCase(), 'missed_today'], ['Or a ' + nm(pick[0]) + ' workout', 'adj_add_' + pick[0]], ['Keep it as a rest day', 'adj_keep']];
-    return pick.map(function(k, i){ return [(i === 0 ? (done ? 'Yes, add another ' : 'Yes, add a ') : 'Or a ') + nm(k) + ' workout', 'adj_add_' + k]; }).concat([[done ? 'No, I’m done for today' : 'Keep it as a rest day', 'adj_keep']]);
+    if (ms) return [['Do ' + (ms.name === 'yesterday' ? 'yesterday’s' : ms.dayName + '’s') + ' ' + focusLabel(ms.focus).toLowerCase(), 'missed_today'], ['Or ' + (/^[aeiou]/i.test(nm(pick[0])) ? 'an ' : 'a ') + nm(pick[0]) + ' workout', 'adj_add_' + pick[0]], ['Keep it as a rest day', 'adj_keep']];
+    const an = function(w){ return /^[aeiou]/i.test(w) ? 'an ' : 'a '; }; return pick.map(function(k, i){ return [(i === 0 ? (done ? 'Yes, add another ' : 'Yes, add ' + an(nm(k))) : 'Or ' + an(nm(k))) + nm(k) + ' workout', 'adj_add_' + k]; }).concat([[done ? 'No, I’m done for today' : 'Keep it as a rest day', 'adj_keep']]);
   }
   wantsToTrain(text){ const t = String(text || '').toLowerCase().replace(/[’']/g, "'");
     if (/\b(don'?t|do not|not|no|never)\s+(really\s+)?(want|wanna|fancy|feel like|up for|keen)\b/.test(t)) return false;
@@ -4898,7 +4940,8 @@ class Component extends DCLogic {
     // Check-in finished. If today was already adjusted in a chat, the check-in never silently undoes it.
     const st = this.S(); const rec = this.rec(v);
     if (!adjOn(st)) return {plan:rec, dayOff:false};
-    const A = st.adj; const rRec = ADJ_RANK[rec] != null ? ADJ_RANK[rec] : 4; const rAdj = adjRank(A);
+    const A = st.adj; if (A.manual && !A.rest) return {dayOff:false}; /* you asked for this workout: a check-in never quietly changes it */
+    const rRec = ADJ_RANK[rec] != null ? ADJ_RANK[rec] : 4; const rAdj = adjRank(A);
     if (A.type !== 'focus' && rRec > rAdj) return {adjConflict:{rec:rec, at:Date.now()}};
     if (rRec < rAdj && !A.rest) return (A.type === 'add' || A.type === 'focus') ? {plan:rec, dayOff:false, adj:Object.assign({}, A, {plan:rec}), adjConflict:null} : {plan:rec, dayOff:false, adj:null, adjConflict:null};
     return {};
@@ -6876,9 +6919,9 @@ class Component extends DCLogic {
       tip:{kind:tipRow[0], text:tipRow[1]}, nextTip:function(){ self.set({tipIdx:(self.S().tipIdx || 0) + 1}); },
       ciAskOn: !!st.ciAsk,
       ciAskDo:function(){ self.set({ciAsk:false, screen:'checkin', checkStep:0, ciThenStart:true, back:'today'}); },
-      ciAskSkip:function(){ const v = {energy:5, mood:4, stress:1, motiv:5}; const cp = self.ciPatch(v); const pe = self.planEditsToday(self.S()); if (pe && (Object.keys(pe.swaps || {}).length || Object.keys(pe.removed || {}).length)) delete cp.plan; /* you've already planned today: skipping keeps it */ self.set(Object.assign({ciAsk:false, checked:true, vals:v, ciAssumed:true}, cp, self.ciLogPatch(v, true))); self.renderVals().startWorkout(); },
+      ciAskSkip:function(){ const v = {energy:5, mood:4, stress:1, motiv:5}; const cp = self.ciPatch(v); const pe = self.planEditsToday(self.S()); if (pe && (pe.exact || Object.keys(pe.swaps || {}).length || Object.keys(pe.removed || {}).length)) delete cp.plan; /* you've already planned today: skipping keeps it */ self.set(Object.assign({ciAsk:false, checked:true, vals:v, ciAssumed:true}, cp, self.ciLogPatch(v, true))); self.renderVals().startWorkout(); },
       ciAskClose:function(){ self.set({ciAsk:false}); },
-      startWorkout:function(){ const cur = self.S(); if (self.inProgress(cur)) return self.set({screen:'active', back:'today', resting:false}); if (!cur.checked) return self.set({ciAsk:true}); if (adjOn(cur) && cur.adj.plan === 'walk') return self.set({plan:'walk', screen:'prep', back:'today'}); if (adjOn(cur) && cur.adj.plan === 'min') return self.startEnv('mini'); if (adjOn(cur) && cur.adj.where === 'home') return beginEnv({env:{where:'home'}}); beginEnv(); },
+      startWorkout:function(){ const cur = self.S(); if (self.inProgress(cur)) return self.set({screen:'active', back:'today', resting:false}); if (!cur.checked) return self.set({ciAsk:true}); if (adjOn(cur) && cur.adj.plan === 'walk') return self.set({plan:'walk', screen:'prep', back:'today'}); if (adjOn(cur) && cur.adj.plan === 'min') return self.startEnv('mini'); if (adjOn(cur) && cur.adj.where === 'home') return beginEnv({env:{where:'home'}}); const pe0 = self.planEditsToday(cur); if (pe0 && pe0.exact && pe0.where) return beginEnv({env:{where:pe0.where}}); beginEnv(); },
       extraWorkout:function(){ const cur = self.S(); beginEnv({extraToday:true, dayOff:false, plan: cur.checked ? self.rec(cur.vals) : 'full'}); },
       env:Object.assign(env, {qSize:'32px'}), ep:ep,
       calmWorkout: !st.calmFrom, calmOther: !!st.calmFrom, calmAd: !!st.calmFromAd && !st.calmFrom, calmAdCls: st.calmFromAd && !st.calmFrom ? 'ad-scr' : '',
