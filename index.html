@@ -88,6 +88,7 @@ button:not(:disabled):active{transform:scale(.975);transition:transform .1s ease
 .link{appearance:none;border:0;background:none;cursor:pointer;font:inherit;font-weight:500;font-size:14px;color:#A1A1AA;min-height:44px;padding:0 4px;display:inline-flex;align-items:center;gap:4px}
 .chip{appearance:none;cursor:pointer;font:inherit;font-weight:500;font-size:14px;min-height:42px;padding:0 18px;border-radius:999px;background:transparent;color:#D4D4D8;border:1.5px solid #4A4B53;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .chip.on{background:#F5F5F2;color:#111214;border-color:#F5F5F2}
+.len-chip{flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:60px;line-height:1.2;white-space:nowrap}.len-sub{font-size:13px;font-weight:600;opacity:.7}.len-chip.on{background:#DDF58B;border-color:#DDF58B;color:#111214}
 .dc{appearance:none;border:0;padding:0;font:inherit;color:inherit;background:transparent}
 button.dc{cursor:default}
 button.dc.d-tap{cursor:pointer}
@@ -1419,7 +1420,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
   <div style="padding: 0 20px">
     <sc-if value="{{prepIsWorkout}}" hint-placeholder-val="{{ true }}">
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px" role="group" aria-label="Session length">
-      <sc-for list="{{planOpts}}" as="o" hint-placeholder-count="4"><button class="chip {{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="justify-content: center">{{o.label}}</button></sc-for>
+      <sc-for list="{{planOpts}}" as="o" hint-placeholder-count="4"><button class="chip len-chip {{o.cls}}" aria-pressed="{{o.on}}" aria-label="{{o.label}}" onClick="{{o.pick}}"><span>{{o.name}}</span><span class="len-sub">{{o.mins}}</span></button></sc-for>
     </div>
     </sc-if>
     <sc-if value="{{prepGymTip}}" hint-placeholder-val="{{ true }}">
@@ -2062,7 +2063,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 267</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 268</p>
 </div>
 </sc-if>
 
@@ -2871,7 +2872,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
       <button class="edge wk-row " style="--c: #B7A6F6" tabindex="-1">
         <span class="wk-glow"></span>
         <span class="wk-date"><span class="wk-d">Thu</span><span class="d wk-n">8</span></span>
-        <span style="flex: 1; min-width: 0"><span class="row" style="gap: 8px"><span style="font-weight: 600; font-size: 17px">Arms and&nbsp;shoulders</span></span><span style="display: block; font-size: 14px; margin-top: 3px"><span class="wk-type">Short session</span><span class="mut">, 20&nbsp;mins, 09:00</span></span></span>
+        <span style="flex: 1; min-width: 0"><span class="row" style="gap: 8px"><span style="font-weight: 600; font-size: 17px">Arms and&nbsp;shoulders</span></span><span style="display: block; font-size: 14px; margin-top: 3px"><span class="wk-type">Shorter session</span><span class="mut">, 20&nbsp;mins, 09:00</span></span></span>
         <span class="wk-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
       </button>
       <button class="edge wk-row is-rest" style="--c: #A1A1AA" tabindex="-1">
@@ -3575,9 +3576,9 @@ function gearOpts(st){ st = st || {}; const e = st.env || {}; const w = e.where 
 const PLANS = {
   full:{key:'full',label:'Full',title:'Upper body',mins:35,ids:['chest','shoulder','pulldown','triceps'],sets:3},
   short:{key:'short',label:'Shorter',title:'Quick upper body',mins:20,ids:['chest','shoulder','pulldown'],sets:2},
-  plus:{key:'plus',label:'Extra',title:'Upper body plus',mins:45,ids:['chest','shoulder','pulldown','triceps','dbrow'],sets:4},
+  plus:{key:'plus',label:'Longer',title:'Upper body plus',mins:45,ids:['chest','shoulder','pulldown','triceps','dbrow'],sets:4},
   stretch:{key:'stretch',label:'Stretch',title:'Gentle stretch',mins:8,ids:['catcow','hipflex','chestopen'],sets:1},
-  min:{key:'min',label:'Minimum',title:'Just the basics',mins:8,ids:['pressup','squat'],sets:1},
+  min:{key:'min',label:'Just the basics',title:'Just the basics',mins:8,ids:['pressup','squat'],sets:1},
   walk:{key:'walk',label:'Walk',title:'Easy walk',mins:10,ids:['walk'],sets:1}
 };
 const SWAPQ = {
@@ -3669,7 +3670,7 @@ const STYLES = [
 const ROUTINE_T = {
   rest:{title:'Rest day',sub:'Recovery counts too',st:'background: #1C1D21; color: #F5F5F2'},
   walk:{title:'Walk',sub:'20 minutes, anywhere',st:'background: #A6D8FA; color: #111214'},
-  short:{title:'Short session',sub:'Quick upper body, 20 mins',st:'background: #B7A6F6; color: #111214'},
+  short:{title:'Shorter session',sub:'Quick upper body, 20 mins',st:'background: #B7A6F6; color: #111214'},
   full:{title:'Full session',sub:'Upper body, 35 mins',st:'background: #DDF58B; color: #111214'},
   plus:{title:'Longer session',sub:'45 minutes',st:'background: #DDF58B; color: #111214'},
   min:{title:'Just the basics',sub:'About 8 minutes',st:'background: #A6D8FA; color: #111214'}
@@ -5837,7 +5838,7 @@ class Component extends DCLogic {
   aiWorkout(st){
     const s = st.sess; if (!s) return 'No workout in progress.';
     const i = s.cur; const ex = EX[s.ids[i]];
-    const L = ['Workout in progress: ' + (focusLabel(this.envFoci(st)) || 'workout') + ', ' + PLANS[s.plan].label.toLowerCase() + ' session.',
+    const L = ['Workout in progress: ' + (focusLabel(this.envFoci(st)) || 'workout') + ', ' + (s.plan === 'min' ? 'just the basics' : PLANS[s.plan].label.toLowerCase() + ' session') + '.',
       'Right now: exercise ' + (i + 1) + ' of ' + s.ids.length + ', ' + ex.name + ' (' + (KIT_LABEL[EQUIP[s.ids[i]]] || 'kit') + '), set ' + Math.min(s.done[i] + 1, s.sets[i]) + ' of ' + s.sets[i] + ', ' + (ex.bw ? s.reps[i] + ' ' + (ex.repUnit || 'reps') : wt(s.kg[i]) + ' ' + uu(ex.unit) + ' × ' + s.reps[i]) + '.',
       'Today’s plan: ' + s.ids.map(function(id, k){ const x = EX[id]; return x.name + ' ' + (x.bw ? s.reps[k] + ' ' + (x.repUnit || 'reps') : wt(s.kg[k]) + ' ' + uu(x.unit) + ' × ' + s.reps[k]) + ' (' + s.done[k] + '/' + s.sets[k] + ' sets done)'; }).join('; ') + '.',
       'Adapted so far today: ' + (s.adapted || 0) + ' times. Personal bests today: ' + ((s.pbs || []).map(function(p){ return p.name; }).join(', ') || 'none yet') + '.'];
@@ -6695,7 +6696,7 @@ class Component extends DCLogic {
       const ex = EX[id];
       return {name:ex.name, ph:PHS[i % 3], detail: plan.sets + (plan.sets === 1 ? ' set of ' : ' sets of ') + ex.reps + (ex.repUnit ? ' ' + ex.repUnit : ' reps') + (ex.bw ? '' : ', ' + wt(ex.kg) + ' ' + uu(ex.unit))};
     });
-    const planOpts = ['plus','full','short','min'].map(function(k){ const on = st.plan === k; return {label:PLANS[k].label + ' ' + PLANS[k].mins + 'm', on:on, cls: on ? 'on' : '', pick:function(){ self.set({plan:k}); }}; });
+    const planOpts = ['plus','full','short','min'].map(function(k){ const on = st.plan === k; return {label:PLANS[k].label + ', ' + PLANS[k].mins + ' minutes', name:PLANS[k].label, mins:PLANS[k].mins + ' mins', on:on, cls: on ? 'on' : '', pick:function(){ self.set({plan:k}); }}; });
 
     // Active
     let act = {prog:{on:false},nameLines:[],showRing:false,showPills:false,setNow:1,setOf:1,ringDash:'',lastLine:'',setPills:[],repTitle:'Reps',nextTitle:'',nextSub:'',primaryCls:'b-lime',primaryIcSt:'',primaryIc:'',pos:1,count:1,bars:[],ex:{name:'',areaText:''},cues:[],setBolts:[],setLine:'',hasKg:false,kg:'',unit:'',reps:0,repUnit:'reps',primary:null,primaryLabel:'',gridCols:'minmax(0, 1fr)'};
@@ -7129,7 +7130,7 @@ class Component extends DCLogic {
       const t = ROUTINE_T[d.t] || ROUTINE_T.full;
       const tm = prefTimeObj(st, d.d);
       const fl = d.t !== 'rest' ? focusLabel(d.focus) : '';
-      const todayPlan = d.today && d.t !== 'rest' && PLANS[st.plan] && st.plan !== d.t ? (st.plan === 'short' ? 'Shorter version' : st.plan === 'min' ? 'Just the basics' : st.plan === 'plus' ? 'Extra session' : t.title) + ', ' + PLANS[st.plan].mins + ' mins' : '';
+      const todayPlan = d.today && d.t !== 'rest' && PLANS[st.plan] && st.plan !== d.t ? (st.plan === 'short' ? 'Shorter session' : st.plan === 'min' ? 'Just the basics' : st.plan === 'plus' ? 'Longer session' : st.plan === 'full' ? 'Full session' : t.title) + ', ' + PLANS[st.plan].mins + ' mins' : '';
       const COL = {rest:'#A1A1AA', walk:'#A6D8FA', short:'#B7A6F6', full:'#DDF58B', plus:'#DDF58B', min:'#A6D8FA'};
       const typeKey = d.today && todayPlan ? st.plan : d.t;
       const typeTxt = todayPlan ? todayPlan.split(',')[0] : (fl ? t.title : '');
@@ -7704,7 +7705,7 @@ class Component extends DCLogic {
       saveSession:function(){
         const cur = self.S(); const s = cur.sess; if (!s) return self.go('journal');
         const logged = s.done.reduce(function(a, b){ return a + b; }, 0);
-        const tags = [PLANS[s.plan].label + ' session'];
+        const tags = [s.plan === 'min' ? 'Just the basics' : s.plan === 'full' ? 'Full workout' : PLANS[s.plan].label + ' session'];
         if (s.adapted) tags.push('Adapted');
         const f = FEELS.find(function(x){ return x[0] === cur.feel; }); if (f) tags.push(f[1]);
         const text = cur.note && cur.note.trim() ? cur.note.trim() : (logged + ' sets logged' + (s.adapted ? ', adapted ' + s.adapted + (s.adapted === 1 ? ' time' : ' times') : '') + '. Showed up and moved.');
