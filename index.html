@@ -461,8 +461,8 @@ button.dc.d-tap{cursor:pointer}
 .fs:not(.cm-side).fs-ghost>*{animation:cmOut .28s cubic-bezier(.4,0,.6,1) both!important}
 @keyframes cmIn{from{transform:translateX(104%)}to{transform:none}}
 @keyframes cmOut{from{transform:none}to{transform:translateX(104%)}}
-.set-ring-wrap{flex:1 1 0;min-height:140px;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 0 0}
-.set-ring{position:relative;width:clamp(124px,min(calc(100cqh - 16px),60cqw),180px);aspect-ratio:1;flex:none;container-type:inline-size}
+.set-ring-wrap{flex:1 1 0;min-height:112px;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 0 0}
+.set-ring{position:relative;width:clamp(100px,min(calc(100cqh - 16px),60cqw),180px);aspect-ratio:1;flex:none;container-type:inline-size}
 .set-ring .n9{font-size:33cqw!important}
 .ws-gated .set-ring-wrap{min-height:0;padding:4px 0 0}
 .ws-gated .set-ring{width:clamp(76px,min(calc(100cqh - 8px),74cqw),250px)}
@@ -503,6 +503,8 @@ button.dc.d-tap{cursor:pointer}
 .set-pill:active{transform:scale(.95);background:rgba(245,245,242,.16)}
 .ws-adapt{appearance:none;border:0;cursor:pointer;font:inherit;margin-top:10px;min-height:50px;width:100%;border-radius:999px;background:transparent;color:#B7A6F6;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 0 0 1.5px #3A3B42}
 .ws-dock{position:sticky;bottom:0;margin:0 -18px -28px;padding:18px 18px 22px;z-index:5}
+@media (max-height:750px){.ws section.rise.edge{padding-top:16px!important;padding-bottom:14px!important;margin-top:10px!important}.ws h1.d{font-size:30px!important}.set-ring-wrap{min-height:84px!important;padding-top:4px!important}.numtile > span:nth-child(2){height:46px!important}.numtile .rep-n,.numtile .kg-in{font-size:44px!important}.numbtn{height:38px!important}.ws-dock .btn.full{min-height:60px!important}.set-gate .set-pill{height:38px!important}}
+@media (max-height:860px){.ws-dock{padding:12px 18px 14px}.ws-dock .btn.full{min-height:66px!important}.numtile{padding:12px 14px;gap:4px;border-radius:24px}.numbtn{height:42px}.set-ring-wrap{min-height:96px;padding-top:6px}}
 .ws.resting .ws-adapt{color:#A6D8FA;box-shadow:inset 0 0 0 1.5px rgba(166,216,250,.25)}
 @keyframes restWave{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.5}}
 .rest-wave{transform-box:fill-box;transform-origin:center;animation:restWave 5s ease-in-out infinite}
@@ -1558,7 +1560,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
         <span class="row" style="justify-content: center; flex-wrap: wrap; gap: 6px; min-width: 0"><span class="tag kit-tag" style="background: rgba(17,18,20,.55); color: #DDF58B"><span class="kt-a">{{act.kitLabel}}</span><span class="kt-b" aria-hidden="true">New personal best</span></span></span>
         <button class="ic-btn" onClick="{{act.menuToggle}}" aria-haspopup="dialog" aria-expanded="{{act.menuAria}}" aria-label="Exercise options"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
       </div>
-      <h1 class="d" style="font-size: 34px; margin-top: 16px; text-align: center; text-wrap: balance" aria-label="{{act.ex.name}}"><sc-for list="{{act.nameLines}}" as="nl" hint-placeholder-count="2"><span style="display: block">{{nl.t}}</span></sc-for></h1>
+      <h1 class="d" style="font-size: 34px; margin-top: 6px; text-align: center; text-wrap: balance" aria-label="{{act.ex.name}}"><sc-for list="{{act.nameLines}}" as="nl" hint-placeholder-count="2"><span style="display: block">{{nl.t}}</span></sc-for></h1>
       <sc-if value="{{act.warmOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #C9C9CF; text-align: center; text-wrap: balance">{{act.warmLine}}</p></sc-if>
       <sc-if value="{{act.showRing}}" hint-placeholder-val="{{ true }}"><div class="set-ring-wrap">
         <div class="set-ring">
@@ -1662,7 +1664,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
       </section>
       </sc-if>
 
-      <div class="rs-next" aria-live="polite"><span class="rs-next-k">{{rest.nextK}}</span><span class="rs-next-t">{{rest.upTitle}}</span><span class="rs-next-s">{{rest.upSub}}</span></div>
+      <div class="rs-next" aria-live="polite"><span class="rs-next-k">{{rest.nextK}}</span><span class="rs-next-t">{{rest.upTitle}}</span></div>
     </div>
     </sc-if>
 
@@ -2131,7 +2133,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 283</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 285</p>
 </div>
 </sc-if>
 
@@ -2843,7 +2845,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
           <button class="rs-sw on" tabindex="-1">Dial</button><button class="rs-sw " tabindex="-1">Flow</button><button class="rs-sw " tabindex="-1">Breathe</button>
         </div>
       </section>
-      <div class="rs-next"><span class="rs-next-k">Up next</span><span class="rs-next-t">Set 2&nbsp;of 3</span><span class="rs-next-s">Chest press machine · 47.5&nbsp;kg&nbsp;×&nbsp;10</span></div>
+      <div class="rs-next"><span class="rs-next-k">Up next</span><span class="rs-next-t">Set 2&nbsp;of 3</span></div>
     </div>
 </div></sc-if>
         <sc-if value="{{tour.mRest}}" hint-placeholder-val="{{ false }}"><div class="tm-screen" data-anchor="bottom" style="padding: 22px 0 20px">
@@ -6189,8 +6191,15 @@ class Component extends DCLogic {
   buzz(ms){ try { if (this.S().haptics && typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 
   // ---- Reset: Dial, Flow and Breathe between sets (direct DOM, no re-render per frame)
+  iosTick(n){
+    try { let l = document.getElementById('sp-hap');
+      if (!l) { l = document.createElement('label'); l.id = 'sp-hap'; l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+        const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1; l.appendChild(i); l.addEventListener('click', function(e){ e.stopPropagation(); }); document.body.appendChild(l); }
+      for (let k = 0; k < (n || 1); k++) setTimeout(function(){ l.click(); }, k * 55); } catch (e) {}
+  }
   resetFx(kind){
     const st = this.S();
+    if (st.haptics && typeof navigator !== 'undefined' && !navigator.vibrate && /iP(hone|od|ad)|Macintosh/.test(navigator.userAgent || '') && 'ontouchend' in document) { this.iosTick(kind === 'strong' ? 3 : kind === 'win' ? 4 : kind === 'end' ? 2 : 1); }
     try {
       if (st.haptics && typeof navigator !== 'undefined' && navigator.vibrate) {
         const firm = st.resetFeel === 'firm'; const f = firm ? 2 : 1;
@@ -6941,14 +6950,14 @@ class Component extends DCLogic {
         setBolts:bolts.slice().reverse(), setLine: allDone ? 'All sets done' : 'Set ' + (s.done[i] + 1) + ' of ' + s.sets[i],
         hasKg:!ex.bw, kg:wt(s.kg[i]), unit:uu(ex.unit || ''), reps:s.reps[i], repUnit:ex.repUnit || 'reps',
         gridCols: ex.bw ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
-        warmOn: !allDone && s.done[i] === 0 && ex.pat !== 'cardio' && !ex.assist, warmLine: ex.bw ? 'Warm up first: 2 or 3 easy, short sets. They aren’t logged.' : 'Warm up first: 2 or 3 light, short sets. They aren’t logged.',
+        warmOn: !allDone && s.done[i] === 0 && ex.pat !== 'cardio' && !ex.assist, warmLine: 'Remember to warm up',
         prog: (function(){
           const id = s.ids[i]; const L = self.lastStart(st, id);
           const asked = s.prog && s.prog[i];
           const off = {on:false, hasBtns:false, when:'', text:'', a:null, b:null, aLabel:'', bLabel:'', aSt:'', bSt:''};
           if (s.done[i] > 0 || asked || ex.assist) return off; /* once you've chosen, the card gives way to the set ring */
           // Warm-up first, every exercise (not cardio): light sets that aren't logged.
-          const warm = ex.pat === 'cardio' ? '' : (ex.bw ? 'Don’t forget to warm up: 2 or 3 easy, short sets first. They aren’t logged. ' : 'Don’t forget to warm up: 2 or 3 light, short sets first. They aren’t logged. ');
+          const warm = ex.pat === 'cardio' ? '' : 'Remember to warm up. ';
           if (!s.prog) return off;
           if (L.first) return ex.pat === 'cardio' ? off : {on:true, hasBtns:true, hasB:false, pending:true, when:'Before you start', text:'First time on this one, so start light and see how it feels.', a:function(){ const cur = self.S(); const ns = clone(cur.sess); ns.prog[i] = 'first'; self.set({sess:ns, toast:''}); }, aLabel:'Do my first set', aSt:'background: #DDF58B; color: #111214', b:null, bLabel:'', bSt:''};
           const v = st.vals || {};
@@ -7691,7 +7700,7 @@ class Component extends DCLogic {
       stimOn:st.stimOn, stimCls: st.stimOn ? 'on' : '', toggleStim:function(){ self.set({stimOn:!self.S().stimOn}); },
       rsFeelOn: !!(st.stimOn && st.haptics), rsSoundRow: !!(st.stimOn && !st.quiet), rsSoundOn: !!st.resetSound, rsSoundCls: st.resetSound ? 'on' : '', toggleRsSound:function(){ const on = !self.S().resetSound; self.set({resetSound:on}); if (on) self.resetClick(); },
       rsFeelOpts: [['soft','Soft'],['firm','Firm']].map(function(o){ const on = (st.resetFeel === 'firm' ? 'firm' : 'soft') === o[0]; return {label:o[1], on:on, cls: on ? 'on' : '', pick:function(){ self.set({resetFeel:o[0]}); try { if (navigator.vibrate && self.S().haptics) navigator.vibrate(o[0] === 'firm' ? 16 : 7); } catch (e) {} }}; }),
-      haptics:st.haptics, hapCls: st.haptics ? 'on' : '', toggleHaptics:function(){ self.set({haptics:!self.S().haptics}); },
+      haptics:st.haptics, hapCls: st.haptics ? 'on' : '', toggleHaptics:function(){ const on = !self.S().haptics; self.set({haptics:on}); if (on) { try { if (navigator.vibrate) navigator.vibrate(140); else self.iosTick(2); } catch (e) {} } },
       homeKitOpts: HOME_KIT.map(function(k){ const on = (st.homeKit || []).indexOf(k[0]) >= 0; return {label:k[1], on:on, cls: on ? 'on' : '', pick:function(){ const cur = self.S(); const p0 = (cur.homeKit || []).slice(); const at = p0.indexOf(k[0]); if (at >= 0) p0.splice(at, 1); else p0.push(k[0]); self.set({homeKit:p0, homeKitSaved:true}); }}; }),
       nameEditing: !!st.nameEdit, nameNotEditing: !st.nameEdit, nameEditDraft: st.nameEditDraft == null ? (st.userName || '') : st.nameEditDraft,
       nameEditOpen:function(){ self.set({nameEdit:true, nameEditDraft: self.S().userName || ''}); setTimeout(function(){ try { const el = document.getElementById('sp-name-edit'); if (el) { el.focus(); el.select(); } } catch (e) {} }, 60); },
