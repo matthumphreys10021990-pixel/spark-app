@@ -704,11 +704,11 @@ button.dc.d-tap{cursor:pointer}
 .rs-ring-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .rs-lbl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A6D8FA;transition:color .9s ease}
 .rs-num{font-size:44px;margin-top:2px}
-.rs-panel{position:relative;flex:1 1 0;min-height:300px;display:flex;flex-direction:column;border-radius:34px;background:linear-gradient(180deg,#132332 0%,#0E1B26 100%);box-shadow:inset 0 0 0 1px rgba(166,216,250,.08),inset 0 1px 0 rgba(255,255,255,.04);padding:16px 14px 14px;overflow:hidden;transition:opacity 1.1s ease,filter 1.1s ease}
+.rs-panel{position:relative;flex:1 1 0;min-height:auto;overflow:clip;display:flex;flex-direction:column;border-radius:34px;background:linear-gradient(180deg,#132332 0%,#0E1B26 100%);box-shadow:inset 0 0 0 1px rgba(166,216,250,.08),inset 0 1px 0 rgba(255,255,255,.04);padding:16px 14px 14px;transition:opacity 1.1s ease,filter 1.1s ease}
 .rs-head{display:flex;justify-content:center;align-items:baseline;padding:2px 8px;text-align:center}
 .rs-kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A6D8FA}
 .rs-tag{font-size:13px;font-weight:600;color:#9FB7C9}
-.rs-tool{position:relative;flex:1 1 0;min-height:190px;display:flex;align-items:center;justify-content:center;margin:6px 0 2px}
+.rs-tool{position:relative;flex:1 1 0;min-height:160px;display:flex;align-items:center;justify-content:center;margin:6px 0 2px}
 .rs-hint{text-align:center;font-size:12.5px;color:#7F98AB;min-height:17px;margin:0 0 10px}
 .rs-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(5,12,18,.55);border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1px rgba(166,216,250,.06)}
 .rs-sw{appearance:none;border:0;background:transparent;color:#9FB7C9;font:inherit;font-weight:600;font-size:14px;min-height:40px;border-radius:999px;cursor:pointer;transition:background-color .25s ease,color .25s ease}
@@ -758,23 +758,28 @@ button.dc.d-tap{cursor:pointer}
 .rs-pulse{appearance:none;border:0;background:transparent;cursor:pointer;position:relative;flex:none;width:220px;height:220px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;font:inherit}
 .rs-pulse:focus-visible{outline:3px solid rgba(166,216,250,.6);outline-offset:2px}
 .rs-halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(183,166,246,.24),rgba(166,216,250,.08) 62%,rgba(166,216,250,0));animation:rsHalo 10s ease-in-out infinite}
-.rs-orb{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#C4E4FA 0%,#9ECDF0 30%,#8DA9E6 62%,#8C7FD6 100%);box-shadow:0 0 44px rgba(166,216,250,.30),inset 0 -14px 30px rgba(60,50,140,.35),inset 0 2px 2px rgba(255,255,255,.25);opacity:.92;transform:scale(.62);animation:rsOrb 10s ease-in-out infinite}
-.rs-pl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:16px;letter-spacing:-0.01em;color:#0C1822;pointer-events:none}
+.rs-orb{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 38% 30%,#C4E4FA 0%,#9ECDF0 30%,#8DA9E6 62%,#8C7FD6 100%);box-shadow:0 0 44px rgba(166,216,250,.30),inset 0 -14px 30px rgba(60,50,140,.35),inset 0 2px 2px rgba(255,255,255,.25);opacity:.92;transform:scale(.66);animation:rsOrb 10s ease-in-out infinite}
+.rs-pl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:min(7.2cqw,17px);letter-spacing:-0.01em;color:#0C1822;pointer-events:none;white-space:nowrap}
+.rs-pulse{container-type:inline-size}
+.rs-pls{position:absolute;inset:0;pointer-events:none;transform:scale(.8);animation:rsPls 10s ease-in-out infinite}
+@keyframes rsPls{0%{transform:scale(.8)}40%{transform:scale(1)}100%{transform:scale(.8)}}
+.rm .rs-pls{animation:none;transform:scale(.9)}
+@media (prefers-reduced-motion: reduce){.rs-pls{animation:none;transform:scale(.9)}}
 .rs-pl-in{animation:rsIn 10s ease-in-out infinite}
 .rs-pl-out{opacity:0;animation:rsOut 10s ease-in-out infinite}
 .rs-pl-pause{opacity:0;color:#E6F3FD}
-.rs-pulse.paused .rs-orb,.rs-pulse.paused .rs-halo,.rs-pulse.paused .rs-pl-in,.rs-pulse.paused .rs-pl-out{animation-play-state:paused}
+.rs-pulse.paused .rs-orb,.rs-pulse.paused .rs-halo,.rs-pulse.paused .rs-pls,.rs-pulse.paused .rs-pl-in,.rs-pulse.paused .rs-pl-out{animation-play-state:paused}
 .rs-pulse.paused .rs-orb{opacity:.35}
 .rs-pulse.paused .rs-pl-in,.rs-pulse.paused .rs-pl-out{opacity:0!important}
 .rs-pulse.paused .rs-pl-pause{opacity:1}
-@keyframes rsOrb{0%{transform:scale(.62)}40%{transform:scale(1)}100%{transform:scale(.62)}}
+@keyframes rsOrb{0%{transform:scale(.66)}40%{transform:scale(1)}100%{transform:scale(.66)}}
 @keyframes rsHalo{0%{opacity:.45;transform:scale(.86)}40%{opacity:1;transform:scale(1)}100%{opacity:.45;transform:scale(.86)}}
 @keyframes rsIn{0%{opacity:0}6%{opacity:1}29%{opacity:1}36%{opacity:0}100%{opacity:0}}
 @keyframes rsOut{0%{opacity:0}43%{opacity:0}51%{opacity:1}86%{opacity:1}94%{opacity:0}100%{opacity:0}}
 .rm .rs-orb{animation:none;transform:scale(.8)}
 .rm .rs-halo{animation:none;opacity:.7}
 @media (prefers-reduced-motion: reduce){.rs-orb{animation:none;transform:scale(.8)}.rs-halo{animation:none;opacity:.7}.btn.rs-go{animation:none}}
-@media (max-height: 780px){.rs-stage{gap:8px;margin-top:6px}.rs-ring{width:100px;height:100px}.rs-num{font-size:30px}.rs-lbl{font-size:10.5px}.rs-panel{min-height:194px;padding:12px 12px 10px}.rs-tool{min-height:112px;margin:2px 0}.rs-hint{margin-bottom:6px}.rs-sw{min-height:36px}.rs-badge{height:24px;font-size:12px}.rs-next-t{font-size:16px}.rs-plain .rs-ring{width:180px;height:180px;margin:0 calc((100% - 180px) / 2)}.rs-plain .rs-num{font-size:52px}}
+@media (max-height: 780px){.rs-stage{gap:8px;margin-top:6px}.rs-ring{width:100px;height:100px}.rs-num{font-size:30px}.rs-lbl{font-size:10.5px}.rs-panel{padding:12px 12px 10px}.rs-tool{min-height:112px;margin:2px 0}.rs-hint{margin-bottom:6px}.rs-sw{min-height:36px}.rs-badge{height:24px;font-size:12px}.rs-next-t{font-size:16px}.rs-plain .rs-ring{width:180px;height:180px;margin:0 calc((100% - 180px) / 2)}.rs-plain .rs-num{font-size:52px}}
 .wk-tick{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:#DDF58B;box-shadow:0 0 0 2px #111214;display:flex;align-items:center;justify-content:center}
 .pg-pane.pg-nx{animation:pgNx .3s cubic-bezier(.33,0,.67,1) both}.pg-pane.pg-pv{animation:pgPv .3s cubic-bezier(.33,0,.67,1) both}
 @keyframes pgNx{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
@@ -1645,7 +1650,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
           <sc-if value="{{rest.isPulse}}" hint-placeholder-val="{{ false }}">
         <button class="rs-pulse {{rest.pulseCls}}" data-reset="pulse" style="width: {{rest.toolPx}}px; height: {{rest.toolPx}}px" onClick="{{rest.pulseToggle}}" aria-label="{{rest.pulseAria}}">
           <span class="rs-halo" aria-hidden="true"></span><span class="rs-orb" aria-hidden="true"></span>
-          <span class="rs-pl rs-pl-in" aria-hidden="true">Breathe in</span><span class="rs-pl rs-pl-out" aria-hidden="true">Breathe out</span>
+          <span class="rs-pls" aria-hidden="true"><span class="rs-pl rs-pl-in">Breathe in</span><span class="rs-pl rs-pl-out">Breathe out</span></span>
           <span class="rs-pl rs-pl-pause" aria-hidden="true">Paused</span>
         </button>
           </sc-if>
@@ -2126,7 +2131,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 282</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 283</p>
 </div>
 </sc-if>
 
@@ -3928,10 +3933,11 @@ const jQuote = function(text, re){
   if (q.length > 80) { q = q.slice(0, 78); q = q.slice(0, q.lastIndexOf(' ')) + '…'; }
   return q;
 };
+const WORKOUT_FEELS = ['Better than before','About the same','Tired but okay','Rough, honestly'];
 const readJournal = function(list, todayN){
   const R = {};
   (list || []).forEach(function(j){
-    const d = jDaysOf(j, todayN); const tags = j.tags || []; const x = (j.text || '') + ' ' + tags.join(' ');
+    const d = jDaysOf(j, todayN); const tags = (j.tags || []).filter(function(t){ return WORKOUT_FEELS.indexOf(t) < 0; }); const x = (j.auto ? '' : (j.text || '')) + ' ' + tags.join(' ');
     const hit = function(key, days, extra){ if (d <= days && !R[key]) R[key] = Object.assign({entry:j, id:j.id, days:d}, extra || {}); };
     const sgc = detectSG(j.text); if (sgc) { if (!R.sg) R.sg = {cat:sgc, id:j.id, entry:j}; if (sgc === 'self' || sgc === 'others') hit('crisis', 3); }
     const P = findPart(x);
@@ -4618,6 +4624,7 @@ class Component extends DCLogic {
       'Never patronise. No reminders about water, food, sleep or packing a bag. No “you can do it”. No praise for small things. These are capable adults.',
       'Never mention missed days or gaps in a negative way.',
       'If their check-in shows low energy, reassure rather than push for more.',
+      'Never say or imply how they feel (rough, tired, stressed, low, a hard day or week) unless today’s check-in or something they wrote today says so. How they felt on earlier days does not carry over, and how a workout felt is not how their day is.',
       'If you mention a target weight, use the same number as the rule-based line.',
       'British English. Reply with JSON only: {"line":"..."}'].join('\n');
     const task = slot === 'pre' ? 'It’s a training day (' + I.focusL + ') and they haven’t trained yet. Write a push for today’s session.'
@@ -5660,7 +5667,7 @@ class Component extends DCLogic {
     this.awardLater('coach');
     if (!detectSG(t)) { const qa = this.quickAsk(t, st); if (qa) { const R = this.runActions(qa, 'chat'); if (R.done.length || R.fail.length) { this.set({chat: st.chat.concat([{me:true, text:t}, this.actionMsg(R, R.done.length ? 'Done.' : '', [['Thanks, Spark', 'bye']])]), chatDraft:''}); return this.scrollChat(); } } }
     const l = t.toLowerCase(); let k = 'free';
-    if (/tired|rough|week|stress|hard|can.?t face|down/.test(l)) k = 'rough';
+    if (/\b(tired|exhausted|knackered|rough|stress\w*|overwhelm\w*|can.?t face|fed up|(bad|hard|tough|awful|rubbish) (day|week)|feel(ing)? (low|down|rubbish|awful|terrible))\b/.test(l)) k = 'rough';
     else if (/start|motivat|get going/.test(l)) k = 'cant';
     else if (/short|quick|time/.test(l)) k = 'short';
     else if (/lift|last|bench|weight|pb|best/.test(l)) k = 'last';
@@ -6186,8 +6193,8 @@ class Component extends DCLogic {
     const st = this.S();
     try {
       if (st.haptics && typeof navigator !== 'undefined' && navigator.vibrate) {
-        const f = st.resetFeel === 'firm' ? 2.2 : 1;
-        const pat = kind === 'strong' ? Math.round(this.dialStrongMs() * f) : kind === 'win' ? [Math.round(18 * f), 70, Math.round(18 * f), 70, Math.round(40 * f)] : kind === 'detent' ? Math.round(5 * f) : kind === 'tap' ? Math.round(7 * f) : kind === 'breath' ? Math.round(12 * f) : kind === 'breathOut' ? Math.round(6 * f) : kind === 'end' ? [Math.round(16 * f), 110, Math.round(16 * f)] : Math.round(5 * f);
+        const firm = st.resetFeel === 'firm'; const f = firm ? 2 : 1;
+        const pat = kind === 'strong' ? Math.round(this.dialStrongMs() * (firm ? 1.5 : 1)) : kind === 'win' ? [Math.round(30 * f), 80, Math.round(30 * f), 80, Math.round(60 * f)] : kind === 'detent' ? (firm ? 26 : 14) : kind === 'tap' ? Math.round(7 * f) : kind === 'breath' ? Math.round(12 * f) : kind === 'breathOut' ? Math.round(6 * f) : kind === 'end' ? [Math.round(16 * f), 110, Math.round(16 * f)] : Math.round(5 * f);
         navigator.vibrate(pat);
       }
     } catch (e) {}
@@ -6195,7 +6202,7 @@ class Component extends DCLogic {
     if (kind === 'win' && st.resetSound && !st.quiet) this.resetChime();
   }
   // Dial game: one random detent gives a stronger click; hold on it to clear the level
-  dialStrongMs(){ const g = this.dialGame(); return Math.max(18, 42 - g.lvl * 3); }
+  dialStrongMs(){ const g = this.dialGame(); return Math.max(45, 85 - g.lvl * 5); }
   dialGame(){
     const st = this.S(); const s = st.sess; if (!s) return {gid:0, lvl:0};
     const c = st.dialCur; if (c && c.gid && c.gid === s.gid) return c; return {gid: s.gid || 0, lvl:0};
