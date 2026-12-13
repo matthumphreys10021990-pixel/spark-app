@@ -2133,7 +2133,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
   </div>
   </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 285</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 286</p>
 </div>
 </sc-if>
 
@@ -6203,7 +6203,7 @@ class Component extends DCLogic {
     try {
       if (st.haptics && typeof navigator !== 'undefined' && navigator.vibrate) {
         const firm = st.resetFeel === 'firm'; const f = firm ? 2 : 1;
-        const pat = kind === 'strong' ? Math.round(this.dialStrongMs() * (firm ? 1.5 : 1)) : kind === 'win' ? [Math.round(30 * f), 80, Math.round(30 * f), 80, Math.round(60 * f)] : kind === 'detent' ? (firm ? 26 : 14) : kind === 'tap' ? Math.round(7 * f) : kind === 'breath' ? Math.round(12 * f) : kind === 'breathOut' ? Math.round(6 * f) : kind === 'end' ? [Math.round(16 * f), 110, Math.round(16 * f)] : Math.round(5 * f);
+        const pat = kind === 'strong' ? Math.round(this.dialStrongMs() * (firm ? 1.5 : 1)) : kind === 'win' ? [Math.round(30 * f), 80, Math.round(30 * f), 80, Math.round(60 * f)] : kind === 'detent' ? (firm ? 12 : 7) : kind === 'tap' ? Math.round(7 * f) : kind === 'breath' ? Math.round(12 * f) : kind === 'breathOut' ? Math.round(6 * f) : kind === 'end' ? [Math.round(16 * f), 110, Math.round(16 * f)] : Math.round(5 * f);
         navigator.vibrate(pat);
       }
     } catch (e) {}
@@ -6211,7 +6211,7 @@ class Component extends DCLogic {
     if (kind === 'win' && st.resetSound && !st.quiet) this.resetChime();
   }
   // Dial game: one random detent gives a stronger click; hold on it to clear the level
-  dialStrongMs(){ const g = this.dialGame(); return Math.max(45, 85 - g.lvl * 5); }
+  dialStrongMs(){ const g = this.dialGame(); return Math.max(70, 120 - g.lvl * 6); }
   dialGame(){
     const st = this.S(); const s = st.sess; if (!s) return {gid:0, lvl:0};
     const c = st.dialCur; if (c && c.gid && c.gid === s.gid) return c; return {gid: s.gid || 0, lvl:0};
@@ -6263,7 +6263,7 @@ class Component extends DCLogic {
     let lastDet = Math.round(D.a / DET), lastFx = 0, drag = null, raf = 0;
     // game: a fresh random target every time the dial appears and after every level
     const idx = function(k){ return ((k % 36) + 36) % 36; };
-    D.tgt = self.dialPick(idx(lastDet), D.tgt); let holdT = 0, holdA = null, started = false;
+    D.tgt = self.dialPick(idx(lastDet), D.tgt); let holdT = 0, holdA = null, started = false, strongUntil = 0;
     const holdC = el.querySelector('.rs-hold-c'), burst = el.querySelector('.rs-burst'), spks = el.querySelectorAll('.rs-spk'), ind = el.querySelector('.rs-ind'), lvN = el.querySelector('.rs-lv');
     const noVib = function(){ const st = self.S(); return !st.haptics || typeof navigator === 'undefined' || !navigator.vibrate; };
     const holdMs = function(){ return 1100; };
@@ -6286,8 +6286,8 @@ class Component extends DCLogic {
       holdT = setTimeout(function(){ holdT = 0; if (!el.isConnected) return; if (idx(Math.round(D.a / DET)) === D.tgt) celebrate(); else holdOff(); }, hm);
     };
     const det = function(){ const k = Math.round(D.a / DET); if (k !== lastDet) { lastDet = k; holdOff(); const now = performance.now();
-      if (idx(k) === D.tgt) { lastFx = now; self.resetFx('strong'); onTarget(); }
-      else if (now - lastFx > 26) { lastFx = now; self.resetFx('detent'); } } };
+      if (idx(k) === D.tgt) { lastFx = now; strongUntil = now + self.dialStrongMs() * (self.S().resetFeel === 'firm' ? 1.5 : 1) + 60; self.resetFx('strong'); onTarget(); }
+      else if (now > strongUntil && now - lastFx > 45) { lastFx = now; self.resetFx('detent'); } } };
     const begin = function(){ if (!started) { started = true; self.dialStart(); } };
     const ang = function(e){ const r = el.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
     const stop = function(){ if (raf) cancelAnimationFrame(raf); raf = 0; };
@@ -6625,7 +6625,7 @@ class Component extends DCLogic {
       // What they told the check-in decides the tone, not just how big today's plan is.
       const lowCI = (v.energy && v.energy <= 2) || (v.mood && v.mood <= 2) || v.stress >= 4 || (v.motiv && v.motiv <= 2);
       const goodCI = !lowCI && (v.energy >= 4 || v.mood >= 4 || v.motiv >= 4);
-      if (st.plan === 'short') slot = 'low', todayBubble = v.stress >= 4 ? (mem1 ? 'Stressful day, and you’ve said a busy gym feels harder after those. I’ve made it 20 minutes.' : 'Stressful day, so it’s the 20-minute version. Same focus.') : v.energy && v.energy <= 2 ? 'Low energy today, so it’s the 20-minute version. Same focus.' : goodCI ? 'You’re in good shape today. It’s the 20-minute version, as planned.' : 'It’s the 20-minute version today. Same focus.';
+      if (st.plan === 'short') slot = lowCI ? 'low' : 'pre', todayBubble = v.stress >= 4 ? (mem1 ? 'Stressful day, and you’ve said a busy gym feels harder after those. I’ve made it 20 minutes.' : 'Stressful day, so it’s the 20-minute version. Same focus.') : v.energy && v.energy <= 2 ? 'Low energy today, so it’s the 20-minute version. Same focus.' : goodCI ? 'You’re in good shape today. It’s the 20-minute version, as planned.' : 'It’s the 20-minute version today. Same focus.';
       else if (st.plan === 'min') { slot = lowCI ? 'low' : 'pre'; todayBubble = lowCI ? 'Low battery today. A few minutes of this still counts.' : goodCI ? 'You’re in good shape today. Just the basics is on the plan, so this one should feel easy.' : 'It’s just the basics today. A few minutes still counts.'; }
       else if (st.plan === 'plus') todayBubble = 'Feeling strong? I’ve stepped it up to 45 minutes.';
       else todayBubble = 'You’re in good shape today. Press start when you’re ready.';
@@ -6877,10 +6877,16 @@ class Component extends DCLogic {
     const curKey = (function(){ const A = adjOn(st) ? st.adj : null; return A && A.plan && ['short','full','plus'].indexOf(A.plan) >= 0 ? A.plan : EP.orig; })();
     const fullKey = self.basePlanOf(st);
     const canFull = (PRANK[fullKey] || 3) > (PRANK[curKey] || 3);
+    const lightWhy = (function(){ if (!canFull) return ''; const A = adjOn(st) ? st.adj : null; if (A && A.plan === curKey) return A.manual ? 'you' : 'chat';
+      const vv = st.vals || {}; const ciRec = st.checked && !st.ciAssumed && vv.energy ? self.rec(vv) : null; if (ciRec && ciRec === curKey && (PRANK[ciRec] || 3) < (PRANK[fullKey] || 3)) return 'checkin'; return 'plan'; })();
+    const WHY = {checkin:['I’ve kept today lighter after your check-in.', 'I’ve lightened today’s plan after your check-in,', 'Today’s lighter plan', 'Built around how you’re feeling: '],
+      chat:['Today’s lighter because of what we agreed in the chat.', 'Today’s lighter because of what we agreed in the chat,', 'Today’s lighter plan', 'What we agreed in the chat: '],
+      you:['You set today up as a shorter session.', 'You set today up as a shorter session,', 'Today’s plan', 'What you picked for today: '],
+      plan:['Today’s a shorter session on your plan.', 'Today’s a shorter session on your plan,', 'Today’s plan', 'What’s on your plan today: ']}[lightWhy || 'plan'];
     const planInfo = function(key){ let n = 0; try { n = mkSession(key, EP.foci, gearOpts(st)).ids.length; } catch (x) {} const m = (PLANS[key] || {}).mins; return 'about ' + m + ' minutes, ' + n + (n === 1 ? ' exercise' : ' exercises'); };
     const rungs = [];
     if (canFull) rungs.push(['full', 'My full workout', 'The one you’d get on a good day: ' + planInfo(fullKey) + '. Stop whenever you like.']);
-    rungs.push(canFull ? ['orig', 'Today’s lighter plan', 'Built around how you’re feeling: ' + planInfo(curKey) + '.']
+    rungs.push(canFull ? ['orig', WHY[2], WHY[3] + planInfo(curKey) + '.']
       : ['orig', 'Do what you can', (E.where === 'gym' ? 'Your usual workout, but skip anything that’s taken or feels like too much.' : 'Your usual workout, at your own pace. Stop whenever you like.')]);
     if (curKey !== 'short' && curKey !== 'min') rungs.push(['short', 'A shorter version', 'About 20 minutes, fewer sets. Then head home proud.']);
     const basicsTxt = basicsText();
@@ -6904,8 +6910,8 @@ class Component extends DCLogic {
       if (!sw.length && !sk.length) return {clash:true, text: planMoved ? 'After your check-in, today is ' + (PN[keyNow] || 'a different workout') + ', so your earlier changes don’t apply. You can switch any exercise once you start.' : 'Your changes don’t fit what you’ve got here today, so I’ve picked exercises that do. You can switch any of them once you start.'};
       return {clash:false, text:'Your changes are in: ' + sw.concat(sk).join('. ') + '.' + (missed > 0 ? (planMoved ? ' Today’s plan changed after your check-in, so the rest didn’t carry over.' : ' One didn’t fit what you’ve got here, so I’ve picked something that does.') : '')};
     })();
-    const ep = {pvNote: !!pvNote, pvText: pvNote ? pvNote.text : '', pvClash: !!(pvNote && pvNote.clash), pvIc: pvNote && pvNote.clash ? 'M12 8v5M12 16.5v.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z' : 'M20 6L9 17l-5-5', coach: EP.coach + (canFull ? (EP.tier === 'go' && !st.envLadder ? ' I’ve kept today lighter after your check-in. If you’re up for more, your full workout is one tap away.' : ' I’ve lightened today’s plan, but if you’re feeling up for it, your full workout is right there too.') : ''), coachSub: EP.tier === 'go' ? 'All good today' : 'Let’s make today doable',
-      canFullGo: canFull && EP.tier === 'go' && !st.envLadder, goLabel: canFull && EP.tier === 'go' && !st.envLadder ? 'Start the lighter plan' : 'Start my workout', goFull:function(){ self.startEnv('full'); },
+    const ep = {pvNote: !!pvNote, pvText: pvNote ? pvNote.text : '', pvClash: !!(pvNote && pvNote.clash), pvIc: pvNote && pvNote.clash ? 'M12 8v5M12 16.5v.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z' : 'M20 6L9 17l-5-5', coach: EP.coach + (canFull ? (EP.tier === 'go' && !st.envLadder ? ' ' + WHY[0] + ' If you’re up for more, your full workout is one tap away.' : ' ' + WHY[1] + ' but if you’re feeling up for it, your full workout is right there too.') : ''), coachSub: EP.tier === 'go' ? 'All good today' : 'Let’s make today doable',
+      canFullGo: canFull && EP.tier === 'go' && !st.envLadder, goLabel: canFull && EP.tier === 'go' && !st.envLadder ? (lightWhy === 'checkin' || lightWhy === 'chat' ? 'Start the lighter plan' : 'Start today’s plan') : 'Start my workout', goFull:function(){ self.startEnv('full'); },
       isGo: EP.tier === 'go' && !st.envLadder, ladderOn:ladderOn, ladder:ladder,
       tips: EP.tips.map(function(t){ return {text:t}; }), hasTips: EP.tips.length > 0,
       goUsual:function(){ self.startEnv('usual'); }, showLadder:function(){ self.set({envLadder:true}); },
