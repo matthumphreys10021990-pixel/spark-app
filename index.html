@@ -417,6 +417,13 @@ button.dc.d-tap{cursor:pointer}
 .cm-panel.snap,.cm-scrim.snap{transition:none}
 .cm-bar{display:flex;align-items:center;justify-content:space-between;min-height:40px;flex:none}
 .cm-title{font-size:32px;line-height:1.08;margin:18px 0 0;text-wrap:balance}
+.cm-sets{cursor:default;padding-right:10px}
+.cm-step{display:flex;align-items:center;gap:4px;flex:none}
+.cm-sb{appearance:none;border:0;width:44px;height:44px;border-radius:50%;background:#26272C;color:#F5F5F2;display:grid;place-items:center;cursor:pointer;transition:background .15s ease,transform .12s ease}
+.cm-sb:active{transform:scale(.92)}
+.cm-sb.off{opacity:.32;cursor:default}
+.cm-sb.off:active{transform:none}
+.cm-sn{min-width:30px;text-align:center;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
 .cm-item{appearance:none;border:0;background:#111214;color:#F5F5F2;font:inherit;width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:22px;text-align:left;min-height:72px;cursor:pointer;transition:background .15s ease,transform var(--spring-d) var(--spring)}
 .cm-item:active{background:#26272C}
 .cm-ic{width:44px;height:44px;flex:none;border-radius:50%;background:#26272C;display:flex;align-items:center;justify-content:center}
@@ -792,6 +799,29 @@ button.dc.d-tap{cursor:pointer}
 .pg-teaser-ic{width:36px;height:36px;flex:none;border-radius:50%;background:rgba(221,245,139,.14);color:#DDF58B;display:flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion: reduce){.pg-pane,.pg-pane.pg-nx,.pg-pane.pg-pv{animation:none}.pg-tab::after{transition:none}}
 .ci-segs{flex:1;gap:6px;min-width:0}
+.g-btn{appearance:none;border:1px solid #747775;background:#FFFFFF;color:#1F1F1F;width:100%;min-height:58px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:12px;font-family:Roboto,'Inter',system-ui,sans-serif;font-weight:500;font-size:17px;letter-spacing:.1px;cursor:pointer;transition:background .15s ease,transform .12s ease}
+.g-btn:active{transform:scale(.98);background:#F2F2F2}
+.g-btn:focus-visible{outline:3px solid #DDF58B;outline-offset:3px}
+.g-btn[aria-busy="true"]{opacity:.75;cursor:progress}
+.g-ic{display:grid;place-items:center;width:20px;height:20px;flex:none}
+.ci-sliders{display:flex;flex-direction:column;gap:18px;margin-top:26px;flex:1}
+.ci-row{display:flex;flex-direction:column;gap:6px}
+.ci-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ci-name{font-weight:600;font-size:17px}
+.ci-word{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:17px;color:#DDF58B;transition:color .2s ease}
+.ci-word.lo{color:#A6D8FA}.ci-word.mid{color:#F5F5F2}
+.ci-ends{display:flex;justify-content:space-between;font-size:12.5px;color:#7C7D86;font-weight:600}
+.ci-range{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.ci-range:focus{outline:none}
+.ci-range::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,#DDF58B 0,#DDF58B var(--p),#2A2B31 var(--p),#2A2B31 100%)}
+.ci-range::-moz-range-track{height:10px;border-radius:10px;background:#2A2B31}
+.ci-range::-moz-range-progress{height:10px;border-radius:10px;background:#DDF58B}
+.ci-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#F5F5F2;margin-top:-10px;box-shadow:0 0 0 6px rgba(221,245,139,.18),0 2px 8px rgba(0,0,0,.45);transition:transform .15s ease}
+.ci-range::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:#F5F5F2;box-shadow:0 0 0 6px rgba(221,245,139,.18),0 2px 8px rgba(0,0,0,.45)}
+.ci-range:active::-webkit-slider-thumb{transform:scale(1.12)}
+.ci-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #111214,0 0 0 6px #DDF58B}
+@media (max-height:760px){.ci-sliders{gap:10px;margin-top:16px}.ci-q{font-size:25px}}
+@media (max-height:720px){.ci-scr .cm-bar{margin-bottom:-14px}.ci-sliders{gap:6px;margin-top:12px}.ci-range{height:36px}.ci-q{font-size:23px}.ci-scr > p.mut{font-size:14px}.ci-top .ci-name,.ci-word{font-size:16px}}
 .ci-q{font-size:28px;margin-top:6px;line-height:1.15}
 .ci-opts{display:flex;flex-direction:column;gap:8px;margin-top:22px}
 .ci-scr .ci-opts{flex:1}
@@ -898,6 +928,8 @@ html,body{margin:0;height:100%;background:#111214;overscroll-behavior:none;-webk
 body.kb .nav{display:none!important}
 body.kb [data-chat-wrap]{bottom:0!important}
 </style>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
 </head>
 <body>
 <template id="tpl"><div class="sp {{rmClass}} {{ambCls}}" style="width: 412px; height: 100%; position: relative; overflow: clip; background: #111214; {{ambVars}}">
@@ -921,10 +953,10 @@ body.kb [data-chat-wrap]{bottom:0!important}
       <p class="brand-hero intro-up intro-2" style="font-size: 56px; line-height: .95; position: relative; letter-spacing: -0.03em; max-width: 100%; margin-bottom: 40px">MOVE<br>WITH<br>SPARK</p>
     </div>
     <div style="background: #111214; border-radius: 36px 36px 0 0; margin-top: -36px; position: relative; padding: 30px 24px 36px; display: flex; flex-direction: column; gap: 16px">
-      <h1 class="d" style="font-size: 28px">Fitness that works with your brain, not against it.</h1>
-      <div class="mut" style="margin: 0; font-size: 16px; line-height: 1.5"><p data-pm-slice="1 1 []">Help getting started, plus real-time support when things don't go to plan. No guilt or streaks to break.</p></div>
-      <button class="btn b-lime full" style="margin-top: 6px" onClick="{{startSignup}}">Get started</button>
-      <button class="link" style="align-self: center" onClick="{{startSignin}}">I already have an account</button>
+      <h1 class="d" style="font-size: 28px">The fitness app that adapts to how you&nbsp;feel.</h1>
+      <div class="mut" style="margin: 0; font-size: 16px; line-height: 1.5"><p data-pm-slice="1 1 []">Spark makes movement feel achievable, even on your toughest days.</p></div>
+      <button class="g-btn" style="margin-top: 6px" aria-busy="{{authBusyA}}" onClick="{{startSignup}}"><span class="g-ic"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg></span><span>{{signGoLabel}}</span></button>
+      <sc-if value="{{authErrOn}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; text-align: center; font-size: 14px; color: #F4A29A">{{authErr}}</p></sc-if>
     </div>
   </div>
   </sc-if>
@@ -1112,7 +1144,6 @@ body.kb [data-chat-wrap]{bottom:0!important}
   <div class="pg-tabs" role="tablist" aria-label="Today or your progress">
     <button class="pg-tab {{tt.todayCls}}" role="tab" aria-selected="{{tt.isTodayA}}" onClick="{{tt.goToday}}">Today</button>
     <button class="pg-tab {{tt.progCls}}" role="tab" aria-selected="{{tt.isProgA}}" onClick="{{tt.goProg}}">Progress</button>
-    <button class="pg-tab {{tt.ciCls}}" role="tab" aria-selected="{{tt.isCheckA}}" onClick="{{tt.goCheck}}">{{tt.ciLabel}}</button>
   </div>
 
   <sc-if value="{{tt.isToday}}" hint-placeholder-val="{{ true }}">
@@ -1452,25 +1483,23 @@ body.kb [data-chat-wrap]{bottom:0!important}
 
 <!-- ================= CHECK-IN ================= -->
 <sc-if value="{{is.checkin}}" hint-placeholder-val="{{ false }}">
-<div class="scroll ci-scr" style="padding: calc(16px + env(safe-area-inset-top)) 20px 32px; display: flex; flex-direction: column">
-  <div class="cm-bar" style="gap: 14px">
-    <sc-if value="{{checkHasPrev}}" hint-placeholder-val="{{ false }}"><button class="mnav sheet-x" aria-label="Previous question" onClick="{{checkPrev}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if>
-    <sc-if value="{{checkNoPrev}}" hint-placeholder-val="{{ true }}"><span style="width: 40px; flex: none"></span></sc-if>
-    <div class="row ci-segs" aria-label="Question {{checkPos}} of {{checkN}}"><sc-for list="{{checkDots}}" as="b" hint-placeholder-count="4"><span class="seg" style="{{b.st}}"></span></sc-for></div>
+<div class="scroll ci-scr" style="padding: calc(16px + env(safe-area-inset-top)) 20px 28px; display: flex; flex-direction: column">
+  <div class="cm-bar" style="gap: 14px; justify-content: flex-end">
     <button class="mnav sheet-x" aria-label="Close check-in" onClick="{{checkClose}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
   </div>
-  <p class="mut" style="margin: 30px 0 0; font-size: 15px; font-weight: 600">{{checkQ.aside}}</p>
-  <h2 class="d ci-q">{{checkQ.q}}</h2>
-  <div class="ci-opts">
-    <sc-for list="{{checkQ.opts}}" as="o" hint-placeholder-count="5">
-      <button class="ropt ci-opt {{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">
-        <span style="flex: 1; text-align: left">{{o.label}}</span>
-        <span class="hmeter" aria-hidden="true"><sc-for list="{{o.segs}}" as="s" hint-placeholder-count="5"><i class="{{s.c}}"></i></sc-for></span>
-      </button>
+  <h2 class="d ci-q" style="margin-top: 4px">How are you<br>feeling today?</h2>
+  <p class="mut" style="margin: 8px 0 0; font-size: 15px; line-height: 1.45">Slide each one to where you are. Spark shapes today’s workout around it.</p>
+  <div class="ci-sliders">
+    <sc-for list="{{ciRows}}" as="c" hint-placeholder-count="4">
+      <div class="ci-row">
+        <div class="ci-top"><span class="ci-name">{{c.name}}</span><span class="ci-word {{c.wordCls}}">{{c.word}}</span></div>
+        <input class="ci-range" type="range" min="1" max="5" step="1" value="{{c.pos}}" style="--p: {{c.pct}}%" aria-label="{{c.name}}" aria-valuetext="{{c.word}}" onChange="{{c.move}}">
+        <div class="ci-ends" aria-hidden="true"><span>{{c.lo}}</span><span>{{c.hi}}</span></div>
+      </div>
     </sc-for>
   </div>
-  <p class="mut" style="text-align: center; margin: 18px 0 0; font-size: 14px">Tap one and it moves on by itself.</p>
-  <button class="link" style="display: flex; margin: 6px auto 0" onClick="{{checkSkip}}">Skip for today</button>
+  <button class="btn b-lime full" style="margin-top: 22px" onClick="{{ciSubmit}}">{{ciGoLabel}}</button>
+  <button class="link" style="display: flex; margin: 10px auto 0" onClick="{{ciSkipAll}}">Skip for today</button>
 </div>
 </sc-if>
 
@@ -2052,6 +2081,14 @@ body.kb [data-chat-wrap]{bottom:0!important}
     <span style="flex: 1; min-width: 0"><span class="d" style="font-size: 26px; display: block; overflow-wrap: anywhere">{{userName}}</span><span class="mut" style="font-size: 14px">{{memberSince}}</span></span>
     <sc-if value="{{nameNotEditing}}" hint-placeholder-val="{{ true }}"><button class="link" style="padding: 0 4px; min-height: 44px; color: #B7A6F6" aria-label="Change your name" onClick="{{nameEditOpen}}">Edit</button></sc-if>
   </div>
+  <sc-if value="{{acct.show}}" hint-placeholder-val="{{ false }}">
+  <div class="card" style="margin-top: 16px; display: flex; align-items: center; gap: 12px">
+    <span style="width: 40px; height: 40px; border-radius: 50%; background: #F5F5F2; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg></span>
+    <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 16px">{{acct.title}}</span><span class="mut" style="display: block; font-size: 13.5px; line-height: 1.35; overflow-wrap: anywhere">{{acct.sub}}</span></span>
+    <sc-if value="{{acct.on}}" hint-placeholder-val="{{ false }}"><button class="btn b-surf sm" style="flex: none" onClick="{{acct.signOut}}">Sign out</button></sc-if>
+    <sc-if value="{{acct.off}}" hint-placeholder-val="{{ true }}"><button class="btn b-lime sm" style="flex: none" aria-busy="{{authBusyA}}" onClick="{{acct.signIn}}">{{acct.inLabel}}</button></sc-if>
+  </div>
+  </sc-if>
   <sc-if value="{{nameEditing}}" hint-placeholder-val="{{ false }}">
   <div class="card rise" style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px">
     <label for="sp-name-edit" style="font-weight: 600">What should Spark call you?</label>
@@ -2126,14 +2163,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
   <button class="link" style="display: flex; margin: 8px auto 0" onClick="{{restart}}">Replay the intro</button>
   <button class="link" style="display: flex; margin: 4px auto 0; color: #F4A29A" data-action="start-again">Start again from scratch</button>
   <p class="mut" style="margin: 20px 4px 0; font-size: 12px; line-height: 1.5">{{privacyNote}}</p>
-  <sc-if value="{{spl.testing}}" hint-placeholder-val="{{ true }}">
-  <h3 class="d" style="font-size: 18px; margin-top: 28px">Test tools</h3>
-  <div class="card" style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
-    <span class="mut" style="font-size: 13px; line-height: 1.45">For testing plans and rewards on this phone. Hidden when Spark launches.</span>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{spl.tools}}" as="t" hint-placeholder-count="6"><button class="btn b-surf sm" style="font-size: 14px" onClick="{{t.go}}">{{t.label}}</button></sc-for></div>
-  </div>
-  </sc-if>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 286</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 294</p>
 </div>
 </sc-if>
 
@@ -2570,6 +2600,8 @@ body.kb [data-chat-wrap]{bottom:0!important}
   <h2 class="d cm-title">Exercise options</h2>
   <p class="mut" style="margin: 8px 0 0; font-size: 15px; line-height: 1.45">{{cm.exName}}</p>
   <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 22px">
+    <div class="cm-item cm-sets" role="group" aria-label="Sets for this exercise"><span class="cm-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"></path></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 17px">Sets</span><span class="mut" style="display: block; font-size: 13.5px; line-height: 1.35; margin-top: 2px">{{cm.setsSub}}</span></span>
+      <span class="cm-step"><button class="cm-sb {{cm.minusCls}}" aria-label="Remove a set" aria-disabled="{{cm.minusDis}}" onClick="{{cm.setsMinus}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></button><span class="cm-sn" aria-live="polite" aria-label="{{cm.setsAria}}">{{cm.setsN}}</span><button class="cm-sb {{cm.plusCls}}" aria-label="Add a set" aria-disabled="{{cm.plusDis}}" onClick="{{cm.setsPlus}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></button></span></div>
     <button class="cm-item" onClick="{{cm.rename}}"><span class="cm-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 17px">Rename exercise</span><span class="mut" style="display: block; font-size: 14px; margin-top: 2px">Logged the wrong one?</span></span><svg class="cm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
     <button class="cm-item" onClick="{{cm.switch}}"><span class="cm-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 17px">Switch exercise</span><span class="mut" style="display: block; font-size: 14px; margin-top: 2px">Try something similar</span></span><svg class="cm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
     <button class="cm-item" onClick="{{cm.how}}"><span class="cm-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 1-1 1.7V15M12 18.5v.5"></path></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 17px">How to do it</span><span class="mut" style="display: block; font-size: 14px; margin-top: 2px">Tips for good form</span></span><svg class="cm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
@@ -2695,7 +2727,6 @@ body.kb [data-chat-wrap]{bottom:0!important}
   </div><div class="pg-tabs">
     <button class="pg-tab on" tabindex="-1">Today</button>
     <button class="pg-tab " tabindex="-1">Progress</button>
-    <button class="pg-tab " tabindex="-1">Check-in</button>
   </div><div class="pg-pane">
   <div style="padding: 0 20px; margin-top: 20px">
     <div class="row" style="justify-content: space-between; align-items: center">
@@ -2857,7 +2888,6 @@ body.kb [data-chat-wrap]{bottom:0!important}
   </div><div class="pg-tabs">
     <button class="pg-tab on" tabindex="-1">Today</button>
     <button class="pg-tab " tabindex="-1">Progress</button>
-    <button class="pg-tab " tabindex="-1">Check-in</button>
   </div><div class="pg-pane">
   <div style="padding: 0 20px; margin-top: 20px">
     <div class="row" style="justify-content: space-between; align-items: center">
@@ -3158,7 +3188,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
     root = document.getElementById('app');
     await openDB();
     const reset = false;
-    if (location.search) history.replaceState(null, '', location.pathname);
+    if (location.search && !/[?&](code|error)=/.test(location.search)) history.replaceState(null, '', location.pathname); /* a Google sign-in return is read, then cleaned, by the app */
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     app = new Component({start:'welcome'});
     let saved = null;
@@ -3935,6 +3965,7 @@ const jQuote = function(text, re){
   if (q.length > 80) { q = q.slice(0, 78); q = q.slice(0, q.lastIndexOf(' ')) + '…'; }
   return q;
 };
+const SETS_MAX = 10;
 const WORKOUT_FEELS = ['Better than before','About the same','Tired but okay','Rough, honestly'];
 const readJournal = function(list, todayN){
   const R = {};
@@ -4254,7 +4285,7 @@ class Component extends DCLogic {
       sess = Object.assign({}, old, {ids:n, pats: pick('pats', function(id){ return EX[id].pat || null; }), sets: pick('sets', function(id){ return EX[id].sets || base; }), done: n.map(function(){ return 0; }), kg: pick('kg', function(id){ return snapU(EX[id].kg || 0); }), reps: pick('reps', function(id){ return EX[id].reps; })});
       if (Array.isArray(old.prog)) sess.prog = pick('prog', function(){ return null; }); } }
     Object.keys(e.swaps || {}).forEach(function(from){ const to = e.swaps[from]; const i = sess.ids.indexOf(from); if (i >= 0 && EX[to] && sess.ids.indexOf(to) < 0) { sess.ids[i] = to; if (sess.pats) sess.pats[i] = EX[to].pat || sess.pats[i]; } });
-    (e.added || []).forEach(function(id){ if (EX[id] && sess.ids.indexOf(id) < 0) { sess.ids.push(id); if (sess.pats) sess.pats.push(EX[id].pat || null); if (sess.sets) sess.sets.push(EX[id].sets || (sess.sets[0] || 3)); if (sess.done) sess.done.push(0); if (sess.kg) sess.kg.push(snapU(EX[id].kg || 0)); if (sess.reps) sess.reps.push(EX[id].reps); } });
+    (e.added || []).forEach(function(id){ if (EX[id] && sess.ids.indexOf(id) < 0) { sess.ids.push(id); if (sess.pats) sess.pats.push(EX[id].pat || null); if (sess.sets) sess.sets.push(EX[id].sets || (sess.sets[0] || 3)); if (sess.sets0) sess.sets0.push(sess.sets[sess.sets.length - 1]); if (sess.done) sess.done.push(0); if (sess.kg) sess.kg.push(snapU(EX[id].kg || 0)); if (sess.reps) sess.reps.push(EX[id].reps); } });
     const keep = sess.ids.map(function(id){ return !(e.removed || {})[id]; });
     if (keep.some(Boolean) && keep.some(function(k){ return !k; })) ['ids','pats','sets','done','kg','reps'].forEach(function(f){ if (Array.isArray(sess[f])) sess[f] = sess[f].filter(function(_, i){ return keep[i]; }); });
     // Your order from Today's preview: anything not in it keeps its place after the ones you moved.
@@ -4758,7 +4789,7 @@ class Component extends DCLogic {
   }
   runActions(list, mode){
     const self = this; const st0 = this.S();
-    const KEYS = ['dialCur','dialLast','resetTool','resetFeel','resetSound','adjHide','exAvoid','exPrefs','ciPopSeen','customEx','planEdits','routines','userName','routine','week','adj','adjConflict','plan','dayOff','tomorrowPlanned','extraToday','doneToday','trainedToday','sess','checked','dayTimes','units','sessLen','restLen','stimOn','coachLineOn','homeKit','homeKitSaved','about','journal','screen','pvWhere','pvOpen'];
+    const KEYS = ['setupDone','account','dialCur','dialLast','resetTool','resetFeel','resetSound','adjHide','exAvoid','exPrefs','ciPopSeen','customEx','planEdits','routines','userName','routine','week','adj','adjConflict','plan','dayOff','tomorrowPlanned','extraToday','doneToday','trainedToday','sess','checked','dayTimes','units','sessLen','restLen','stimOn','coachLineOn','homeKit','homeKitSaved','about','journal','screen','pvWhere','pvOpen'];
     const snap = {}; KEYS.forEach(function(k){ snap[k] = st0[k] === undefined ? null : JSON.parse(JSON.stringify(st0[k])); });
     const done = [], fail = [], open = [];
     (Array.isArray(list) ? list : []).slice(0, 5).forEach(function(a){ let r = null; try { r = self.doAction(a, mode); } catch (e) { r = {no:'Something went wrong making that change.'}; }
@@ -5290,7 +5321,7 @@ class Component extends DCLogic {
         if (I.dayOff) return M('You’ve taken today off, so there’s nothing else on the plan.' + (I.nextDay ? ' Next up is ' + I.nextDay.focus + ', ' + I.nextDay.name + '.' : ''), [['Good to know', 'bye'], ['Actually, help me move a bit', 'cant']], 'Your week');
         if (!I.gym) { const ms = this.missedRecent(this.S()); return M('Rest day today, so nothing to do.' + (I.nextDay ? ' Your next workout is ' + I.nextDay.focus + ', ' + I.nextDay.name + '.' : '') + (ms ? ' If you’d like, you can do ' + (ms.name === 'yesterday' ? 'yesterday’s' : ms.dayName + '’s') + ' ' + focusLabel(ms.focus).toLowerCase() + ' session today instead.' : ''), ms ? [['Do ' + (ms.name === 'yesterday' ? 'yesterday’s' : ms.dayName + '’s') + ' session today', 'missed_today'], ['Keep it as a rest day', 'bye']] : [['Good to know', 'bye'], ['Why do rest days matter?', 'restwhy']], 'Your week'); }
         if (I.planKey === 'min' || I.planKey === 'walk') return M('Today is ' + (I.planKey === 'walk' ? 'an easy 10-minute walk' : 'just the basics: a few press-ups and squats. About 8 minutes') + (adjOn(this.S()) ? ', like we agreed' : '') + '. It’s on your Today page, ready when you are.', [['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']], 'Today’s plan');
-        return M('Today is ' + I.focusL + ', about ' + I.mins + ' minutes. ' + (I.checked ? (I.lowE || I.highS ? 'You said your ' + (I.lowE ? 'energy’s ' + I.energy : 'stress is ' + I.stress) + ' at check-in' + (I.planKey === 'short' ? ', so it’s the 20-minute version.' : '. Want me to make it the 20-minute version?') : (I.planKey === 'short' ? 'It’s the 20-minute version today.' : 'Your check-in looked good, so it’s the full session.')) : 'You haven’t done your check-in yet. Four taps and I can fine-tune it.'),
+        return M('Today is ' + I.focusL + ', about ' + I.mins + ' minutes. ' + (I.checked ? (I.lowE || I.highS ? 'You said your ' + (I.lowE ? 'energy’s ' + I.energy : 'stress is ' + I.stress) + ' at check-in' + (I.planKey === 'short' ? ', so it’s the 20-minute version.' : '. Want me to make it the 20-minute version?') : (I.planKey === 'short' ? 'It’s the 20-minute version today.' : 'Your check-in looked good, so it’s the full session.')) : 'When you tap Start workout, I’ll ask how you’re feeling and fine-tune it from there.'),
           I.checked && (I.lowE || I.highS) && I.planKey !== 'short' ? [['Yes, update my Today page', 'goshort'], ['Keep the full session', 'todayok'], ['I’d rather rest today', 'restok']] : I.checked ? [['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']] : [['Start my check-in', 'checkin'], ['Sounds good', 'todayok'], ['I’d rather rest today', 'restok']], I.checked ? 'Today’s plan · your check-in' : 'Today’s plan');
       case 'todayok': return M('Great. Press Start workout on Today when you’re ready, and I’ll check what the space is like with you.', [['Thanks, Spark', 'bye'], ['Hype me up', 'hype']]);
       case 'howwent': {
@@ -5617,7 +5648,7 @@ class Component extends DCLogic {
     if (kind === 'calm') return this.set({screen:'calm', back:'companion', calmFrom:'chat', chatMenu:false});
     const drafts = {journal:'This week has felt heavy because ', journalwin:'Today’s workout felt good because ', journalhard:'Today’s workout was hard because ', journalquit:'I stopped early today because '};
     if (drafts[kind]) return this.set({screen:'journal', back:'companion', composing:true, draft:drafts[kind], toast:'', chatMenu:false});
-    if (kind === 'checkin') return this.set({screen:'checkin', back:'companion', checkStep:0, chatMenu:false});
+    if (kind === 'checkin') return this.set({screen:'checkin', back:'companion', checkStep:0, chatMenu:false, ciThenStart:false, ciDraft:null});
     let step = st.startStep || 0;
     if (kind === 'step' || kind === 'trainers') step = Math.min(step + 1, 4);
     if (kind === 'restart') step = 0;
@@ -5835,7 +5866,7 @@ class Component extends DCLogic {
     const dd = Object.assign({}, st.doneDates || {}); if (st.fresh) dd[todayKeyNow()] = true;
     const oldH = st.hist || {}; const t0 = st.sess && st.sess.t0;
     const sLog = (st.sessLog || []).slice(); if (logged) sLog.push({at:Date.now(), id:'s' + Date.now(), plan:st.sess.plan, focus: focusLabel(this.envFoci(st)) || 'Workout', mins: t0 ? sessMins(t0, Date.now()) : null, adapted: st.sess.adapted || 0,
-      items: st.sess.ids.map(function(id, i){ const o = oldH[id]; const lg = (st.sess.logs || {})[id] || []; const topOf = function(L){ return L.reduce(function(a, x){ return (x.kg || 0) > (a.kg || 0) || ((x.kg || 0) === (a.kg || 0) && (x.reps || 0) > (a.reps || 0)) ? x : a; }, L[0]); }; const top = lg.length ? topOf(lg) : {kg:st.sess.kg[i], reps:st.sess.reps[i]}; const oTop = o ? (Array.isArray(o.sets) && o.sets.length ? topOf(o.sets) : o) : null; return st.sess.done[i] > 0 ? {id:id, name:EX[id].name, kg: EX[id].bw ? 0 : top.kg, reps:top.reps, startKg: EX[id].bw ? 0 : (lg.length ? lg[0].kg : top.kg), startReps: lg.length ? lg[0].reps : top.reps, unit:EX[id].unit, bw:!!EX[id].bw, repUnit:EX[id].repUnit || 'reps', sets:st.sess.done[i], planned:st.sess.sets[i], prevKg: oTop ? oTop.kg : null, prevReps: oTop ? oTop.reps : null} : null; }).filter(Boolean),
+      items: st.sess.ids.map(function(id, i){ const o = oldH[id]; const lg = (st.sess.logs || {})[id] || []; const topOf = function(L){ return L.reduce(function(a, x){ return (x.kg || 0) > (a.kg || 0) || ((x.kg || 0) === (a.kg || 0) && (x.reps || 0) > (a.reps || 0)) ? x : a; }, L[0]); }; const top = lg.length ? topOf(lg) : {kg:st.sess.kg[i], reps:st.sess.reps[i]}; const oTop = o ? (Array.isArray(o.sets) && o.sets.length ? topOf(o.sets) : o) : null; return st.sess.done[i] > 0 ? {id:id, name:EX[id].name, kg: EX[id].bw ? 0 : top.kg, reps:top.reps, startKg: EX[id].bw ? 0 : (lg.length ? lg[0].kg : top.kg), startReps: lg.length ? lg[0].reps : top.reps, unit:EX[id].unit, bw:!!EX[id].bw, repUnit:EX[id].repUnit || 'reps', sets:st.sess.done[i], planned:st.sess.sets[i], changed: st.sess.sets0 && st.sess.sets0[i] != null ? st.sess.sets[i] - st.sess.sets0[i] : 0, prevKg: oTop ? oTop.kg : null, prevReps: oTop ? oTop.reps : null} : null; }).filter(Boolean),
       pbs: (st.sess.pbs || []).map(function(p){ return p.name + ' ' + (p.kgN != null ? wt(p.kgN) : p.kg) + ' ' + uu(p.unit); }), pbN: (st.sess.pbs || []).length,
       skipped: st.sess.ids.map(function(id, i){ return st.sess.done[i] > 0 ? null : {id:id, name:EX[id].name, planned:st.sess.sets[i]}; }).filter(Boolean), exPlanned: st.sess.ids.length, wild: st.sess.wild && st.sess.wild.done ? st.sess.wild.txt : null});
     const selfF = this; if (st.screen !== 'wrapup') setTimeout(function(){ selfF.burst(true); }, 60);
@@ -5966,7 +5997,7 @@ class Component extends DCLogic {
         else if (down) { tag = 'Lighter'; cls = 'background: #34353B; color: #F5F5F2'; }
         else { tag = 'Same'; cls = 'background: #B7A6F6; color: #111214'; }
       }
-      return {name:it.name, detail:(it.bw ? it.reps + ' ' + (it.repUnit || 'reps') : wt(it.kg) + ' ' + uu(it.unit) + ' × ' + it.reps) + ' · ' + it.sets + (it.sets === 1 ? ' set' : ' sets') + (it.planned && it.sets < it.planned ? ' of ' + it.planned : ''), tag:tag, tagSt:cls, up: tag === 'Heavier' || tag === 'More reps', same: tag === 'Same', down: tag === 'Lighter', isNew: tag === 'New'};
+      return {name:it.name, detail:(it.bw ? it.reps + ' ' + (it.repUnit || 'reps') : wt(it.kg) + ' ' + uu(it.unit) + ' × ' + it.reps) + ' · ' + it.sets + (it.sets === 1 ? ' set' : ' sets') + (it.planned && it.sets < it.planned ? ' of ' + it.planned : '') + (it.changed > 0 && it.sets > it.planned - it.changed ? ' (' + Math.min(it.changed, it.sets - (it.planned - it.changed)) + ' extra)' : ''), tag:tag, tagSt:cls, up: tag === 'Heavier' || tag === 'More reps', same: tag === 'Same', down: tag === 'Lighter', isNew: tag === 'New'};
     });
     const sets = (w.items || []).reduce(function(a, it){ return a + it.sets; }, 0);
     const skipped = w.skipped || [];
@@ -6015,7 +6046,7 @@ class Component extends DCLogic {
     const trial = this.planOf(st) === 'free';
     if (trial && !rv.useTrial) return this.set({review:Object.assign({}, rv, {coach:fallback, loading:false, offer: !rv.declined})});
     this.set({review:Object.assign({}, rv, {loading:true, offer:false, trialRun: trial})});
-    const facts = 'WORKOUT JUST FINISHED: ' + R.w.focus + (R.w.mins ? ', about ' + R.w.mins + ' minutes' : '') + ', ' + R.sets + ' of ' + R.planned + ' planned sets.' + (R.skipped && R.skipped.length ? ' They ended early: did ' + R.exDone + ' of ' + R.exPlanned + ' exercises and did NOT do: ' + R.skipped.map(function(x){ return x.name; }).join(', ') + '. Do not say they did everything.' : R.early ? ' They did every exercise but not every set.' : '') + ' Exercises done: ' + R.rows.filter(function(r){ return !r.skip; }).map(function(r){ return r.name + ' ' + r.detail + ' (' + r.tag.toLowerCase() + ' vs last time)'; }).join('; ') + '. ' + R.ins.join(' ') + (feel ? ' They said they feel: ' + feel + '.' : '') + (note ? ' Their post-workout journal note: <<<' + note + '>>>' : ' They didn’t write a note.');
+    const facts = 'WORKOUT JUST FINISHED: ' + R.w.focus + (R.w.mins ? ', about ' + R.w.mins + ' minutes' : '') + ', ' + R.sets + ' of ' + R.planned + ' planned sets.' + (function(){ const its = (R.w.items || []); const add = its.reduce(function(a, x){ return a + Math.max(0, x.changed || 0); }, 0), drop = its.reduce(function(a, x){ return a + Math.max(0, -(x.changed || 0)); }, 0); return (add ? ' During the workout they chose to add ' + add + (add === 1 ? ' extra set' : ' extra sets') + ' (' + its.filter(function(x){ return x.changed > 0; }).map(function(x){ return x.name; }).join(', ') + '). That was their choice: credit it.' : '') + (drop ? ' They chose to drop ' + drop + (drop === 1 ? ' set' : ' sets') + ' from the plan, which is fine and not a failure; the planned total already reflects it.' : ''); })() + (R.skipped && R.skipped.length ? ' They ended early: did ' + R.exDone + ' of ' + R.exPlanned + ' exercises and did NOT do: ' + R.skipped.map(function(x){ return x.name; }).join(', ') + '. Do not say they did everything.' : R.early ? ' They did every exercise but not every set.' : '') + ' Exercises done: ' + R.rows.filter(function(r){ return !r.skip; }).map(function(r){ return r.name + ' ' + r.detail + ' (' + r.tag.toLowerCase() + ' vs last time)'; }).join('; ') + '. ' + R.ins.join(' ') + (feel ? ' They said they feel: ' + feel + '.' : '') + (note ? ' Their post-workout journal note: <<<' + note + '>>>' : ' They didn’t write a note.');
     this.aiCoach(st, {mode:'review', typed: note || '(no note)', guide:facts, replies:[]}).then(function(ai){
       const cur = self.S(); const r2 = cur.review || {};
       if (ai && ai.concern) { const p = self.sgStart(cur, ai.concern, r2.entryId || ('c' + Date.now()), false); return self.set(Object.assign(p, {screen:'companion', back:'journal', review:Object.assign({}, r2, {loading:false, coach:fallback})})); }
@@ -6114,7 +6145,61 @@ class Component extends DCLogic {
     const tS = s.t0 || s.at; if (!tS || (st.sessLog || []).some(function(w){ return w.at && w.at >= tS; })) return false;
     return Date.now() - tS < 6 * 3600000 && dkey(new Date(tS)) === dkey(new Date());
   }
+  // ---- Accounts: Google sign-in through Supabase ----
+  // config.js (next to index.html) sets window.SPARK_CONFIG = {supabaseUrl, supabaseAnonKey}. Until it's filled in,
+  // the app keeps working without accounts. The anon key is public by design; every table is locked per user with row level security.
+  // Has this phone finished setup? setupDone is new; older installs are recognised by their history, or by the
+  // coach memories and gym choice that only exist once setup is finished.
+  setupDoneOf(st){ return !!st.setupDone || Object.keys(st.doneDates || {}).length > 0 || (st.sessLog || []).length > 0 || (!!st.where && (st.memories || []).length > 0); }
+  authCfg(){ try { const c = window.SPARK_CONFIG || {}; return c.supabaseUrl && c.supabaseAnonKey && window.supabase && window.supabase.createClient ? c : null; } catch (e) { return null; } }
+  authClient(){
+    if (this._sb !== undefined) return this._sb; const c = this.authCfg();
+    try { this._sb = c ? window.supabase.createClient(c.supabaseUrl, c.supabaseAnonKey, {auth:{flowType:'pkce', persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}}) : null; } catch (e) { this._sb = null; }
+    return this._sb;
+  }
+  authGoogle(intent){
+    const sb = this.authClient(); if (!sb) return false; const self = this;
+    try { localStorage.setItem('spark-auth-intent', intent); } catch (e) {}
+    this.set({authBusy:true, authErr:''});
+    sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: location.origin + location.pathname, queryParams:{prompt:'select_account'}}})
+      .then(function(res){ if (res && res.error) self.set({authBusy:false, authErr:'Couldn’t open Google sign-in. Check your signal and try again.'}); })
+      .catch(function(){ self.set({authBusy:false, authErr:'Couldn’t open Google sign-in. Check your signal and try again.'}); });
+    return true;
+  }
+  authInit(){
+    const sb = this.authClient(); if (!sb || this._authInit) return; this._authInit = true; const self = this;
+    let q = null; try { q = new URLSearchParams(location.search); } catch (e) {}
+    if (q && (q.get('error') || q.get('error_description'))) {
+      try { localStorage.removeItem('spark-auth-intent'); history.replaceState(null, '', location.pathname); } catch (e) {}
+      this.set({authBusy:false, authErr: q.get('error') === 'access_denied' ? 'Sign-in was cancelled. Tap again whenever you’re ready.' : 'Google sign-in didn’t work. Try again.'});
+    } else if (q && q.get('code')) this.set({authBusy:true});
+    else if (this.S().authBusy) this.set({authBusy:false});
+    sb.auth.onAuthStateChange(function(ev, session){ setTimeout(function(){ self.authOn(ev, session); }, 0); });
+    // If the code in the address bar fails, don't leave the button spinning
+    setTimeout(function(){ if (self.S().authBusy && !(self.S().account || {}).id) self.set({authBusy:false, authErr:'Google sign-in didn’t finish. Try again.'}); }, 15000);
+  }
+  authOn(ev, session){
+    const st = this.S();
+    if (!session || !session.user) {
+      const p0 = {}; if (st.account) p0.account = null; if (st.authBusy && ev !== 'INITIAL_SESSION') p0.authBusy = false;
+      const away = !(st.screen === 'welcome' && !st.onb); const midWorkout = !!st.sess && (st.screen === 'active' || st.screen === 'adapt' || st.screen === 'env');
+      if ((ev === 'INITIAL_SESSION' || ev === 'SIGNED_OUT') && away && !midWorkout && !/[?&]code=/.test(location.search)) Object.assign(p0, {screen:'welcome', onb:0, gPicker:false, cfm:null});
+      if (Object.keys(p0).length) this.set(p0); return; }
+    const u = session.user, md = u.user_metadata || {}; const full = (md.full_name || md.name || '').trim(); const given = (md.given_name || full.split(' ')[0] || '').slice(0, 30);
+    const acc = {id:u.id, email:u.email || '', name:full, avatar: md.avatar_url || md.picture || '', provider:'google'};
+    let intent = null; try { intent = localStorage.getItem('spark-auth-intent'); localStorage.removeItem('spark-auth-intent'); } catch (e) {}
+    try { if (/[?&]code=/.test(location.search)) history.replaceState(null, '', location.pathname); } catch (e) {}
+    const patch = {account:acc, authBusy:false, authErr:''}; const hasPlan = this.setupDoneOf(st);
+    if ((intent === 'new' || intent === 'returning' || intent === 'continue') && !hasPlan) Object.assign(patch, {screen:'welcome', onb:2, signMode:'new', nameDraft: (st.nameDraft || '').trim() || given});
+    else if (intent === 'new' || intent === 'returning' || intent === 'continue') Object.assign(patch, {onb:0, screen:'today', userName: st.userName || given});
+    else if (intent === 'link') patch.toast = 'Signed in' + (acc.email ? ' as ' + acc.email : '') + '.';
+    const same = st.account && st.account.id === acc.id && st.account.email === acc.email && !intent && !st.authBusy;
+    if (!same) this.set(patch);
+    // Keep a small profile row (name, email, last seen). Fails quietly if the table isn't set up yet.
+    if (ev === 'SIGNED_IN' || intent) { const sb = this.authClient(); try { sb.from('profiles').upsert({id:u.id, email:acc.email, full_name:full, avatar_url:acc.avatar, last_seen_at:new Date().toISOString()}).then(function(){}, function(){}); } catch (e) {} }
+  }
   componentDidMount(){
+    this.authInit();
     if (!this._pgClickGuard) { const me = this; this._pgClickGuard = true; window.addEventListener('click', function(ev){ if (me._pgSwAt && Date.now() - me._pgSwAt < 400) { ev.stopPropagation(); ev.preventDefault(); me._pgSwAt = 0; } }, true); }
     // Ticker: one line. If it doesn't fit, rest for 3s, glide to the end at reading speed, pause, glide back, repeat.
     { const still = function(){ return document.documentElement.classList.contains('rm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
@@ -6463,6 +6548,14 @@ class Component extends DCLogic {
     const last = i >= s.ids.length - 1; const name = last ? '' : EX[s.ids[i + 1]].name;
     this.set({sess:s, resting:false, restWarm:false, screen:'active', warmAsk:false, dropAsk:false, adaptTotal:(st.adaptTotal || 0) + 1, toast: last ? '' : 'Exercise skipped. Up next: ' + name + '.'});
     if (!last) this.nextEx(); else if (!s.done.some(function(x){ return x > 0; })) this.finish(); else { this.set({screen:'wrapup', back:'active'}); this.burst(true); } }
+  // Add or take away a set for the exercise you're on. Never below the set you're about to do, never above SETS_MAX.
+  // The plan as it started is kept in sets0, so the review can tell what you added or dropped.
+  changeSets(dir){
+    const st = this.S(); if (!st.sess) return; const s = clone(st.sess); const i = s.cur; const d = s.done[i] || 0;
+    const n = s.sets[i], lo = Math.max(1, Math.min(n, d + 1)), to = Math.max(lo, Math.min(SETS_MAX, n + dir)); if (to === n) return;
+    if (!s.sets0) s.sets0 = s.sets.slice(); while (s.sets0.length < s.sets.length) s.sets0.push(s.sets[s.sets0.length]);
+    s.sets[i] = to; this.resetFx('detent'); this.set({sess:s});
+  }
   nextEx(){
     const st = this.S(); const s = clone(st.sess);
     if (s.cur >= s.ids.length - 1) return this.finish();
@@ -6717,13 +6810,7 @@ class Component extends DCLogic {
         if (!PRICING.live) { if (!c.aiKey) return self.set({planMsg:'Testing: add your API key under AI coach in Settings first. No payment is taken while testing.'}); return self.set({aiOn:true, planSheet:false, aiErr:''}); }
         // Live: start the app store purchase here.
       },
-      tools: [
-        {label:'Reset free trial', go:function(){ self.set({trial:{msg:0, debrief:0}}); }},
-        {label:'+10 points', go:function(){ const c = self.S(); const r = self.rewardsOf(c); const pts = Math.min(PRICING.barMax, r.pts + 10); const ms = PRICING.milestones.filter(function(x){ return x <= pts; }); self.set({rewards:Object.assign({}, r, {pts:pts, ms:ms})}); }},
-        {label:'Fill the bar', go:function(){ const c = self.S(); const r = self.rewardsOf(c); self.set({rewards:Object.assign({}, r, {pts:PRICING.barMax - 2, ms:[25,50,75]})}); self.award('coach'); }},
-        {label:'Use 90 credits', go:function(){ const m = monthKeyOf(new Date()); const c = self.S(); const used = c.credits && c.credits.m === m ? c.credits.used : 0; self.set({credits:{m:m, used:Math.min(PRICING.credits, used + 90)}}); }},
-        {label:'Start a new month', go:function(){ const c = self.S(); const d = new Date(); const pm = monthKeyOf(new Date(d.getFullYear(), d.getMonth() - 1, 1)); self.set({rewards:Object.assign({}, self.rewardsOf(c), {m:pm}), credits:{m:pm, used:0}, planPause:null}); self.dayCheck(); }},
-        {label:'Clear plan data', go:function(){ self.set({rewards:null, rewardsLast:null, credits:null, trial:null, planPause:null}); }}]
+      tools: []
     };
     const planNote = (function(){
       if (st.sg) return {on:false};
@@ -6805,14 +6892,14 @@ class Component extends DCLogic {
       : {title:'How are you today?', sub: todayTrain ? 'Four quick taps.' : 'Three quick taps.', cta:'Start', ic:'M3 12h4l2-6 4 12 2-6h6', icSt:'background: #26272C; color: #B7A6F6', aria:'How are you today? Tap to start your check-in.'};
     const ckSec = st.checked && ciBits.length
       ? {showSub:false, sub:'', cta:'Redo check-in', aria:'Check-in done: ' + ciBits.join(', ') + '. Tap to redo.'}
-      : {showSub:true, sub:'Four quick taps, and Spark fits today around how you feel.', cta:'Start check-in', aria:'Start your check-in. Four quick taps.'};
+      : {showSub:true, sub:'Four quick slides, and Spark fits today around how you feel.', cta:'Start check-in', aria:'Start your check-in. Four quick slides.'};
     // Daily check-in screen: workout days only (its job is to shape the session), once a day from 4am, only on Today, never over the tour or a workout.
     // Not on the day you finish setup: that first time, the check-in comes when you tap Start workout. Skipping is final for the day.
     const ciDay = dkey(new Date(Date.now() - 4 * 3600000));
     const ciPop = (function(){
       const setupDay = !!st.joinKey && (st.joinKey === ciDay || st.joinKey === dkey(new Date()));
       const lateNight = new Date().getHours() < 4; /* between midnight and 4am it's still last night: don't ask */
-      const on = st.screen === 'today' && todayTrain && !setupDay && !lateNight && !st.checked && st.ciPopSeen !== ciDay && typeof st.tour !== 'number' && !st.ciAsk && !st.swOpen && !st.cx;
+      const on = false && st.screen === 'today' && todayTrain && !setupDay && !lateNight && !st.checked && st.ciPopSeen !== ciDay && typeof st.tour !== 'number' && !st.ciAsk && !st.swOpen && !st.cx;
       return {on:on, sub: todayTrain ? 'Four quick taps, and Spark fits today around how you feel.' : 'Four quick taps. It helps Spark learn what affects your energy.',
         skip:function(){ self.set({ciPopSeen:ciDay}); },
         go:function(){ self.set({ciPopSeen:ciDay, screen:'checkin', back:'today', checkStep:0, ciThenStart:false}); },
@@ -6933,6 +7020,11 @@ class Component extends DCLogic {
             self.set({vals:v, checkStep: step + 1});
           }};
       }))};
+    const CI_ROWS = [['energy','Energy',['Empty','Low','Okay','Good','Full'],false], ['mood','Mood',['Low','Meh','Okay','Good','Great'],false], ['stress','Stress',['Very stressed','Stressed','A bit tense','Mostly calm','Calm'],true], ['motiv','Up for it?',['Not at all','A bit','Maybe','Keen','Very keen'],false]];
+    const ciDraft = st.ciDraft || {};
+    const ciRows = CI_ROWS.map(function(row){ const key = row[0], words = row[2], flip = row[3]; const pos = ciDraft[key] || 3; return {name:row[1], pos:pos, pct: ((pos - 1) * 25) + '', word: words[pos - 1], wordCls: pos <= 2 ? 'lo' : pos === 3 ? 'mid' : '', lo: words[0], hi: words[4],
+      move:function(e){ const p = Math.max(1, Math.min(5, Math.round(+e.target.value || 3))); const cur = self.S(); const d = Object.assign({}, cur.ciDraft || {}); if (d[key] === p || (!d[key] && p === 3)) return; d[key] = p; self.resetFx('detent'); self.set({ciDraft:d}); }}; });
+    const ciVals = function(d){ d = d || {}; const g = function(k){ return d[k] || 3; }; return {energy:g('energy'), mood:g('mood'), stress: 6 - g('stress'), motiv:g('motiv')}; };
     const checkDots = CHECK.slice(0, ciN).map(function(_, k){ return {st: k <= step ? 'background: #DDF58B' : 'background: #34353B'}; });
 
     // Prep
@@ -7411,7 +7503,7 @@ class Component extends DCLogic {
     const TOUR = [
       {k:'Coach', kicker:'Your Spark coach', title:'Someone in your corner', body:'Tap the black Spark button any time. Your coach knows your plan, your week and how you’re feeling, and suggests replies so you never have to think what to type.', why:'Getting started is the hardest part. Your coach is there for exactly that moment, with encouragement and never a guilt trip.', nav:'companion'},
       {k:'Today', kicker:'Today', title:'Your home base', body:'Your week sits at the top, today’s workout below. Pick Gym, Home or Outside and the workout changes to suit. Tap Start workout and Spark shapes the session to fit.', why:'No planning and no decisions. One button gets you moving.', nav:'today'},
-      {k:'Checkin', kicker:'Check-in', title:'Four quick taps', body:'Before you train, Spark asks about your mood, energy, stress and how keen you are. Running low? You get a shorter version. Feeling good? It offers to step it up. Find it in the Check-in tab on Today.', why:'Some days are harder than others. Spark meets you where you are, so a low day still counts as showing up.', nav:'today'},
+      {k:'Checkin', kicker:'Check-in', title:'Four quick taps', body:'Before you train, Spark asks about your mood, energy, stress and how keen you are. Running low? You get a shorter version. Feeling good? It offers to step it up. It comes up when you tap Start workout: four quick slides.', why:'Some days are harder than others. Spark meets you where you are, so a low day still counts as showing up.', nav:'today'},
       {k:'Workout', kicker:'During a workout', title:'One set at a time', body:'One exercise, one set at a time. The coach suggests a starting weight, and you tap Log set after each set. The three-dot menu lets you switch an exercise or see how to do it.', why:'Less on screen means fewer decisions, so it’s easier to keep going.', nav:''},
       {k:'Timer', kicker:'Between sets', title:'Rests that keep you there', body:'A timer counts down your rest. While you wait, Reset gives you a Dial to turn, a surface to trace or a breathing guide to follow. Something not right? Tap Adapt.', why:'Waiting is where focus drifts. Reset keeps your hands busy and your head in the session.', nav:''},
       {k:'Rest', kicker:'Rest days', title:'Rest days count too', body:'On rest days, Today shows a calm rest card. There’s nothing you need to do, but if you feel like moving, tap Add a workout.', why:'Your body gets stronger while it recovers. A rest day is part of the plan, not a day missed.', nav:'today'},
@@ -7568,7 +7660,7 @@ class Component extends DCLogic {
       if (dayKeys.length > 4) scheduleNote += ' That’s ambitious. Spark will happily scale it back on busy weeks.';
       else if (anyEvening && busyWorry) scheduleNote += ' Gyms are usually busiest 5–7pm. If crowds are hard, early mornings tend to be quieter.';
     }
-    const remindPreview = st.remindWhen === 'none' ? 'No reminders. You can still do your check-in any time from Today, and switch reminders on in Settings.' : (st.remindWhen === 'night' ? '“Tomorrow: your ' + lenObj[0] + '-minute session' + (timeObj ? ' at ' + timeObj[4] : '') + '. Do your check-in when you’re ready. It takes 30 seconds.”' : '“' + (st.remindWhen === '1h' ? 'Session in an hour' : 'Session in 30 minutes') + '. Got 30 seconds for a quick check-in first?”');
+    const remindPreview = st.remindWhen === 'none' ? 'No reminders. Spark asks how you’re feeling when you start a workout, and you can switch reminders on in Settings.' : (st.remindWhen === 'night' ? '“Tomorrow: your ' + lenObj[0] + '-minute session' + (timeObj ? ' at ' + timeObj[4] : '') + '. Do your check-in when you’re ready. It takes 30 seconds.”' : '“' + (st.remindWhen === '1h' ? 'Session in an hour' : 'Session in 30 minutes') + '. Got 30 seconds for a quick check-in first?”');
     const ONB_ORDER = [2, 3, 8, 4, 5, 6, 7, 9];
     const aboutAny = !!(st.about && (((st.about.nd || []).length) || ((st.about.body || []).length) || (st.about.note || '').trim()));
     const ONB_CTA = {2:'Continue',3:'Continue',4:'Continue',5:'Continue',6:'Continue',7:'Looks good',8: aboutAny ? 'Continue' : 'Skip this page',9:'Finish setup'};
@@ -7597,12 +7689,12 @@ class Component extends DCLogic {
       const ptFin = hasDT ? {} : Object.assign({}, cur.prefTimes); if (hasDT) Object.keys(dtFin).forEach(function(k){ if (cur.days[k] && dtFin[k] !== 'flex') ptFin[dtFin[k]] = true; });
       const flexFin = hasDT ? anyDays && !Object.keys(ptFin).length : !!cur.prefFlex;
       const setupMem = cur.memoryOn ? setupMemories(Object.assign({}, cur, {dayTimes:dtFin, prefTimes:ptFin, prefFlex:flexFin, routine:routine})) : [];
-      self.set({basePlan: lo[2], dayKey: cur.dayKey || todayKeyNow(), memories: setupMem.concat((cur.memories || []).filter(function(m){ return !m.setup && m.src !== 'You told Spark during setup'; })), screen:'today', back:'today', tour: noTour ? null : 0, tourDir:1, checkStep:0, checked:false, dayOff:false, doneToday:false, vals:{mood:0,energy:0,stress:0,motiv:0}, onb:0, daySheet:null, userName:nm, week:week, routine:routine, dayTimes:dtFin, prefTimes:ptFin, prefFlex:flexFin, plan:lo[2], reminders: cur.remindWhen !== 'none', chat:[GREET]});
+      self.set({setupDone:true, basePlan: lo[2], dayKey: cur.dayKey || todayKeyNow(), memories: setupMem.concat((cur.memories || []).filter(function(m){ return !m.setup && m.src !== 'You told Spark during setup'; })), screen:'today', back:'today', tour: noTour ? null : 0, tourDir:1, checkStep:0, checked:false, dayOff:false, doneToday:false, vals:{mood:0,energy:0,stress:0,motiv:0}, onb:0, daySheet:null, userName:nm, week:week, routine:routine, dayTimes:dtFin, prefTimes:ptFin, prefFlex:flexFin, plan:lo[2], reminders: cur.remindWhen !== 'none', chat:[GREET]});
     };
     const userTimeLbl = timeObj ? timeObj[4] : '';
 
     return {
-      tt:(function(){ const onP = st.todayTab === 'progress'; const onC = st.todayTab === 'checkin'; const PG = ['today', 'progress', 'checkin']; const go = function(k){ return function(){ const c0 = PG.indexOf(self.S().todayTab || 'today'), c1 = PG.indexOf(k); self.set({todayTab:k, pgDir: c1 > c0 ? 'nx' : c1 < c0 ? 'pv' : (self.S().pgDir || '')}); requestAnimationFrame(function(){ const sc = document.querySelector('.scroll'); if (sc) sc.scrollTop = 0; }); }; };
+      tt:(function(){ const onP = st.todayTab === 'progress'; const onC = false; /* the check-in now lives before a workout */ const PG = ['today', 'progress']; const go = function(k){ return function(){ const c0 = PG.indexOf(self.S().todayTab || 'today'), c1 = PG.indexOf(k); self.set({todayTab:k, pgDir: c1 > c0 ? 'nx' : c1 < c0 ? 'pv' : (self.S().pgDir || '')}); requestAnimationFrame(function(){ const sc = document.querySelector('.scroll'); if (sc) sc.scrollTop = 0; }); }; };
         const hasP = !(!!st.fresh && !Object.keys(st.doneDates || {}).length && !(st.sessLog || []).length && !st.doneToday && !st.trainedToday && !(st.pbLog || []).length);
         return {isToday: !onP && !onC, isProg: onP, isCheck: onC, isTodayA: !onP && !onC ? 'true' : 'false', isProgA: onP ? 'true' : 'false', isCheckA: onC ? 'true' : 'false', todayCls: !onP && !onC ? 'on' : '', progCls: onP ? 'on' : '', ciCls: onC ? 'on' : '',
           ciLabel: st.checked ? 'Redo check-in' : 'Check-in', goToday:go('today'), goProg:go('progress'), goCheck:function(){ if (self.S().todayTab !== 'checkin') self.set({checkStep:0}); go('checkin')(); }, teaser: hasP,
@@ -7719,8 +7811,12 @@ class Component extends DCLogic {
       onbPos: Math.max(1, onbIdx + 1), onbSegs:onbSegs, onbStepTxt: (function(){ const pn = Math.max(1, onbIdx + 1); return pn === 8 ? 'Last one, then you’re in' : pn === 7 ? 'Two more and you’re in' : pn === 4 ? 'Step 4 of 8 · halfway there' : 'Step ' + pn + ' of 8'; })(), obReact: obReactFor(st, o, nameShown), onbCta: ONB_CTA[o] || 'Continue',
       signTitle: st.signMode === 'new' ? 'Create your account' : 'Welcome back',
       signSub: st.signMode === 'new' ? 'Sign up in one tap with Google. Then a few quick questions so Spark fits your week.' : 'Sign in with the Google account you used before. Your plan and journal will be right where you left them.',
-      startSignup:function(){ self.set({onb:2, signMode:'new', gPicker:false}); },
-      startSignin:function(){ self.set({onb:0, screen:'today', userName:'Alex', gPicker:false}); },
+      startSignup:function(){ if (self.S().authBusy) return; if (self.authGoogle('continue')) return; const c0 = self.S(); if (self.setupDoneOf(c0)) return self.set({onb:0, screen:'today', gPicker:false}); self.set({onb:2, signMode:'new', gPicker:false}); },
+      startSignin:function(){ if (self.S().authBusy) return; if (self.authGoogle('returning')) return; self.set({onb:0, screen:'today', userName:'Alex', gPicker:false}); },
+      signGoLabel: st.authBusy ? 'Signing you in…' : 'Continue with Google', authBusyA: st.authBusy ? 'true' : 'false', authErrOn: !!st.authErr, authErr: st.authErr || '',
+      acct: (function(){ const on = !!(st.account && st.account.id); const show = !!self.authCfg();
+        return {show: show, on: on, off: !on, title: on ? 'Signed in with Google' : 'Not signed in', sub: on ? (st.account.email || st.account.name || '') : 'Sign in to keep your account safe and get ready for Spark on other phones.',
+          inLabel: st.authBusy ? 'Opening…' : 'Sign in', signIn:function(){ self.authGoogle('link'); }, signOut:function(){ self.set({cfm:{kind:'signOut'}}); }}; })(),
       openPicker:function(){ self.set({gPicker:true}); },
       closePicker:function(){ self.set({gPicker:false}); },
       pickAccount:function(){ const cur = self.S(); if (cur.signMode === 'returning') return self.set({gPicker:false, onb:0, screen:'today', userName:'Alex'}); self.set({gPicker:false, onb:2, nameDraft: cur.nameDraft || 'Alex'}); },
@@ -7822,7 +7918,7 @@ class Component extends DCLogic {
       restPicks:[
         {title:'10-minute walk', sub:'Fresh air, any pace', go:function(){ self.set({plan:'min', checked:true, screen:'prep', back:'today'}); }},
         {title:'Gentle stretch', sub:'8 minutes, at home', go:function(){ self.set({plan:'stretch', checked:true, screen:'prep', back:'today'}); }},
-        {title:'Train anyway', sub:'Check-in first, then a session', go:function(){ self.set({extraToday:true, checked:false}); self.go('checkin'); }}
+        {title:'Train anyway', sub:'Check-in first, then a session', go:function(){ self.set({extraToday:true, checked:false, screen:'checkin', back:'today', checkStep:0, ciThenStart:true, ciDraft:null}); }}
       ],
       justRest:function(){ self.set({dayOff:true}); },
       noteHowItWent:function(){ self.set({screen:'journal', back:'today', composing:true, draft:'Today’s workout ', toast:''}); },
@@ -7857,16 +7953,21 @@ class Component extends DCLogic {
           rename:function(){ const c0 = self.S(); self.set({cmSub:'rename', cmOut:false}); self.mvOpen(c0.sess.ids[c0.sess.cur], 'active'); },
           switch:function(){ self.set({cmSub:'switch', cmOut:false, swOpen:true, swReason:null}); },
           how:function(){ self.set({cmSub:'how', cmOut:false}); },
+          ...(function(){ if (!open) return {setsN:'', setsSub:'', setsAria:'', minusCls:'off', plusCls:'off', minusDis:'true', plusDis:'true', setsMinus:function(){}, setsPlus:function(){}};
+            const lo0 = s0.cur, i = lo0, n = s0.sets[i], d = s0.done[i] || 0, lo = Math.max(1, Math.min(n, d + 1)), hi = SETS_MAX; const base = s0.sets0 ? s0.sets0[i] : n; const diff = n - base;
+            const sub = d >= n ? 'All ' + n + ' done. Add one if you’ve got another in you.' : d >= n - 1 && d > 0 && n <= lo ? d + ' done. To stop here, skip the last set.' : (d ? d + ' done' : 'None done yet') + (diff > 0 ? ' · ' + diff + ' added' : diff < 0 ? ' · ' + (-diff) + ' fewer than planned' : '');
+            return {setsN: n, setsSub: sub, setsAria: n + (n === 1 ? ' set' : ' sets'), minusCls: n <= lo ? 'off' : '', plusCls: n >= hi ? 'off' : '', minusDis: n <= lo ? 'true' : 'false', plusDis: n >= hi ? 'true' : 'false',
+              setsMinus:function(){ self.changeSets(-1); }, setsPlus:function(){ self.changeSets(1); }}; })(),
           howOn: sub === 'how' && !!id0, howCls: side('how'), cues: (id0 && EX[id0] && EX[id0].cues || []).map(function(t, k){ return {n:k + 1, t:t}; }), noCues: !(id0 && EX[id0] && EX[id0].cues && EX[id0].cues.length),
           nameLines: (function(nm){ const w = String(nm || '').trim().split(/\s+/); if (w.length < 2) return [{t:nm}]; let best = 1, bd = 1e9; const minLast = w.length >= 3 ? 2 : 1; for (let k = 1; k <= w.length - minLast; k++) { const d = Math.abs(w.slice(0, k).join(' ').length - w.slice(k).join(' ').length); if (d < bd) { bd = d; best = k; } } return [{t:w.slice(0, best).join(' ')}, {t:w.slice(best).join(' ')}]; })(id0 && EX[id0] ? EX[id0].name : ''),
           swCls: st.swFromAd ? 'cm-side' + (st.cmOut ? ' out' : '') : side('switch'), mvCls: side('rename'), swRise: sub === 'switch' || st.swFromAd ? '' : 'rise', swBackLbl: st.swFromAd ? 'Back to what’s going on' : 'Back to exercise options', mvRise: sub === 'rename' ? '' : 'rise'};
       })(),
       tip:{kind:tipRow[0], text:tipRow[1]}, nextTip:function(){ self.set({tipIdx:(self.S().tipIdx || 0) + 1}); },
       ciAskOn: !!st.ciAsk,
-      ciAskDo:function(){ self.set({ciAsk:false, screen:'checkin', checkStep:0, ciThenStart:true, back:'today'}); },
+      ciAskDo:function(){ self.set({ciAsk:false, screen:'checkin', checkStep:0, ciThenStart:true, back:'today', ciDraft:null}); },
       ciAskSkip:function(){ const v = {energy:5, mood:4, stress:1, motiv:5}; const cp = self.ciPatch(v); const pe = self.planEditsToday(self.S()); if (pe && (pe.exact || Object.keys(pe.swaps || {}).length || Object.keys(pe.removed || {}).length)) delete cp.plan; /* you've already planned today: skipping keeps it */ self.set(Object.assign({ciAsk:false, checked:true, vals:v, ciAssumed:true}, cp, self.ciLogPatch(v, true))); self.renderVals().startWorkout(); },
       ciAskClose:function(){ self.set({ciAsk:false}); },
-      startWorkout:function(){ const cur = self.S(); if (self.inProgress(cur)) return self.set({screen:'active', back:'today', resting:false}); if (!cur.checked) return self.set({ciAsk:true}); if (adjOn(cur) && cur.adj.plan === 'walk') return self.set({plan:'walk', screen:'prep', back:'today'}); if (adjOn(cur) && cur.adj.plan === 'min') return self.startEnv('mini'); if (adjOn(cur) && cur.adj.where === 'home') return beginEnv({env:{where:'home'}}); const pe0 = self.planEditsToday(cur); if (pe0 && pe0.exact && pe0.where) return beginEnv({env:{where:pe0.where}}); beginEnv(); },
+      startWorkout:function(){ const cur = self.S(); if (self.inProgress(cur)) return self.set({screen:'active', back:'today', resting:false}); if (!cur.checked) return self.set({screen:'checkin', back:'today', checkStep:0, ciThenStart:true, ciDraft:null}); if (adjOn(cur) && cur.adj.plan === 'walk') return self.set({plan:'walk', screen:'prep', back:'today'}); if (adjOn(cur) && cur.adj.plan === 'min') return self.startEnv('mini'); if (adjOn(cur) && cur.adj.where === 'home') return beginEnv({env:{where:'home'}}); const pe0 = self.planEditsToday(cur); if (pe0 && pe0.exact && pe0.where) return beginEnv({env:{where:pe0.where}}); beginEnv(); },
       extraWorkout:function(){ const cur = self.S(); beginEnv({extraToday:true, dayOff:false, plan: cur.checked ? self.rec(cur.vals) : 'full'}); },
       env:Object.assign(env, {qSize:'32px'}), ep:ep,
       calmWorkout: !st.calmFrom, calmOther: !!st.calmFrom, calmAd: !!st.calmFromAd && !st.calmFrom, calmAdCls: st.calmFromAd && !st.calmFrom ? 'ad-scr' : '',
@@ -7908,9 +8009,14 @@ class Component extends DCLogic {
       weekLine: movedCount + ' of ' + weekPlanned + (weekPlanned === 1 ? ' session' : ' sessions') + ' this week',
       plannedToast: (function(){ const ti = st.week.findIndex(function(x){ return x.today; }); const nd = DAYS[(ti + 1) % 7][2]; const tmo = prefTimeObj(st, DAYS[(ti + 1) % 7][0]); return (st.fresh ? (ti >= 0 ? (ti === 6 ? 'Monday' : nd) : 'Tomorrow') : 'Monday') + (tmo ? ', ' + tmo[4] : '') + ': 15-minute session added'; })(),
       checkQ:checkQ, checkDots:checkDots, checkPos: step + 1, checkN: ciN,
+      ciRows:ciRows, ciGoLabel: st.ciThenStart ? 'Continue to workout' : 'Save check-in',
+      ciSubmit:function(){ const cur = self.S(); const go = !!cur.ciThenStart; const v = ciVals(cur.ciDraft); const back = cur.back === 'companion' ? 'companion' : 'today';
+        self.set(Object.assign({vals:v, checked:true, screen: back, checkStep:0, ciThenStart:false, ciAssumed:false, ciDraft:null}, self.ciPatch(v), self.ciLogPatch(v, false))); if (go) self.renderVals().startWorkout(); },
+      ciSkipAll:function(){ const cur = self.S(); const go = !!cur.ciThenStart; const v = {energy:5, mood:4, stress:1, motiv:5}; const cp = self.ciPatch(v); const pe = self.planEditsToday(cur); if (pe && (pe.exact || Object.keys(pe.swaps || {}).length || Object.keys(pe.removed || {}).length)) delete cp.plan;
+        self.set(Object.assign({checked:true, vals:v, ciAssumed:true, screen: cur.back === 'companion' ? 'companion' : 'today', checkStep:0, ciThenStart:false, ciDraft:null}, cp, self.ciLogPatch(v, true))); if (go) self.renderVals().startWorkout(); },
       checkBackLabel: step === 0 ? 'Close check-in' : 'Previous question', checkHasPrev: step > 0, checkNoPrev: step === 0,
       checkPrev:function(){ const cur = self.S(); if ((cur.checkStep || 0) > 0) self.set({checkStep: cur.checkStep - 1}); },
-      checkClose:function(){ const cur = self.S(); const st0 = cur.ciThenStart; self.set({checkStep:0, ciThenStart:false}); self.go(cur.back === 'companion' ? 'companion' : 'today'); },
+      checkClose:function(){ const cur = self.S(); const st0 = cur.ciThenStart; self.set({checkStep:0, ciThenStart:false, ciDraft:null}); self.go(cur.back === 'companion' ? 'companion' : 'today'); },
       checkBack:function(){ const cur = self.S(); if ((cur.checkStep || 0) === 0) return self.go('today'); self.set({checkStep: cur.checkStep - 1}); },
       checkSkip:function(){ const cur = self.S(); if (step >= ciLast) { const go = !!cur.ciThenStart; const v0 = Object.assign({}, cur.vals); if (ciN < 4) delete v0.motiv; self.set(Object.assign({checked:true, screen:'today', checkStep:0, ciThenStart:false, vals:v0}, self.ciPatch(v0), self.ciLogPatch(v0, false))); if (go) self.renderVals().startWorkout(); return; } self.set({checkStep: step + 1}); },
       routineRows:routineRows, tomorrowPlanned:st.tomorrowPlanned,
@@ -8052,6 +8158,7 @@ class Component extends DCLogic {
           skipSet:{t:'Skip your last set of ' + (c.name || 'this exercise') + '?', b: c.last ? 'This is your last exercise, so you’ll go straight to the end of your workout. Your other sets stay logged.' : 'You’ll move straight on to the next exercise. Your other sets stay logged.', y:'Yes, skip it'},
           skipEx:{t:'Skip ' + (c.name || 'this exercise') + '?', b: c.last ? 'This is your last exercise, so you’ll go straight to the end of your workout. Any sets you’ve done stay logged.' : 'You’ll move straight on to the next exercise. Any sets you’ve done stay logged.', y:'Yes, skip it'},
           coachChg:{t:c.t, b:c.b, y:c.y, n:'No, keep my plan'},
+          signOut:{t:'Sign out of Spark?', b:'You’ll need to sign in again to use Spark. Your workouts and journal stay on this phone.', y:'Yes, sign out', n:'No, stay signed in'},
           aiKey:{t:'Remove your API key?', b:'Are you sure? It’s permanent. The key is deleted from this phone, and you’d need to paste it in again to use the AI coach.', y:'Yes, remove the key'}}[c.kind];
         if (!K) return {on:false};
         const close = function(){ if ((self.S().cfm || {}).kind === 'coachChg') return self.coachChgNo(); self.set({cfm:null}); };
@@ -8063,6 +8170,7 @@ class Component extends DCLogic {
           if (k.kind === 'pvRm') { self.set({cfm:null}); const f = self._pvRm && self._pvRm[k.id]; if (f) f(); return; }
           if (k.kind === 'liftRm') return self.liftDelete(k.id, k.name);
           if (k.kind === 'endWk') { self.set({cfm:null}); return self.finish(); }
+          if (k.kind === 'signOut') { const sb = self.authClient(); self.set({cfm:null, account:null, screen:'welcome', onb:0}); if (sb) sb.auth.signOut().catch(function(){}); return; }
           if (k.kind === 'skipSet' || k.kind === 'skipEx') { const fromAd = self.S().screen === 'adapt'; self.set(fromAd ? {cfm:null, screen:'active', adaptStep:'pick', issue:null, adaptChat:[]} : {cfm:null}); return k.kind === 'skipSet' ? self.skipSet() : self.skipExercise(); }
           if (k.kind === 'aiKey') return self.set({cfm:null, aiKey:'', aiOn:false, aiStatus:'', aiErr:''});
           close(); };
