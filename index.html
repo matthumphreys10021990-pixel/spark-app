@@ -2163,7 +2163,7 @@ body.kb [data-chat-wrap]{bottom:0!important}
   <button class="link" style="display: flex; margin: 8px auto 0" onClick="{{restart}}">Replay the intro</button>
   <button class="link" style="display: flex; margin: 4px auto 0; color: #F4A29A" data-action="start-again">Start again from scratch</button>
   <p class="mut" style="margin: 20px 4px 0; font-size: 12px; line-height: 1.5">{{privacyNote}}</p>
-  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 296</p>
+  <p class="mut" style="margin: 6px 4px 0; font-size: 12px; opacity: .6">Spark version 297</p>
 </div>
 </sc-if>
 
@@ -6168,10 +6168,11 @@ class Component extends DCLogic {
   }
   authInit(){
     const sb = this.authClient(); if (!sb || this._authInit) return; this._authInit = true; const self = this;
-    let q = null; try { q = new URLSearchParams(location.search); } catch (e) {}
+    let q = null; try { q = new URLSearchParams(location.search); const h = new URLSearchParams((location.hash || '').replace(/^#/, '')); if (!q.get('error') && h.get('error')) q = h; } catch (e) {}
     if (q && (q.get('error') || q.get('error_description'))) {
-      try { localStorage.removeItem('spark-auth-intent'); history.replaceState(null, '', location.pathname); } catch (e) {}
-      this.set({authBusy:false, authErr: q.get('error') === 'access_denied' ? 'Sign-in was cancelled. Tap again whenever you’re ready.' : 'Google sign-in didn’t work. Try again.'});
+      const why = (q.get('error_description') || q.get('error_code') || q.get('error') || '').replace(/\+/g, ' ').slice(0, 160);
+      try { localStorage.removeItem('spark-auth-intent'); history.replaceState(null, '', location.pathname); console.warn('Spark sign-in error:', q.get('error'), q.get('error_code'), why); } catch (e) {}
+      this.set({authBusy:false, authErr: q.get('error') === 'access_denied' && !/server|exchange|database/i.test(why) ? 'Sign-in was cancelled. Tap again whenever you’re ready.' : 'Google sign-in didn’t work. Try again.' + (why ? ' (' + why + ')' : '')});
     } else if (q && q.get('code')) this.set({authBusy:true});
     else if (this.S().authBusy) this.set({authBusy:false});
     sb.auth.onAuthStateChange(function(ev, session){ setTimeout(function(){ self.authOn(ev, session); }, 0); });

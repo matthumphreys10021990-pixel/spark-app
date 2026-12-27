@@ -1,5 +1,5 @@
 // Spark! offline support: keeps the app working with no signal.
-const CACHE = 'spark-v296';
+const CACHE = 'spark-v297';
 const SHELL = ['./', 'index.html', 'config.js', 'vendor/supabase.js', 'manifest.webmanifest', 'img/logo.png', 'img/hero1.jpg', 'img/hero2.jpg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 // cache:'reload' skips the browser's own HTTP cache, so a new version never saves an out-of-date copy of a file.
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache:'reload'})))).then(() => self.skipWaiting())); });
